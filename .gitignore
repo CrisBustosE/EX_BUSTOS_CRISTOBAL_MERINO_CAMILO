@@ -1,0 +1,44 @@
+# Dependencias
+node_modules/
+e2e/node_modules/
+e2e/.appium/
+
+# Expo / React Native (android/ se regenera con expo prebuild)
+.expo/
+dist/
+web-build/
+android/
+ios/
+*.apk
+*.aab
+*.jks
+*.keystore
+expo-env.d.ts
+*.tsbuildinfo
+.metro-health-check*
+
+# Supabase CLI (datos locales del proyecto enlazado)
+supabase/.temp/
+supabase/.branches/
+
+# Variables de entorno (.env.example sí se versiona)
+.env
+.env.*
+!.env.example
+
+# PDF del curso: solo locales
+docs/requerimientos/
+
+# Pruebas y logs locales (las evidencias van en docs/evidencia/)
+coverage/
+e2e/logs/
+*.log
+npm-debug.*
+!docs/evidencia/**
+
+# Configuración local de agentes / editor / sistema
+.omp/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
