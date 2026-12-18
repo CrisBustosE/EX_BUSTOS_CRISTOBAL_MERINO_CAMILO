@@ -18,9 +18,9 @@ Requerimientos originales del curso: `docs/requerimientos/Examen.pdf` y `docs/re
 
 ## 2. Estado y siguiente paso
 
-- Documentación completa; el proyecto de código **aún no está inicializado**.
-- Siguiente paso: **Fase 0** de `docs/5_MVP.md`.
-- El repositorio vive en `C:\dev\asisto` (ruta corta por el límite de 260 caracteres de Windows, `3_STACK.md` §3.7), con `docs/` y este `AGENTS.md` en la raíz. Git aún no está inicializado: se hace en la fase 0 con la rama `main`.
+- Documentación completa; la **fase 0** (base del proyecto) está terminada.
+- Siguiente paso: **fases 1 y 3** de `docs/5_MVP.md` (pueden avanzar en paralelo).
+- El repositorio vive en `C:\dev\asisto` (ruta corta por el límite de 260 caracteres de Windows, `3_STACK.md` §3.7), con `docs/` y este `AGENTS.md` en la raíz. Git ya está inicializado con la rama `main`.
 - Para saber dónde va el proyecto, revisar las casillas de `docs/5_MVP.md`; al terminar una tarea, marcarla.
 - La división del trabajo, las fechas y los responsables están en `docs/5_MVP.md` §2; antes de empezar una tarea, comprobar que corresponde a tu responsable.
 
