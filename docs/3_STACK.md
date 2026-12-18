@@ -169,6 +169,7 @@ android/                  # Generado por expo prebuild; en .gitignore
 - Textos de la UI centralizados en `constants/strings.ts`.
 - Todo elemento interactivo tiene `testID` y `accessibilityLabel`.
 - Secretos solo en `.env` / `.env.test`; nunca la `service_role` key en la app.
+- Comentarios en español que explican el porqué (no el qué), JSDoc en todo lo exportado y referencia a `2_DOMAIN.md` en las reglas de negocio; detalle en `AGENTS.md` §5.
 
 ## 6. Pruebas
 

@@ -58,6 +58,17 @@ Requerimientos originales del curso: `docs/requerimientos/Examen.pdf` y `docs/re
 - Columnas `snake_case` ↔ campos `camelCase`, mapeados en `services/`.
 - Nombres de estado: `pending`, `going`, `attended`, `missed`, `cancelled`.
 
+### Comentarios en el código
+
+- **Idioma**: identificadores en inglés, comentarios en español.
+- Comentar el **porqué**, no el qué; no repetir lo que ya dice el código.
+- Documentar con JSDoc (`/** */`) cada función, hook, servicio y componente exportado: propósito, parámetros no obvios y qué devuelve.
+- En reglas de negocio (p. ej. `allowedStatuses`, estados del clima, `CalendarLink`), referenciar el documento: "Ver docs/2_DOMAIN.md §6.x".
+- Donde se aplique un patrón de diseño o una decisión de seguridad (RLS, caché, validación Zod, capa de servicios), indicar brevemente cuál patrón es y por qué.
+- Los TODO llevan el formato `TODO(fase N): ...` y no se dejan en el código entregado.
+- Sin código comentado ni comentarios obsoletos: si cambia el código, se actualiza su comentario.
+- Aplica desde la fase 1; en archivos existentes, solo cuando se modifiquen.
+
 ## 6. Seguridad
 
 - En la app solo la **anon/publishable key** (`EXPO_PUBLIC_SUPABASE_ANON_KEY`). Las variables `EXPO_PUBLIC_` quedan dentro del APK y son públicas; la protección real de los datos es **RLS**.
