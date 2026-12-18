@@ -1,0 +1,10 @@
+node_modules
+android
+dist
+.expo
+coverage
+package-lock.json
+types/database.ts
+docs
+e2e
+AGENTS.md

@@ -117,17 +117,17 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 
 **Objetivo:** proyecto que compila y abre en el emulador con el tema de Asisto.
 
-- [ ] Inicializar Git en `C:\dev\asisto` con la rama `main` (incluye `docs/` y `AGENTS.md`).
-- [ ] Crear el proyecto Expo con TypeScript en `C:\dev\asisto` (`3_STACK.md` §3.7).
-- [ ] `tsconfig` en modo `strict`; ESLint (config Expo) + Prettier; scripts de `3_STACK.md` §7.
-- [ ] Expo Router con los grupos `(auth)` y `(app)` vacíos (`3_STACK.md` §4).
-- [ ] React Native Paper con temas MD3 claro y oscuro en `theme/` con los roles de `4_DESIGN.md` §2.1 (incluido `success`), según `useColorScheme`.
-- [ ] `constants/strings.ts` para todos los textos de la UI.
-- [ ] `.env.example` con `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`; `.env`, `.env.test`, `android/` y `docs/requerimientos/` (PDF del curso, solo locales) en `.gitignore`.
-- [ ] Validación de variables al iniciar: si falta alguna, pantalla de error clara (`3_STACK.md` §3.7).
-- [ ] `TanStack Query` (`QueryClientProvider`) y `PaperProvider` en el layout raíz.
-- [ ] Jest: `jest.config.js` (ignora `__tests__/security`) y `jest.rls.config.js` (`testMatch` solo `__tests__/security/**`).
-- [ ] `npx expo prebuild` + `npx expo run:android`: el development build abre en el emulador.
+- [x] Inicializar Git en `C:\dev\asisto` con la rama `main` (incluye `docs/` y `AGENTS.md`).
+- [x] Crear el proyecto Expo con TypeScript en `C:\dev\asisto` (`3_STACK.md` §3.7).
+- [x] `tsconfig` en modo `strict`; ESLint (config Expo) + Prettier; scripts de `3_STACK.md` §7.
+- [x] Expo Router con los grupos `(auth)` y `(app)` vacíos (`3_STACK.md` §4).
+- [x] React Native Paper con temas MD3 claro y oscuro en `theme/` con los roles de `4_DESIGN.md` §2.1 (incluido `success`), según `useColorScheme`.
+- [x] `constants/strings.ts` para todos los textos de la UI.
+- [x] `.env.example` con `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`; `.env`, `.env.test`, `android/` y `docs/requerimientos/` (PDF del curso, solo locales) en `.gitignore`.
+- [x] Validación de variables al iniciar: si falta alguna, pantalla de error clara (`3_STACK.md` §3.7).
+- [x] `TanStack Query` (`QueryClientProvider`) y `PaperProvider` en el layout raíz.
+- [x] Jest: `jest.config.js` (ignora `__tests__/security`) y `jest.rls.config.js` (`testMatch` solo `__tests__/security/**`).
+- [x] `npx expo prebuild` + `npx expo run:android`: el development build abre en el emulador.
 
 **Terminado cuando:** la app abre en el emulador con el tema correcto en claro y oscuro, y falla con un mensaje claro si falta `.env`.
 
