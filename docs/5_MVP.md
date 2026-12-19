@@ -164,16 +164,16 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 
 **Objetivo:** reglas de `2_DOMAIN.md` como funciones puras probadas, sin React.
 
-- [ ] Tipos de dominio en `domain/` (`Event`, `EventStatus`, `WeatherLocation`, `Forecast`, `WeatherState`, `CalendarLink`, …) y mapeo `snake_case` ↔ `camelCase`.
-- [ ] Esquema Zod del evento (`2_DOMAIN.md` §3.2): título 1–100, descripción ≤ 1000, lugar ≤ 200, `endsAt > startsAt`, ubicación todo o nada, vacío → `null`.
-- [ ] `allowedStatuses(event, now)` y `needsAttendanceAnswer(event, now)` (`2_DOMAIN.md` §5.1).
-- [ ] `resolveWeatherState(...)` con el orden de `2_DOMAIN.md` §6.4.
-- [ ] `forecastHour(startsAt)` y `forecastCacheKey(lat, lon, forecastHour)`.
-- [ ] Mapeo de códigos WMO → `WeatherCondition` → etiqueta en español e ícono (`4_DESIGN.md` §7.3).
-- [ ] `geocodingResultToLocation(result)` (`2_DOMAIN.md` §4.3).
-- [ ] Formato de fechas: `HH:mm`, día completo ("Todo el día"), varios días (`4_DESIGN.md` §3, §7.2, §7.3).
-- [ ] `fireAt(event)` (solo se usa en la fase 10, pero es puro y barato).
-- [ ] Pruebas Jest de cada función, con casos límite: exactamente `startsAt == now`, exactamente 7 días, evento de 24 h desde 00:00, evento de varios días.
+- [x] Tipos de dominio en `domain/` (`Event`, `EventStatus`, `WeatherLocation`, `Forecast`, `WeatherState`, `CalendarLink`, …) y mapeo `snake_case` ↔ `camelCase`.
+- [x] Esquema Zod del evento (`2_DOMAIN.md` §3.2): título 1–100, descripción ≤ 1000, lugar ≤ 200, `endsAt > startsAt`, ubicación todo o nada, vacío → `null`.
+- [x] `allowedStatuses(event, now)` y `needsAttendanceAnswer(event, now)` (`2_DOMAIN.md` §5.1).
+- [x] `resolveWeatherState(...)` con el orden de `2_DOMAIN.md` §6.4.
+- [x] `forecastHour(startsAt)` y `forecastCacheKey(lat, lon, forecastHour)`.
+- [x] Mapeo de códigos WMO → `WeatherCondition` → etiqueta en español e ícono (`4_DESIGN.md` §7.3).
+- [x] `geocodingResultToLocation(result)` (`2_DOMAIN.md` §4.3).
+- [x] Formato de fechas: `HH:mm`, día completo ("Todo el día"), varios días (`4_DESIGN.md` §3, §7.2, §7.3).
+- [x] `fireAt(event)` (solo se usa en la fase 10, pero es puro y barato).
+- [x] Pruebas Jest de cada función, con casos límite: exactamente `startsAt == now`, exactamente 7 días, evento de 24 h desde 00:00, evento de varios días.
 
 **Terminado cuando:** todas las ramas de `2_DOMAIN.md` §5.1 y §6.4 tienen prueba.
 
