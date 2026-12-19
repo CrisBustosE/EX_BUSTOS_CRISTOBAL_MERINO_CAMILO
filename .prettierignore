@@ -5,6 +5,7 @@ dist
 coverage
 package-lock.json
 types/database.ts
+supabase/config.jsonc
 docs
 e2e
 AGENTS.md

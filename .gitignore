@@ -25,6 +25,7 @@ supabase/.branches/
 .env
 .env.*
 !.env.example
+!.env.test.example
 
 # PDF del curso: solo locales
 docs/requerimientos/
