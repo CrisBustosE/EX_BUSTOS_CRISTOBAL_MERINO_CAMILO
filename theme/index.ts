@@ -108,3 +108,6 @@ export const darkTheme: AppTheme = {
 };
 
 export const useAppTheme = () => useTheme<AppTheme>();
+
+/** Área táctil mínima de 48 × 48 dp (docs/4_DESIGN.md §9); `Appbar.Action` mide 40 dp por defecto. */
+export const touchTarget = { width: 48, height: 48 } as const;

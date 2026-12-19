@@ -1,0 +1,137 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, View } from 'react-native';
+import { Appbar, Button, Dialog, Portal, Text } from 'react-native-paper';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+
+import { EventLoadState } from '@/components/events/EventLoadState';
+import { StatusChip } from '@/components/events/StatusChip';
+import { useNotice } from '@/components/NoticeProvider';
+import { strings } from '@/constants/strings';
+import { formatEventRange } from '@/domain/dateFormat';
+import { useDeleteEvent, useEvent } from '@/hooks/useEvents';
+import { OfflineError } from '@/services/events';
+import { touchTarget, useAppTheme } from '@/theme';
+
+const texts = strings.eventDetail;
+
+/** Detalle del evento (docs/4_DESIGN.md §7.3). Estado, clima y calendario llegan en fases 5–7. */
+export default function EventDetailScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { colors } = useAppTheme();
+  const router = useRouter();
+  const showNotice = useNotice();
+  const query = useEvent(id);
+  const remove = useDeleteEvent(id);
+  const [confirming, setConfirming] = useState(false);
+  const event = query.data;
+
+  if (!event) return <EventLoadState query={query} />;
+
+  async function confirmDelete() {
+    setConfirming(false);
+    try {
+      await remove.mutateAsync();
+    } catch (error) {
+      showNotice(
+        error instanceof OfflineError
+          ? strings.eventErrors.offlineDelete
+          : strings.eventErrors.unknown,
+      );
+      return;
+    }
+    router.back();
+    showNotice(texts.deleted);
+  }
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <Appbar.Header>
+        <Appbar.BackAction
+          style={touchTarget}
+          onPress={() => router.back()}
+          testID="event-back"
+          accessibilityLabel={texts.back}
+        />
+        <Appbar.Content title={texts.title} />
+        <Appbar.Action
+          icon="pencil"
+          style={touchTarget}
+          onPress={() => router.push(`/events/${id}/edit`)}
+          testID="event-edit"
+          accessibilityLabel={texts.edit}
+        />
+        <Appbar.Action
+          icon="trash-can-outline"
+          style={touchTarget}
+          onPress={() => setConfirming(true)}
+          testID="event-delete"
+          accessibilityLabel={texts.delete}
+        />
+      </Appbar.Header>
+
+      <ScrollView contentContainerStyle={{ padding: 16, gap: 12 }}>
+        <Text variant="headlineSmall" accessibilityRole="header" testID="event-detail-title">
+          {event.title}
+        </Text>
+        <StatusChip status={event.status} />
+
+        <InfoRow icon="clock-outline" text={formatEventRange(event)} testID="event-detail-range" />
+        {event.place && (
+          <InfoRow icon="map-marker-outline" text={event.place} testID="event-detail-place" />
+        )}
+        {event.description && (
+          <Text variant="bodyLarge" testID="event-detail-description">
+            {event.description}
+          </Text>
+        )}
+      </ScrollView>
+
+      <Portal>
+        <Dialog visible={confirming} onDismiss={() => setConfirming(false)} testID="delete-dialog">
+          <Dialog.Title accessibilityRole="header">{texts.deleteTitle}</Dialog.Title>
+          <Dialog.Content>
+            <Text variant="bodyMedium">{texts.deleteBody}</Text>
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button
+              onPress={() => setConfirming(false)}
+              testID="delete-cancel"
+              accessibilityLabel={texts.cancel}
+            >
+              {texts.cancel}
+            </Button>
+            <Button
+              textColor={colors.error}
+              onPress={() => void confirmDelete()}
+              testID="delete-confirm"
+              accessibilityLabel={texts.deleteConfirm}
+            >
+              {texts.deleteConfirm}
+            </Button>
+          </Dialog.Actions>
+        </Dialog>
+      </Portal>
+    </View>
+  );
+}
+
+function InfoRow({
+  icon,
+  text,
+  testID,
+}: {
+  icon: 'clock-outline' | 'map-marker-outline';
+  text: string;
+  testID: string;
+}) {
+  const { colors } = useAppTheme();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <MaterialCommunityIcons name={icon} size={20} color={colors.onSurfaceVariant} />
+      <Text variant="bodyMedium" style={{ flex: 1 }} testID={testID}>
+        {text}
+      </Text>
+    </View>
+  );
+}

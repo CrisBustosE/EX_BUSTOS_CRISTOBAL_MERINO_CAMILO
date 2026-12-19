@@ -2,7 +2,7 @@ import { addDays, format, isSameDay, startOfDay } from 'date-fns';
 import { es } from 'date-fns/locale';
 
 import { strings } from '@/constants/strings';
-import type { Event } from '@/domain/types';
+import type { Event, EventSummary } from '@/domain/types';
 
 // Todas las funciones formatean en la zona horaria local del dispositivo: los instantes se
 // guardan en UTC y se muestran en hora local (docs/2_DOMAIN.md §3.2). Horas siempre en
@@ -49,6 +49,35 @@ export function isAllDay(event: Pick<Event, 'startsAt' | 'endsAt'>): boolean {
 /** Hora del riel horario del calendario: `"09:00"` o `"Todo el día"` (docs/4_DESIGN.md §7.2). */
 export function formatRailTime(event: Pick<Event, 'startsAt' | 'endsAt'>): string {
   return isAllDay(event) ? strings.dateFormat.allDay : formatTime(event.startsAt);
+}
+
+/**
+ * Etiqueta accesible de la tarjeta de la lista (docs/4_DESIGN.md §7.2):
+ * `"Clase de cálculo, 09:00 a 10:30, Sala 204, estado Asistí"`. Sin lugar se omite ese tramo.
+ */
+export function eventCardLabel(event: EventSummary): string {
+  const time = isAllDay(event)
+    ? strings.dateFormat.allDay.toLowerCase()
+    : `${formatTime(event.startsAt)} a ${formatTime(event.endsAt)}`;
+  const parts = [event.title, time, event.place, `estado ${strings.eventStatus[event.status]}`];
+  return parts.filter(Boolean).join(', ');
+}
+
+/** Anuncio de un día del calendario: `"17 de diciembre, 2 eventos"` (docs/4_DESIGN.md §7.2). */
+export function dayAnnouncement(date: Date, count: number): string {
+  const day = format(date, "d 'de' MMMM", { locale: es });
+  if (count === 0) return day;
+  return `${day}, ${count === 1 ? '1 evento' : `${count} eventos`}`;
+}
+
+/**
+ * Fecha de inicio por defecto de un evento nuevo en el día elegido: las 09:00, o la próxima
+ * hora en punto si ese día es hoy y las 09:00 ya pasaron.
+ */
+export function defaultStart(day: Date, now: Date): Date {
+  const nineAm = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 9);
+  if (!isSameDay(day, now) || nineAm.getTime() > now.getTime()) return nineAm;
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), now.getHours() + 1);
 }
 
 /**

@@ -3,6 +3,7 @@ import { Appbar, Button, Dialog, Menu, Portal } from 'react-native-paper';
 
 import { strings } from '@/constants/strings';
 import { signOut } from '@/services/auth';
+import { touchTarget } from '@/theme';
 
 /**
  * Menú "⋮" de la barra superior del calendario (docs/4_DESIGN.md §7.2). Cerrar sesión pide
@@ -20,6 +21,7 @@ export function AppMenu() {
         anchor={
           <Appbar.Action
             icon="dots-vertical"
+            style={touchTarget}
             onPress={() => setMenuVisible(true)}
             testID="menu-open"
             accessibilityLabel={strings.menu.more}

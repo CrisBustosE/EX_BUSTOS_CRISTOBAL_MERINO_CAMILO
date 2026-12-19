@@ -50,6 +50,64 @@ export const strings = {
     cancel: 'Cancelar',
   },
 
+  // Calendario (app/(app)/index.tsx, docs/4_DESIGN.md §7.2)
+  calendar: {
+    newEvent: 'Nuevo evento',
+    previousMonth: 'Mes anterior',
+    nextMonth: 'Mes siguiente',
+    empty: 'No hay eventos este día.',
+    emptyHint: 'Toca Nuevo evento para crear uno.',
+    loadError: 'No se pudieron cargar tus eventos.',
+    retry: 'Reintentar',
+  },
+
+  // Detalle del evento (app/(app)/events/[id].tsx, docs/4_DESIGN.md §7.3)
+  eventDetail: {
+    title: 'Evento',
+    back: 'Volver',
+    edit: 'Editar evento',
+    delete: 'Eliminar evento',
+    deleteTitle: '¿Eliminar este evento?',
+    deleteBody: 'Esta acción no se puede deshacer.',
+    deleteConfirm: 'Eliminar',
+    cancel: 'Cancelar',
+    deleted: 'Evento eliminado',
+    notFound: 'No se encontró el evento.',
+    loadError: 'No se pudo cargar el evento.',
+    retry: 'Reintentar',
+  },
+
+  // Formulario de evento (components/events/EventForm.tsx, docs/4_DESIGN.md §7.4)
+  eventForm: {
+    newTitle: 'Nuevo evento',
+    editTitle: 'Editar evento',
+    close: 'Cerrar',
+    titleField: 'Título',
+    descriptionField: 'Descripción',
+    placeField: 'Lugar',
+    required: 'obligatorio',
+    start: 'Inicio',
+    end: 'Término',
+    startDate: 'Fecha de inicio',
+    startTime: 'Hora de inicio',
+    endDate: 'Fecha de término',
+    endTime: 'Hora de término',
+    tapToChange: 'Toca para cambiar',
+    save: 'Guardar evento',
+    created: 'Evento creado',
+    saved: 'Cambios guardados',
+    discardTitle: '¿Descartar los cambios?',
+    keepEditing: 'Seguir editando',
+    discard: 'Descartar',
+  },
+
+  // Errores de red al guardar o eliminar eventos (docs/4_DESIGN.md §7.4, §8)
+  eventErrors: {
+    offlineSave: 'Sin conexión. Tu evento no se guardó; inténtalo de nuevo.',
+    offlineDelete: 'Sin conexión. El evento no se eliminó; inténtalo de nuevo.',
+    unknown: 'No se pudo completar la acción. Inténtalo de nuevo más tarde.',
+  },
+
   // Dominio: etiquetas compartidas por varias pantallas (domain/)
   eventStatus: {
     pending: 'Sin respuesta',

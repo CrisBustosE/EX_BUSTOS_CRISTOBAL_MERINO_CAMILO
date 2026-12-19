@@ -35,6 +35,9 @@ export type Event = {
   createdAt: Date;
 };
 
+/** Columnas mínimas de un evento para la lista del calendario (no incluye descripción ni clima). */
+export type EventSummary = Pick<Event, 'id' | 'title' | 'startsAt' | 'endsAt' | 'place' | 'status'>;
+
 /** Datos editables de un evento: lo que produce el formulario ya validado. */
 export type EventInput = Pick<
   Event,
