@@ -56,3 +56,21 @@ Verificado tras las correcciones:
 - Tema oscuro con el encabezado nuevo (`docs/img/fase4-tema-oscuro-cabecera.png`).
 - Las flechas nuevas cambian de mes.
 - Error del formulario: campo "Título, obligatorio" y texto "Escribe un título." en una región `polite`.
+
+## Decisiones y hallazgos
+
+### Android 17 (API 37): permiso de red local
+El emulador pide `ACCESS_LOCAL_NETWORK` ("dispositivos cercanos") al abrir el development build. Si se deniega, la app no llega a Metro y muestra "Unable to load script". Se resuelve con `adb shell pm grant com.asisto.app android.permission.ACCESS_LOCAL_NETWORK` y `adb reverse tcp:8081 tcp:8081`. Las pruebas E2E deben concederlo en el setup (`AGENTS.md` §9: `pm revoke` solo para el permiso que se prueba).
+
+### Red irregular
+- `networkMode: 'always'`: con el modo por defecto TanStack Query pausa las consultas sin red y el spinner no termina; así fallan de inmediato y se muestra el error con "Reintentar".
+- `refetchOnReconnect: true` hay que activarlo a mano: con `networkMode: 'always'` TanStack lo deja en `false` y las consultas con error no se recuperaban al volver la red.
+- Guardar usa solo `isConnected`: `isInternetReachable` da falsos negativos en redes que bloquean su ping de comprobación.
+
+### Un test en verde no prueba la accesibilidad
+El test de la etiqueta de la tarjeta pasaba mientras TalkBack no la habría leído: `Card` de Paper pone `accessibilityLabel` en un contenedor no enfocable y el elemento pulsable interno solo tenía el texto del título. Por eso la pasada manual con voz de TalkBack queda en la fase 8 (`docs/5_MVP.md`).
+
+### Entorno de pruebas
+- Metro en modo CI no recarga: hay que reiniciarlo para ver cambios de código.
+- Los gestos de TalkBack inyectados con `adb input` no mueven el foco en el emulador.
+- `uiautomator dump` lista también los nodos ocultos con `importantForAccessibility="no-hide-descendants"`, que TalkBack no ve.
