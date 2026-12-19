@@ -78,7 +78,7 @@ Equipo: **Cristóbal Bustos** y **Camilo Meriño**. Entrega: viernes 25 de dicie
 
 ### 2.3 Informe y README
 
-El informe vale 34 de los 100 puntos solo en conceptos, patrones y comparación, y no depende del código. Se escribe en paralelo desde el viernes 18, primero en el README (sección por sección) y al final se condensa al Word/PDF de 6 páginas.
+El informe vale 34 de los 100 puntos solo en conceptos, patrones y comparación, y no depende del código. Por indicación del profesor, el informe se entrega en el `README.md` del repositorio, sin documento aparte: cada responsable escribe ahí su sección desde el viernes 18.
 
 | Sección | Responsable | Base | Fecha objetivo |
 |---------|-------------|------|----------------|
@@ -89,7 +89,7 @@ El informe vale 34 de los 100 puntos solo en conceptos, patrones y comparación,
 | Periféricos, APIs y optimización | Camilo (clima) y Cristóbal (calendario) | `3_STACK.md` §3.5, §3.6 | mar 22 |
 | Pruebas, resultados y limitaciones | Camilo | evidencias de `docs/evidencia/` | mié 23 |
 | Alcance y decisiones (indicaciones del profesor) | Cristóbal | `1_BRIEF.md` §6, §7 | vie 18 |
-| Portada, formato y condensación a 6 páginas | Cristóbal | formato de `Examen.pdf` | mié 23 |
+| Encabezado del README (asignatura, profesor e integrantes) y revisión final | Cristóbal | — | mié 23 |
 
 ### 2.4 Si el tiempo no alcanza
 
@@ -289,13 +289,13 @@ Si no se implementa, el criterio 18 pasa a "Fuera de alcance" en `1_BRIEF.md`.
 
 ### Fase 11 · Entrega
 
-**Referencia:** `docs/requerimientos/Examen.pdf` (formato de entrega; PDF solo local, el formato queda resumido abajo).
+**Referencia:** `docs/requerimientos/Examen.pdf` (PDF solo local). Por indicación del profesor, el informe va en el `README.md` y no en Word/PDF.
 
 - [ ] `npm audit --omit=dev` sin vulnerabilidades altas ni críticas; las de desarrollo, documentadas.
 - [ ] Verificación final: `typecheck`, `lint`, `test`, `test:rls` y E2E en verde.
 - [ ] APK release final y su sha256.
-- [ ] Informe (Word o PDF, 6 páginas, Arial 12, interlineado 1,15, justificado, páginas numeradas, portada con asignatura, logo, profesor e integrantes), con los temas de la sección 6 y el reparto de 2.3.
-- [ ] Archivo `EX_BUSTOS_CRISTOBAL_MERINO_CAMILO` (informe) y proyecto completo en `.rar` o ruta de Git.
+- [ ] Informe en `README.md`, con los temas de la sección 6 y el reparto de 2.3.
+- [ ] Entrega: proyecto completo (ruta de Git o `.rar`), con el informe en el README.
 
 ## 5. Trazabilidad: criterios de aceptación
 
