@@ -5,12 +5,14 @@ import { useColorScheme } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 
 import { EnvError } from '@/components/EnvError';
+import { useForecastCacheCleanup } from '@/hooks/useForecastCacheCleanup';
 import { missingEnv } from '@/lib/env';
 import { queryClient } from '@/lib/queryClient';
 import { darkTheme, lightTheme } from '@/theme';
 
 export default function RootLayout() {
   const theme = useColorScheme() === 'dark' ? darkTheme : lightTheme;
+  useForecastCacheCleanup();
 
   return (
     <QueryClientProvider client={queryClient}>
