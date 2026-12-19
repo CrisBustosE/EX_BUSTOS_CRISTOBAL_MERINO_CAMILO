@@ -136,12 +136,12 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 **Objetivo:** tabla `events` segura y verificada.
 **Criterios:** 4 (restricciones), 7.
 
-- [ ] Migración `supabase/migrations/*_create_events.sql` según `2_DOMAIN.md` §7.1: columnas, `check`, índice `(user_id, starts_at)`, RLS con `(select auth.uid()) = user_id` en `select`, `insert`, `update` y `delete`.
-- [ ] Aplicar la migración con Supabase CLI.
-- [ ] `npm run db:types` → `types/database.ts`.
-- [ ] Usuarios de prueba A y B creados y confirmados desde el panel; credenciales en `.env.test`.
-- [ ] `__tests__/security/rls.test.ts` (`3_STACK.md` §6.3): B no lee, edita ni borra eventos de A; insertar con `user_id` ajeno falla; los `check` rechazan título vacío, término <= inicio, `status` inválido y ubicación incompleta. Borra al final los eventos que crea.
-- [ ] Advisors de seguridad de Supabase sin alertas.
+- [x] Migración `supabase/migrations/*_create_events.sql` según `2_DOMAIN.md` §7.1: columnas, `check`, índice `(user_id, starts_at)`, RLS con `(select auth.uid()) = user_id` en `select`, `insert`, `update` y `delete`.
+- [x] Aplicar la migración con Supabase CLI.
+- [x] `npm run db:types` → `types/database.ts`.
+- [x] Usuarios de prueba A y B creados y confirmados desde el panel; credenciales en `.env.test`.
+- [x] `__tests__/security/rls.test.ts` (`3_STACK.md` §6.3): B no lee, edita ni borra eventos de A; insertar con `user_id` ajeno falla; los `check` rechazan título vacío, término <= inicio, `status` inválido y ubicación incompleta. Borra al final los eventos que crea.
+- [x] Advisors de seguridad de Supabase sin alertas.
 
 **Terminado cuando:** `npm run test:rls` pasa.
 
