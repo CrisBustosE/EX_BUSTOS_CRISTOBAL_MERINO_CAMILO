@@ -183,16 +183,16 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 **Criterios:** 3, 4, 5, 6.
 **Diseño:** `4_DESIGN.md` §7.2, §7.3, §7.4.
 
-- [ ] `services/events.ts`: listar por rango del mes (solo columnas necesarias), obtener, crear, editar, eliminar.
-- [ ] Hooks `useEvents(month)`, `useEvent(id)` y mutaciones con invalidación de caché.
-- [ ] Calendario mensual (`react-native-calendars`) con tema MD3: lunes primero, español, punto en días con eventos (`selectedDotColor` = `onPrimary`), anuncio "17 de diciembre, 2 eventos".
-- [ ] Lista del día con riel horario, "Todo el día", eventos de varios días solo en su día de inicio, relleno inferior para el FAB.
-- [ ] Estados vacío y de error con "Reintentar".
-- [ ] FAB extendido "Nuevo evento" con el día seleccionado como fecha inicial.
-- [ ] Formulario nuevo/editar: campos, selectores nativos de fecha y hora con `accessibilityLabel` completo, término que conserva la duración, contadores, "Guardar evento" al final del scroll, `Dialog` de descartar cambios.
-- [ ] Detalle: título, chip de estado, fecha y hora completas, lugar, descripción; eliminar con `Dialog` y `Snackbar` "Evento eliminado".
-- [ ] Sin conexión (NetInfo): crear, editar y eliminar muestran el mensaje y conservan el formulario.
-- [ ] Pruebas Jest: formulario (errores por campo), tarjeta (etiqueta accesible), lista vacía.
+- [x] `services/events.ts`: listar por rango del mes (solo columnas necesarias), obtener, crear, editar, eliminar.
+- [x] Hooks `useEvents(month)`, `useEvent(id)` y mutaciones con invalidación de caché.
+- [x] Calendario mensual (`react-native-calendars`) con tema MD3: lunes primero, español, punto en días con eventos (`selectedDotColor` = `onPrimary`), anuncio "17 de diciembre, 2 eventos".
+- [x] Lista del día con riel horario, "Todo el día", eventos de varios días solo en su día de inicio, relleno inferior para el FAB.
+- [x] Estados vacío y de error con "Reintentar".
+- [x] FAB extendido "Nuevo evento" con el día seleccionado como fecha inicial.
+- [x] Formulario nuevo/editar: campos, selectores nativos de fecha y hora con `accessibilityLabel` completo, término que conserva la duración, contadores, "Guardar evento" al final del scroll, `Dialog` de descartar cambios.
+- [x] Detalle: título, chip de estado, fecha y hora completas, lugar, descripción; eliminar con `Dialog` y `Snackbar` "Evento eliminado".
+- [x] Sin conexión (NetInfo): crear, editar y eliminar muestran el mensaje y conservan el formulario.
+- [x] Pruebas Jest: formulario (errores por campo), tarjeta (etiqueta accesible), lista vacía.
 
 **Terminado cuando:** los criterios 3–6 se cumplen en el emulador.
 
@@ -255,6 +255,7 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 - [ ] `Dialog` previo a cada permiso y `Snackbar` con acción "Ajustes" al denegar (`4_DESIGN.md` §7.7).
 - [ ] Checklist `4_DESIGN.md` §9 en todas las pantallas, en claro y oscuro.
 - [ ] TalkBack en los flujos principales; fuente del sistema al 200 %; teclado externo.
+- [ ] Pasada manual con voz de TalkBack (orden de foco y lectura de la tarjeta del evento, el calendario, el formulario y el detalle); en la fase 4 solo se revisó el árbol de accesibilidad (`docs/evidencia/fase4.md`).
 - [ ] Accessibility Scanner de Google sin advertencias.
 - [ ] Reducción de animaciones respetada.
 - [ ] Revisión de textos contra `4_DESIGN.md` §8.

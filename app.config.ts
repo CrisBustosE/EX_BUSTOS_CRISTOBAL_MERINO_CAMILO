@@ -19,7 +19,7 @@ const config: ExpoConfig = {
     },
     predictiveBackGestureEnabled: false,
   },
-  plugins: ['expo-router', 'expo-status-bar'],
+  plugins: ['expo-router', 'expo-status-bar', '@react-native-community/datetimepicker'],
   experiments: { typedRoutes: true },
 };
 

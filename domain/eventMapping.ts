@@ -4,6 +4,7 @@ import {
   type Event,
   type EventInput,
   type EventStatus,
+  type EventSummary,
   type ReminderOffset,
 } from '@/domain/types';
 import type { Database } from '@/types/database';
@@ -22,6 +23,12 @@ export type EventWrite = Pick<
   | 'weather_location_name'
   | 'weather_latitude'
   | 'weather_longitude'
+>;
+
+/** Fila parcial que devuelve la consulta de la lista (solo las columnas necesarias). */
+export type EventSummaryRow = Pick<
+  EventRow,
+  'id' | 'title' | 'starts_at' | 'ends_at' | 'place' | 'status'
 >;
 
 function isEventStatus(value: string): value is EventStatus {
@@ -60,6 +67,21 @@ export function eventFromRow(row: EventRow): Event {
         ? row.reminder_offset_minutes
         : null,
     createdAt: new Date(row.created_at),
+  };
+}
+
+/** Convierte la fila parcial de la lista del calendario en un `EventSummary`. */
+export function summaryFromRow(row: EventSummaryRow): EventSummary {
+  if (!isEventStatus(row.status)) {
+    throw new Error(`Estado de evento desconocido: ${row.status}`);
+  }
+  return {
+    id: row.id,
+    title: row.title,
+    startsAt: new Date(row.starts_at),
+    endsAt: new Date(row.ends_at),
+    place: row.place,
+    status: row.status,
   };
 }
 
