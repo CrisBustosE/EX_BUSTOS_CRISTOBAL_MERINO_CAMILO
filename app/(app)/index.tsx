@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import { Appbar, Text } from 'react-native-paper';
 
+import { AppMenu } from '@/components/AppMenu';
 import { strings } from '@/constants/strings';
 import { useAppTheme } from '@/theme';
 
@@ -12,6 +13,7 @@ export default function HomeScreen() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Appbar.Header>
         <Appbar.Content title={strings.app.name} />
+        <AppMenu />
       </Appbar.Header>
       <View style={{ padding: 16, gap: 4 }}>
         <Text variant="headlineSmall" style={{ color: colors.primary }}>

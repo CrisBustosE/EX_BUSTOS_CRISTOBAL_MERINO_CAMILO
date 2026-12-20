@@ -151,12 +151,12 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 **Criterios:** 1, 2.
 **Diseño:** `4_DESIGN.md` §7.1, §8.
 
-- [ ] `lib/supabase.ts` con `AsyncStorage` y `autoRefreshToken` ligado a `AppState` (`3_STACK.md` §3.3).
-- [ ] `AuthProvider` con la sesión; guarda de ruta en `(app)/_layout.tsx`.
-- [ ] Pantallas Iniciar sesión y Crear cuenta con React Hook Form + Zod, `HelperText` por campo y `Snackbar` para errores de servidor.
-- [ ] Mensajes para credenciales inválidas, email ya registrado y sin conexión.
-- [ ] Menú "⋮" del calendario con "Cerrar sesión" y `Dialog` de confirmación (`4_DESIGN.md` §7.2).
-- [ ] Pruebas Jest de los formularios (validación y errores).
+- [x] `lib/supabase.ts` con `AsyncStorage` y `autoRefreshToken` ligado a `AppState` (`3_STACK.md` §3.3).
+- [x] `AuthProvider` con la sesión; guarda de ruta en `(app)/_layout.tsx`.
+- [x] Pantallas Iniciar sesión y Crear cuenta con React Hook Form + Zod, `HelperText` por campo y `Snackbar` para errores de servidor.
+- [x] Mensajes para credenciales inválidas, email ya registrado y sin conexión.
+- [x] Menú "⋮" del calendario con "Cerrar sesión" y `Dialog` de confirmación (`4_DESIGN.md` §7.2).
+- [x] Pruebas Jest de los formularios (validación y errores).
 
 **Terminado cuando:** se puede crear cuenta, iniciar sesión, cerrar la app, reabrirla con la sesión activa y cerrar sesión.
 
