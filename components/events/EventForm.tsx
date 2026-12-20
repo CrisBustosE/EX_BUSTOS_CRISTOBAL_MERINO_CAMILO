@@ -17,6 +17,7 @@ import {
 } from 'react-native-paper';
 import { addMilliseconds, differenceInMilliseconds, set } from 'date-fns';
 
+import { WeatherLocationField } from '@/components/weather/WeatherLocationField';
 import { strings } from '@/constants/strings';
 import { formatLongDate, formatShortDate, formatTime } from '@/domain/dateFormat';
 import { eventFormSchema, type EventFormValues } from '@/domain/eventSchema';
@@ -202,6 +203,18 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
                 />
                 <FieldHelper error={errors.place?.message} testID="event-place" />
               </>
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="weatherLocation"
+            render={({ field }) => (
+              <WeatherLocationField
+                value={field.value}
+                onChange={field.onChange}
+                error={errors.weatherLocation?.message}
+              />
             )}
           />
 

@@ -6,6 +6,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import { EventLoadState } from '@/components/events/EventLoadState';
 import { StatusChip } from '@/components/events/StatusChip';
+import { EventWeather } from '@/components/weather/EventWeather';
 import { useNotice } from '@/components/NoticeProvider';
 import { strings } from '@/constants/strings';
 import { formatEventRange } from '@/domain/dateFormat';
@@ -15,7 +16,7 @@ import { touchTarget, useAppTheme } from '@/theme';
 
 const texts = strings.eventDetail;
 
-/** Detalle del evento (docs/4_DESIGN.md §7.3). Estado, clima y calendario llegan en fases 5–7. */
+/** Detalle del evento (docs/4_DESIGN.md §7.3). Estado y calendario llegan en las fases 5 y 7. */
 export default function EventDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useAppTheme();
@@ -85,6 +86,8 @@ export default function EventDetailScreen() {
             {event.description}
           </Text>
         )}
+
+        <EventWeather event={event} onAddLocation={() => router.push(`/events/${id}/edit`)} />
       </ScrollView>
 
       <Portal>

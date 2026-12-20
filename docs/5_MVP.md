@@ -220,9 +220,9 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 - [x] Caché persistente `forecastCache` en AsyncStorage (TTL 1 h, clave de `2_DOMAIN.md` §3.5) + limpieza de entradas pasadas al abrir la app.
 - [x] Hook `useForecast(event)` que usa `resolveWeatherState` y nunca llama a la API en `no_location`, `started`, `too_far` u `offline`.
 - [x] `WeatherSection` con los 7 estados, "Reintentar", "Consultado a las HH:MM" y la atribución "Datos del clima: Open-Meteo (CC BY 4.0)".
-- [ ] "Usar mi ubicación actual": `Dialog` de permiso → `expo-location` → geocodificador del sistema.
-- [ ] "Buscar comuna o ciudad": pantalla con debounce de 400 ms, mínimo 2 caracteres y sus estados.
-- [ ] Chip de ubicación con opción de quitarla.
+- [x] "Usar mi ubicación actual": `Dialog` de permiso → `expo-location` → geocodificador del sistema.
+- [x] "Buscar comuna o ciudad": pantalla con debounce de 400 ms, mínimo 2 caracteres y sus estados.
+- [x] Chip de ubicación con opción de quitarla.
 - [x] Pruebas Jest: cliente con `fetch` simulado (éxito, timeout, error, hora ausente → `too_far`), caché con TTL, `WeatherSection` en cada estado.
 
 **Terminado cuando:** los criterios 11–14 se cumplen y, para un evento a más de 7 días, no sale ninguna petición a Open-Meteo.
