@@ -125,6 +125,7 @@ Permisos declarados en `app.config.ts` y pedidos solo al usar la función.
 ### 3.7 Build
 
 - El proyecto vive en una **ruta corta** (`C:\dev\...`) para no superar el límite de 260 caracteres de rutas de Windows durante la compilación nativa.
+- Con `react-native-gesture-handler` 3.x la ruta corta no basta en Windows: hace falta `LongPathsEnabled=1` en el registro y ninja ≥ 1.12 en `Sdk\cmake\3.22.1\bin` (expo/expo#36274).
 - **Desarrollo**: `npx expo prebuild` genera `android/`; `npx expo run:android` compila e instala el development build local.
 - **APK para E2E y entrega**: `cd android && gradlew assembleRelease`. El APK queda en `android/app/build/outputs/apk/release/`.
 - `android/` va en `.gitignore`: se regenera con `npx expo prebuild`.

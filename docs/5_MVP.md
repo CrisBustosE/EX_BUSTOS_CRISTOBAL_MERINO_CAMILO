@@ -268,8 +268,8 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 **Referencia:** `3_STACK.md` §6.2.
 
 - [ ] `cd android && gradlew assembleRelease` → APK en `android/app/build/outputs/apk/release/`.
-- [ ] Paquete `e2e/` con su `package.json`, `APPIUM_HOME` local, Appium 3.x + UiAutomator2 + WebdriverIO 9.
-- [ ] Helpers `resetApp`, permisos y `adb`; hook `afterTest` con captura y page source.
+- [x] Paquete `e2e/` con su `package.json`, `APPIUM_HOME` local, Appium 3.x + UiAutomator2 + WebdriverIO 9.
+- [x] Helpers `resetApp`, permisos y `adb`; hook `afterTest` con captura y page source.
 - [ ] Specs `*.e2e.ts` de los 6 flujos de `3_STACK.md` §6.2.
 - [ ] Reglas de método: sha256 del APK instalado antes y después, arranque en frío antes de las corridas finales, logs con nombre único, `pm revoke` solo en el setup.
 - [ ] Corrida final completa en verde con logs guardados.
