@@ -238,7 +238,7 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 - [x] `services/deviceCalendar.ts` con `expo-calendar`: listar calendarios con escritura, crear, actualizar, eliminar y leer eventos por rango (incluidas repeticiones).
 - [x] Exportar desde el detalle (elegir calendario si hay varios); chip "Ya está en tu calendario".
 - [x] Sin calendarios con escritura: mensaje "No hay calendarios disponibles para guardar. Añade una cuenta en Ajustes > Cuentas." con botón "Ajustes" (distinto de permiso denegado).
-- [ ] Propagación de vínculos `exported`: editar, eliminar y prefijo "Cancelado: "; si el evento del dispositivo ya no existe, quitar vínculo y avisar.
+- [x] Propagación de vínculos `exported`: editar, eliminar y prefijo "Cancelado: "; si el evento del dispositivo ya no existe, quitar vínculo y avisar.
 - [ ] Pantalla Importar: rango (hoy a 30 días), lista agrupada por día, filas ya importadas deshabilitadas, "Importar N eventos", día completo a 00:00–00:00, repeticiones con `deviceEventId` compuesto.
 - [ ] Eliminar un evento importado solo quita el vínculo.
 - [ ] Pruebas Jest con `expo-calendar` simulado: duplicados, recurrentes, día completo, evento borrado fuera de la app, sin calendarios con escritura. **Son la prueba de las reglas de vínculos.**

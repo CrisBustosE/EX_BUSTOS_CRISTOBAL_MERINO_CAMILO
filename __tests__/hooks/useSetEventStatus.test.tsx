@@ -6,6 +6,13 @@ import type { Event, EventSummary } from '@/domain/types';
 import { useSetEventStatus } from '@/hooks/useEvents';
 import { updateEventStatus } from '@/services/events';
 
+jest.mock('@/components/AuthProvider', () => ({
+  useAuth: () => ({ session: { user: { id: 'u1' } }, loading: false }),
+}));
+jest.mock('@/services/calendarSync', () => ({
+  syncExportedEvent: jest.fn().mockResolvedValue('none'),
+  unlinkDeletedEvent: jest.fn().mockResolvedValue('none'),
+}));
 jest.mock('@/services/events', () => ({
   updateEventStatus: jest.fn(),
   createEvent: jest.fn(),

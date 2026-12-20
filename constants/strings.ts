@@ -149,6 +149,10 @@ export const strings = {
     denied: 'Sin acceso a tu calendario. Puedes activarlo en Ajustes.',
     exported: 'Evento añadido a tu calendario',
     exportError: 'No se pudo añadir el evento. Inténtalo de nuevo.',
+    // Resultado de propagar un cambio al evento exportado (docs/2_DOMAIN.md §6.2).
+    syncMissing: 'El evento ya no estaba en tu calendario; se quitó el vínculo.',
+    syncFailed: 'No se pudo actualizar tu calendario. Revisa el acceso en Ajustes.',
+    unlinkFailed: 'No se pudo quitar el evento de tu calendario.',
   },
   // Permiso de calendario (docs/4_DESIGN.md §7.7)
   calendarPermission: {

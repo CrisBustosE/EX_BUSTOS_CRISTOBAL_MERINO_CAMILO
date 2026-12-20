@@ -8,6 +8,7 @@ import { EventLoadState } from '@/components/events/EventLoadState';
 import { DeviceCalendarSection } from '@/components/events/DeviceCalendarSection';
 import { StatusChip } from '@/components/events/StatusChip';
 import { StatusSection } from '@/components/events/StatusSection';
+import { withSyncNotice } from '@/components/events/syncNotice';
 import { EventWeather } from '@/components/weather/EventWeather';
 import { useNotice } from '@/components/NoticeProvider';
 import { strings } from '@/constants/strings';
@@ -15,6 +16,7 @@ import { formatEventRange } from '@/domain/dateFormat';
 import type { EventStatus } from '@/domain/types';
 import { useDeleteEvent, useEvent, useSetEventStatus } from '@/hooks/useEvents';
 import { useNow } from '@/hooks/useNow';
+import type { SyncResult } from '@/services/calendarSync';
 import { OfflineError } from '@/services/events';
 import { touchTarget, useAppTheme } from '@/theme';
 
@@ -37,8 +39,9 @@ export default function EventDetailScreen() {
 
   async function confirmDelete() {
     setConfirming(false);
+    let sync: SyncResult;
     try {
-      await remove.mutateAsync();
+      sync = await remove.mutateAsync();
     } catch (error) {
       showNotice(
         error instanceof OfflineError
@@ -48,12 +51,14 @@ export default function EventDetailScreen() {
       return;
     }
     router.back();
-    showNotice(texts.deleted);
+    showNotice(withSyncNotice(texts.deleted, sync, strings.deviceCalendar.unlinkFailed));
   }
 
   async function changeStatus(status: EventStatus) {
     try {
-      await setStatus.mutateAsync(status);
+      const sync = await setStatus.mutateAsync(status);
+      const notice = withSyncNotice('', sync);
+      if (notice) showNotice(notice);
     } catch (error) {
       showNotice(
         error instanceof OfflineError
