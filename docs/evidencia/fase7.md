@@ -9,7 +9,7 @@ Fecha: 2026-12-20
 | `npm run typecheck` | Sin errores. |
 | `npm run lint` | 0 errores, 1 advertencia en `.expo/types/router.d.ts` (archivo generado). |
 | `npm test` | 28 suites, 245 pruebas en verde. |
-| Emulador | Pixel_8 (Android 17), development build. Criterios 9 y 10 cumplidos con un calendario `LOCAL` ("Asisto Test") y con la cuenta de Google de prueba `test.correo.078@gmail.com`. |
+| Emulador | Pixel_8 (Android 17), development build. Criterios 9 y 10 cumplidos con un calendario `LOCAL` ("Asisto Test") y con la cuenta de Google de prueba. |
 | Validación con Google | Exportar, importar, propagar el borrado y conservar el evento de origen al quitar el vínculo; ver la sección siguiente. |
 | Sin verificar | El spec `e2e/specs/calendar.e2e.ts` (flujo 4) no se ha corrido con Appium: falta `e2e/.env` y un APK release. Solo se probó el setup (`seedCalendar`, `deviceEventTitles`) y el typecheck de `e2e/`. Voz de TalkBack y Accessibility Scanner quedan para la fase 8. |
 
@@ -21,7 +21,7 @@ Cuenta agregada al emulador por el usuario. Tras abrir Google Calendar una vez a
 
 | Criterio | Flujo | Resultado | Captura |
 |---|---|---|---|
-| 9 | Exportar "F7 Tercero" con dos calendarios con escritura | El selector "Elige un calendario" lista "Asisto Test" y `test.correo.078@gmail.com` | `docs/img/fase7-selector-google.png` |
+| 9 | Exportar "F7 Tercero" con dos calendarios con escritura | El selector "Elige un calendario" lista "Asisto Test" y la cuenta de Google de prueba | `docs/img/fase7-selector-google.png` |
 | 9 | Elegir el calendario de Google | Chip "Ya está en tu calendario"; el evento queda en `calendar_id=2` | `docs/img/fase7-exportado-google.png` |
 | 9 | Sincronización | El evento pasó de `dirty=1`, `_sync_id=NULL` a tener `_sync_id` asignado por Google en menos de 45 s | — |
 | 10 | Importar, rango por defecto | Lista agrupada por día con eventos de ambos calendarios; el evento exportado sale deshabilitado con "Ya está en tu calendario" | `docs/img/fase7-importar-google.png` |
@@ -50,7 +50,7 @@ Calendario `LOCAL` "Asisto Test" (`calendar_access_level=700`) y eventos de prue
 | Hallazgo | Acción |
 |---|---|
 | El ícono del selector de calendarios usaba el color del proveedor (azul puro) y no contrastaba en tema oscuro. | Se quitó; el ícono usa el color del tema. |
-| El selector de calendarios muestra el nombre de la cuenta de Google como nombre del calendario (`test.correo.078@gmail.com`), que se corta en filas estrechas. | Es el nombre que entrega Android; sin cambio. |
+| El selector de calendarios muestra el nombre de la cuenta de Google como nombre del calendario, que se corta en filas estrechas. | Es el nombre que entrega Android; sin cambio. |
 | "Evento_de_Google" se ve como 13:00–14:00 y se sembró para las 10:00–11:00: la inserción con `adb` calculó los instantes con la zona horaria del equipo de desarrollo. | [INFERENCIA] Error de la siembra de prueba, no de la app; no se verificó contra la zona del emulador. |
 | Las filas de importación con nombre de calendario largo ocupan tres líneas. | Sin cambio; se revisa con la fuente grande en la fase 8. |
 
