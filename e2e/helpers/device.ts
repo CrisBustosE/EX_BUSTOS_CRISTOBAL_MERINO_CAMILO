@@ -54,3 +54,9 @@ export async function hideKeyboardIfShown(): Promise<void> {
 export function deviceDate(): string {
   return adb('shell', 'date', '+%Y-%m-%d').trim();
 }
+
+/** Desfase horario del emulador en formato ISO (`-03:00`), para construir horas locales. */
+export function deviceUtcOffset(): string {
+  const raw = adb('shell', 'date', '+%z').trim(); // p. ej. "-0300"
+  return `${raw.slice(0, 3)}:${raw.slice(3, 5)}`;
+}
