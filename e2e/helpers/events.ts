@@ -3,20 +3,29 @@ import { expect } from '@wdio/globals';
 import { deviceDate, hideKeyboardIfShown } from './device';
 import { byLabelStartingWith, byTestId, byText, scrollToTestId } from './selectors';
 
-/**
- * Día de mañana en el emulador, como `YYYY-MM-DD`, y si cae en el mes siguiente. Los eventos
- * de prueba se crean mañana: así la hora por defecto es siempre 09:00, aunque la prueba corra
- * de noche (hoy, después de las 23:00, la próxima hora en punto ya sería mañana).
- */
-export function tomorrow(): { date: string; nextMonth: boolean } {
+/** Un día del emulador, como `YYYY-MM-DD`, y cuántos meses hay que moverse en el calendario. */
+export type DeviceDay = { date: string; monthDelta: number };
+
+/** El día que está `offset` días después (o antes, si es negativo) de hoy en el emulador. */
+export function deviceDay(offset: number): DeviceDay {
   const [year, month, day] = deviceDate().split('-').map(Number);
-  const next = new Date(Date.UTC(year, month - 1, day + 1));
-  return { date: next.toISOString().slice(0, 10), nextMonth: next.getUTCMonth() !== month - 1 };
+  const target = new Date(Date.UTC(year, month - 1, day + offset));
+  const monthDelta = (target.getUTCFullYear() - year) * 12 + (target.getUTCMonth() - (month - 1));
+  return { date: target.toISOString().slice(0, 10), monthDelta };
 }
 
-/** Selecciona un día en el calendario, pasando al mes siguiente si hace falta. */
-export async function selectDay(day: { date: string; nextMonth: boolean }): Promise<void> {
-  if (day.nextMonth) await byTestId('calendar-next-month').click();
+/**
+ * Mañana en el emulador. Los eventos de prueba se crean mañana: así la hora por defecto es
+ * siempre 09:00, aunque la prueba corra de noche (hoy, después de las 23:00, la próxima hora
+ * en punto ya sería mañana).
+ */
+export const tomorrow = (): DeviceDay => deviceDay(1);
+
+/** Selecciona un día en el calendario, cambiando de mes si hace falta. */
+export async function selectDay(day: DeviceDay): Promise<void> {
+  for (let i = 0; i < Math.abs(day.monthDelta); i += 1) {
+    await byTestId(day.monthDelta > 0 ? 'calendar-next-month' : 'calendar-prev-month').click();
+  }
   await byTestId(`calendar-day-${day.date}`).click();
 }
 

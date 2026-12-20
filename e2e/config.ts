@@ -3,6 +3,8 @@ import path from 'node:path';
 import { config as loadEnv } from 'dotenv';
 
 loadEnv({ path: path.resolve(__dirname, '.env'), quiet: true });
+// URL y anon key de Supabase: las mismas del .env de la app (solo para preparar datos de prueba).
+loadEnv({ path: path.resolve(__dirname, '../.env'), quiet: true });
 
 export const APP_PACKAGE = 'com.asisto.app';
 export const UDID = process.env.E2E_UDID ?? 'emulator-5554';

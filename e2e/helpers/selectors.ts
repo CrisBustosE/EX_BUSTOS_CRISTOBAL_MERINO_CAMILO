@@ -23,3 +23,10 @@ export const scrollToTestId = (id: string) =>
 
 /** Elemento por su `accessibilityLabel` exacto (content-desc), p. ej. el ✕ de un Chip. */
 export const byLabel = (label: string) => $(`~${label}`);
+
+/**
+ * Elemento cuyo resource-id calza con la expresión regular (p. ej. botones del sistema).
+ * El patrón no debe llevar `\`: UiAutomator2 no deshace el escape de quote().
+ */
+export const byResourceIdMatching = (pattern: string) =>
+  $(`android=new UiSelector().resourceIdMatches(${quote(pattern)})`);
