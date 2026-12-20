@@ -233,7 +233,7 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 **Criterios:** 9, 10.
 **Reglas:** `2_DOMAIN.md` §6.2, §7.2. **Diseño:** `4_DESIGN.md` §7.3, §7.6, §7.7.
 
-- [ ] **Primera tarea · prueba de factibilidad (máx. 30 min)**: crear un calendario `LOCAL` con `adb shell content insert` como adaptador de sincronización (`caller_is_syncadapter=true`). Registrar el resultado real (comandos y salida) en `docs/evidencia/`. Define la estrategia E2E de `3_STACK.md` §6.2.
+- [x] **Primera tarea · prueba de factibilidad (máx. 30 min)**: crear un calendario `LOCAL` con `adb shell content insert` como adaptador de sincronización (`caller_is_syncadapter=true`). Registrar el resultado real (comandos y salida) en `docs/evidencia/`. Define la estrategia E2E de `3_STACK.md` §6.2.
 - [ ] `services/storage.ts`: `calendarLinks:{userId}` en AsyncStorage.
 - [ ] `services/deviceCalendar.ts` con `expo-calendar`: listar calendarios con escritura, crear, actualizar, eliminar y leer eventos por rango (incluidas repeticiones).
 - [ ] Exportar desde el detalle (elegir calendario si hay varios); chip "Ya está en tu calendario".
