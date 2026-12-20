@@ -1,0 +1,73 @@
+# Asisto
+
+**Asisto: gestión de eventos y asistencia**
+
+|             |                                                 |
+| ----------- | ----------------------------------------------- |
+| Asignatura  | Desarrollo de Aplicaciones Móviles              |
+| Sección     | 51                                              |
+| Profesor    | Boris Belmar Muñoz                              |
+| Integrantes | Cristóbal Bustos Espinace y Camilo Meriño Araya |
+
+App Android para gestionar eventos personales, registrar la asistencia, ver el clima de cada evento y sincronizarlo con el calendario del dispositivo; construida con React Native, Expo y Supabase.
+
+## Informe
+
+### 1. Conceptos fundamentales del framework
+
+Asisto usa React Native con Expo (SDK 58, React Native 0.88 y React 19.3), un marco organizado en capas:
+
+```mermaid
+flowchart TB
+  TS["Código TypeScript: app/, components/, theme/"] --> R["React: componentes, props, estado, hooks"]
+  R --> RN["React Native: Fabric y TurboModules sobre JSI, motor Hermes"]
+  RN --> A["Android nativo: vistas y APIs del sistema"]
+  ER["Expo Router: rutas desde app/"] -.-> R
+  EX["Expo SDK: módulos nativos, app.config.ts, prebuild"] -.-> RN
+```
+
+**React.** Biblioteca que describe la interfaz como un árbol de componentes. Un _componente_ es una función que recibe _props_ (datos de entrada de solo lectura) y devuelve _JSX_, una sintaxis parecida a XML que indica qué dibujar; `EnvError` recibe en la prop `names` las variables faltantes. El _estado_ es un dato que el componente conserva; si cambian el estado o las props, React vuelve a ejecutar el componente (_re-render_) y aplica solo las diferencias. Los _hooks_ son funciones `use…` que dan acceso a estado, contexto o efectos: en `app/_layout.tsx`, `useColorScheme()` elige `lightTheme` o `darkTheme`, y el componente se vuelve a renderizar si el sistema cambia de modo.
+
+**React Native.** Convierte los componentes de React en vistas nativas de Android, no en HTML dentro de una WebView: los `<View>` y `<Text>` de `app/(app)/index.tsx` son vistas del sistema. Desde la versión 0.82 usa solo la _Nueva Arquitectura_, que reemplaza el antiguo puente asíncrono por tres piezas. _JSI_ (JavaScript Interface) es una API en C++ con la que JavaScript y el código nativo se llaman directamente, sin serializar datos. _Fabric_ es el renderizador que crea y actualiza las vistas nativas. Los _TurboModules_ son módulos nativos con interfaz tipada que JavaScript invoca mediante JSI. El código lo ejecuta _Hermes_, el motor JavaScript por defecto, que en las compilaciones release lo precompila a bytecode.
+
+**Expo.** Herramientas y librerías sobre React Native. Su _SDK_ es una colección de módulos nativos listos para usar, como `expo-status-bar` en `app/_layout.tsx`. La configuración nativa se declara en `app.config.ts` (paquete `com.asisto.app`, íconos, plugins) y `npx expo prebuild` genera con ella la carpeta `android/`. Esto se llama _Continuous Native Generation_ (CNG): `android/` no se versiona, se regenera. La app se prueba en un _development build_, una compilación de depuración propia que admite cualquier módulo nativo, a diferencia de Expo Go, limitado a un conjunto fijo; por eso `npm start` usa `--dev-client`.
+
+**Expo Router.** Enrutador basado en archivos: cada archivo de `app/` es una pantalla y su ruta sale de su ubicación. Un _layout_ (`_layout.tsx`) envuelve las pantallas de su carpeta y define su navegador; los tres layouts del proyecto usan `<Stack>`. Una carpeta entre paréntesis es un _grupo_: organiza rutas sin agregar un segmento a la URL. Asisto separa `(auth)`, para login y registro, de `(app)`, para las pantallas con sesión iniciada; así, `app/(app)/index.tsx` es la ruta `/`.
+
+**Cómo se combinan.** El layout raíz envuelve la app en _providers_, componentes que comparten un valor con todo el árbol mediante el contexto de React. `QueryClientProvider` entrega la caché de TanStack Query, y `PaperProvider`, el tema Material Design 3 de `theme/index.ts`, que las pantallas leen con `useAppTheme()`.
+
+### 2. Comparación con otros frameworks
+
+Se comparan cuatro opciones para una app Android que usa periféricos y consume APIs. La comparación pone el foco en Ionic, la alternativa más cercana para un equipo que ya trabaja con TypeScript y tecnologías web.
+
+| Criterio                     | React Native + Expo                                | Ionic + Capacitor                                               | Flutter                                                                      | Kotlin nativo                                            |
+| ---------------------------- | -------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Cómo dibuja la UI            | Vistas nativas de Android (Fabric)                 | HTML y CSS dentro de una WebView                                | Motor propio que pinta cada píxel (Impeller, por defecto en Android API 29+) | Vistas nativas (Views o Jetpack Compose)                 |
+| Lenguaje                     | TypeScript                                         | TypeScript, HTML y CSS (con Angular, React o Vue)               | Dart                                                                         | Kotlin                                                   |
+| Capa entre código y pantalla | JavaScript en Hermes que llama a lo nativo vía JSI | JavaScript en la WebView; lo nativo, vía el puente de Capacitor | Dart compilado a código nativo, con su propio motor de dibujo                | Ninguna                                                  |
+| UI Material                  | React Native Paper (MD3)                           | Componentes de Ionic en modo `md`                               | Widgets Material de Flutter                                                  | Jetpack Compose Material 3                               |
+| Acceso a periféricos         | Módulos de Expo                                    | Plugins de Capacitor                                            | Plugins (paquetes de pub.dev)                                                | Directo                                                  |
+| Plataformas                  | Android, iOS y web                                 | Android, iOS y web                                              | Android, iOS, web y escritorio                                               | Android (Kotlin Multiplatform comparte código con otras) |
+| Curva para el equipo         | Baja (React y TypeScript)                          | Baja (web)                                                      | Media (Dart)                                                                 | Alta                                                     |
+
+**React Native + Expo**
+
+- Fortalezas: vistas nativas de Android escritas en React y TypeScript, que el equipo ya conoce; Expo genera el proyecto Android desde `app.config.ts` y `npx expo install` elige versiones compatibles con el SDK; comparte npm y las herramientas de prueba de JavaScript (Jest, React Native Testing Library).
+- Debilidades: las librerías nativas de terceros pueden tardar en ser compatibles con una versión nueva; los módulos nativos obligan a compilar un development build con Gradle; un error puede estar en JavaScript o en código nativo, lo que complica la depuración.
+
+**Ionic + Capacitor**
+
+- Fortalezas: se programa con tecnologías web y con Angular, React o Vue, y el mismo código puede publicarse como web o PWA; en Android, los componentes aplican estilos de Material Design (modo `md`) sin configuración; Capacitor expone APIs nativas (cámara, geolocalización, archivos) con una API JavaScript común.
+- Debilidades: la interfaz es HTML en una WebView, así que los componentes imitan Material Design sin ser vistas de Android y su fluidez depende de la WebView del dispositivo; si falta un plugin para una función nativa, hay que escribirlo en Java o Kotlin.
+
+**Flutter**
+
+- Fortalezas: la interfaz se ve igual en todos los dispositivos porque el motor dibuja cada píxel; trae un catálogo completo de widgets Material; la recarga en caliente (_hot reload_) agiliza el trabajo en la UI.
+- Debilidades: Dart es un lenguaje nuevo para el equipo y su ecosistema está separado de npm; los widgets reproducen el aspecto de Android en lugar de usar sus vistas, así que los cambios visuales del sistema llegan cuando Flutter los implementa.
+
+**Kotlin nativo**
+
+- Fortalezas: acceso directo a todas las APIs de Android, sin plugins; herramientas oficiales de Google, como Android Studio y Jetpack Compose con Material 3 y color dinámico desde Android 12.
+- Debilidades: el código solo sirve para Android, salvo que se adopte Kotlin Multiplatform (y Compose Multiplatform para la UI); el equipo tendría que aprender Kotlin y el modelo de Android, la curva más alta.
+
+Frente a Ionic, el equipo eligió React Native con Expo porque Asisto se basa en listas, formularios y un calendario, y React Native los dibuja con vistas nativas de Android en lugar de HTML en una WebView. Ambos marcos usan TypeScript, así que la elección no exige aprender un lenguaje nuevo. Expo aporta módulos de calendario y ubicación mantenidos junto a su SDK, y React Native Paper ofrece componentes Material Design 3 con un tema propio. El costo asumido es compilar un development build en lugar de usar Expo Go.
