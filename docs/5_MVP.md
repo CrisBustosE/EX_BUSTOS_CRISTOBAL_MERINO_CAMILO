@@ -202,11 +202,11 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 **Criterios:** 8.
 **Diseño:** `4_DESIGN.md` §2.3, §7.3.
 
-- [ ] Chip de estado con ícono + texto y colores de `4_DESIGN.md` §2.3; título tachado para `cancelled` en la lista.
-- [ ] `SegmentedButtons` con `allowedStatuses`.
-- [ ] Tarjeta "¿Asististe?" para eventos iniciados en `pending` o `going`.
-- [ ] Actualización optimista con reversión si falla (`3_STACK.md` §3.5).
-- [ ] Pruebas Jest del selector antes y después del inicio.
+- [x] Chip de estado con ícono + texto y colores de `4_DESIGN.md` §2.3; título tachado para `cancelled` en la lista.
+- [x] `SegmentedButtons` con `allowedStatuses`.
+- [x] Tarjeta "¿Asististe?" para eventos iniciados en `pending` o `going`.
+- [x] Actualización optimista con reversión si falla (`3_STACK.md` §3.5).
+- [x] Pruebas Jest del selector antes y después del inicio.
 
 **Terminado cuando:** el criterio 8 se cumple, incluido el cambio de opciones al pasar la hora de inicio.
 

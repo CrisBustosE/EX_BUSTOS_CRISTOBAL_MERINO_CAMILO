@@ -6,10 +6,13 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import { EventLoadState } from '@/components/events/EventLoadState';
 import { StatusChip } from '@/components/events/StatusChip';
+import { StatusSection } from '@/components/events/StatusSection';
 import { useNotice } from '@/components/NoticeProvider';
 import { strings } from '@/constants/strings';
 import { formatEventRange } from '@/domain/dateFormat';
-import { useDeleteEvent, useEvent } from '@/hooks/useEvents';
+import type { EventStatus } from '@/domain/types';
+import { useDeleteEvent, useEvent, useSetEventStatus } from '@/hooks/useEvents';
+import { useNow } from '@/hooks/useNow';
 import { OfflineError } from '@/services/events';
 import { touchTarget, useAppTheme } from '@/theme';
 
@@ -23,6 +26,8 @@ export default function EventDetailScreen() {
   const showNotice = useNotice();
   const query = useEvent(id);
   const remove = useDeleteEvent(id);
+  const setStatus = useSetEventStatus(id);
+  const now = useNow(query.data?.startsAt);
   const [confirming, setConfirming] = useState(false);
   const event = query.data;
 
@@ -42,6 +47,18 @@ export default function EventDetailScreen() {
     }
     router.back();
     showNotice(texts.deleted);
+  }
+
+  async function changeStatus(status: EventStatus) {
+    try {
+      await setStatus.mutateAsync(status);
+    } catch (error) {
+      showNotice(
+        error instanceof OfflineError
+          ? strings.eventErrors.offlineStatus
+          : strings.eventErrors.unknown,
+      );
+    }
   }
 
   return (
@@ -85,6 +102,8 @@ export default function EventDetailScreen() {
             {event.description}
           </Text>
         )}
+
+        <StatusSection event={event} now={now} onSelect={(s) => void changeStatus(s)} />
       </ScrollView>
 
       <Portal>
