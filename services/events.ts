@@ -2,7 +2,7 @@ import NetInfo from '@react-native-community/netinfo';
 import { addMonths, startOfMonth } from 'date-fns';
 
 import { eventFromRow, eventToWrite, summaryFromRow } from '@/domain/eventMapping';
-import type { Event, EventInput, EventSummary } from '@/domain/types';
+import type { Event, EventInput, EventStatus, EventSummary } from '@/domain/types';
 import { supabase } from '@/lib/supabase';
 
 /** No hay conexión: la UI muestra el aviso y conserva lo escrito. Ver docs/1_BRIEF.md §8.6. */
@@ -60,7 +60,14 @@ export async function createEvent(input: EventInput): Promise<void> {
   throwIfFailed(error);
 }
 
-/** Actualiza los datos editables de un evento (el estado se cambia en la fase 5). */
+/** Cambia solo el estado de asistencia de un evento (docs/2_DOMAIN.md §5.1). */
+export async function updateEventStatus(id: string, status: EventStatus): Promise<void> {
+  await ensureOnline();
+  const { error } = await supabase.from('events').update({ status }).eq('id', id);
+  throwIfFailed(error);
+}
+
+/** Actualiza los datos editables de un evento (el estado se cambia con `updateEventStatus`). */
 export async function updateEvent(id: string, input: EventInput): Promise<void> {
   await ensureOnline();
   const { error } = await supabase.from('events').update(eventToWrite(input)).eq('id', id);

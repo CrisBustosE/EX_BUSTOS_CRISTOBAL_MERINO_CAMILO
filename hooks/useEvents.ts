@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 
-import type { EventInput } from '@/domain/types';
+import type { Event, EventInput, EventStatus, EventSummary } from '@/domain/types';
 import {
   createEvent,
   deleteEvent,
   getEvent,
   listEventsForMonth,
   updateEvent,
+  updateEventStatus,
 } from '@/services/events';
 
 const eventKeys = {
@@ -47,6 +48,35 @@ export function useUpdateEvent(id: string) {
   return useMutation({
     mutationFn: (input: EventInput) => updateEvent(id, input),
     onSuccess: () => client.invalidateQueries({ queryKey: ['events'] }),
+  });
+}
+
+/**
+ * Cambia el estado con actualización optimista (docs/3_STACK.md §3.5): el detalle y la lista del
+ * mes muestran el nuevo estado al instante; si la petición falla se restauran las copias previas.
+ */
+export function useSetEventStatus(id: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (status: EventStatus) => updateEventStatus(id, status),
+    onMutate: async (status) => {
+      await client.cancelQueries({ queryKey: ['events'] });
+      const detail = client.getQueryData<Event | null>(eventKeys.detail(id));
+      const months = client.getQueriesData<EventSummary[]>({ queryKey: eventKeys.months });
+      client.setQueryData<Event | null>(eventKeys.detail(id), (old) =>
+        old ? { ...old, status } : old,
+      );
+      client.setQueriesData<EventSummary[]>({ queryKey: eventKeys.months }, (old) =>
+        old?.map((e) => (e.id === id ? { ...e, status } : e)),
+      );
+      return { detail, months };
+    },
+    onError: (_error, _status, context) => {
+      if (!context) return;
+      client.setQueryData(eventKeys.detail(id), context.detail);
+      for (const [key, data] of context.months) client.setQueryData(key, data);
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: ['events'] }),
   });
 }
 
