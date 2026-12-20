@@ -49,3 +49,8 @@ export function installedApkSha256(): string {
 export async function hideKeyboardIfShown(): Promise<void> {
   if (await driver.isKeyboardShown()) await driver.hideKeyboard();
 }
+
+/** Fecha local del emulador (`YYYY-MM-DD`). Puede no coincidir con la del PC. */
+export function deviceDate(): string {
+  return adb('shell', 'date', '+%Y-%m-%d').trim();
+}
