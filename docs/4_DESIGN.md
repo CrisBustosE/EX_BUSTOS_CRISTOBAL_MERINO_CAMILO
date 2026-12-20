@@ -340,7 +340,7 @@ Botones: "Continuar" (abre el diálogo del sistema) y "Ahora no". Si se deniega:
 
 - Español neutro, tuteo, frases cortas, voz activa.
 - Los botones dicen exactamente lo que hacen: "Guardar evento", no "Enviar". La confirmación usa la misma palabra: "Guardar evento" → "Cambios guardados"; "Eliminar" → "Evento eliminado".
-- Los errores dicen qué pasó y cómo seguir, sin disculpas: "Email o contraseña incorrectos.", "Ese email ya tiene una cuenta. Inicia sesión.", "Sin conexión. Revisa tu internet e inténtalo de nuevo."
+- Los errores dicen qué pasó y cómo seguir, sin disculpas: "Email o contraseña incorrectos.", "Ese email ya tiene una cuenta. Inicia sesión.", "Sin conexión. Revisa tu internet e inténtalo de nuevo.", y para cualquier error inesperado de la cuenta: "No se pudo completar la acción. Inténtalo de nuevo más tarde."
 - Los estados vacíos invitan a actuar.
 - Todos los textos viven en `constants/strings.ts`.
 

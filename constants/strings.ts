@@ -12,6 +12,44 @@ export const strings = {
     body: 'Faltan variables de entorno: {names}. Complétalas en el archivo .env y vuelve a compilar la app.',
   },
 
+  // Iniciar sesión y Crear cuenta (app/(auth), docs/4_DESIGN.md §7.1 y §8)
+  login: {
+    submit: 'Iniciar sesión',
+    goToRegister: 'Crear una cuenta',
+  },
+  register: {
+    submit: 'Crear cuenta',
+    goToLogin: 'Ya tengo una cuenta',
+  },
+  authFields: {
+    email: 'Email',
+    password: 'Contraseña',
+    confirmPassword: 'Confirmar contraseña',
+    showPassword: 'Mostrar contraseña',
+    hidePassword: 'Ocultar contraseña',
+  },
+  validation: {
+    emailRequired: 'Escribe tu email.',
+    emailInvalid: 'Escribe un email válido.',
+    passwordRequired: 'Escribe tu contraseña.',
+    passwordShort: 'La contraseña debe tener al menos 6 caracteres.',
+    passwordMismatch: 'Las contraseñas no coinciden.',
+  },
+  authErrors: {
+    invalidCredentials: 'Email o contraseña incorrectos.',
+    emailTaken: 'Ese email ya tiene una cuenta. Inicia sesión.',
+    offline: 'Sin conexión. Revisa tu internet e inténtalo de nuevo.',
+    unknown: 'No se pudo completar la acción. Inténtalo de nuevo más tarde.',
+  },
+
+  // Menú de opciones del calendario (components/AppMenu.tsx, docs/4_DESIGN.md §7.2)
+  menu: {
+    more: 'Más opciones',
+    signOut: 'Cerrar sesión',
+    signOutTitle: '¿Cerrar sesión?',
+    cancel: 'Cancelar',
+  },
+
   // Dominio: etiquetas compartidas por varias pantallas (domain/)
   eventStatus: {
     pending: 'Sin respuesta',

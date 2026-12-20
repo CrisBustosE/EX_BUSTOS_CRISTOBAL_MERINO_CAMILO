@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 
+import { AuthProvider } from '@/components/AuthProvider';
 import { EnvError } from '@/components/EnvError';
 import { useForecastCacheCleanup } from '@/hooks/useForecastCacheCleanup';
 import { missingEnv } from '@/lib/env';
@@ -21,12 +22,14 @@ export default function RootLayout() {
         {missingEnv.length > 0 ? (
           <EnvError names={missingEnv} />
         ) : (
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: theme.colors.background },
-            }}
-          />
+          <AuthProvider>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: theme.colors.background },
+              }}
+            />
+          </AuthProvider>
         )}
       </PaperProvider>
     </QueryClientProvider>
