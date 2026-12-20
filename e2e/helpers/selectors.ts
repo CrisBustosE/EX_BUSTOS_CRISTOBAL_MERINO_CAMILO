@@ -7,3 +7,19 @@ const quote = (s: string) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"
 export const byTestId = (id: string) => $(`android=new UiSelector().resourceId(${quote(id)})`);
 
 export const byText = (text: string) => $(`android=new UiSelector().text(${quote(text)})`);
+
+/** Elemento cuyo `accessibilityLabel` (content-desc) empieza con `prefix`. */
+export const byLabelStartingWith = (prefix: string) =>
+  $(`android=new UiSelector().descriptionStartsWith(${quote(prefix)})`);
+
+/**
+ * Desplaza el primer contenedor desplazable hasta que el elemento con ese `testID` quede a la
+ * vista. Sirve para "Guardar evento", que está al final del formulario (docs/4_DESIGN.md §7.4).
+ */
+export const scrollToTestId = (id: string) =>
+  $(
+    `android=new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().resourceId(${quote(id)}))`,
+  );
+
+/** Elemento por su `accessibilityLabel` exacto (content-desc), p. ej. el ✕ de un Chip. */
+export const byLabel = (label: string) => $(`~${label}`);
