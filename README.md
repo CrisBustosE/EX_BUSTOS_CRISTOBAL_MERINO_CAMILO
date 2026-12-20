@@ -154,3 +154,43 @@ Se comparan cuatro opciones para una app Android que usa periféricos y consume 
 - Debilidades: el código solo sirve para Android, salvo que se adopte Kotlin Multiplatform (y Compose Multiplatform para la UI); el equipo tendría que aprender Kotlin y el modelo de Android, la curva más alta.
 
 Frente a Ionic, el equipo eligió React Native con Expo porque Asisto se basa en listas, formularios y un calendario, y React Native los dibuja con vistas nativas de Android en lugar de HTML en una WebView. Ambos marcos usan TypeScript, así que la elección no exige aprender un lenguaje nuevo. Expo aporta módulos de calendario y ubicación mantenidos junto a su SDK, y React Native Paper ofrece componentes Material Design 3 con un tema propio. El costo asumido es compilar un development build en lugar de usar Expo Go.
+
+### 4. Periféricos, APIs y optimización
+
+#### 4.1 Periféricos del dispositivo
+
+**GPS (`expo-location`).** En el formulario del evento, "Usar mi ubicación actual" toma la posición del dispositivo para mostrar el clima del evento (`components/weather/WeatherLocationField.tsx`). El permiso se pide solo al tocar el botón y después de un `Dialog` que explica para qué se usa. Si se niega, un `Snackbar` ofrece abrir Ajustes, y la ubicación se puede elegir igual con la búsqueda de comunas. `services/deviceLocation.ts` se encarga de lo siguiente:
+
+- comprueba que la ubicación del sistema esté activa antes de pedir la posición;
+- pide precisión `Balanced`, suficiente para el clima de una comuna y con menor consumo de batería que la máxima;
+- deja de esperar a los 15 s;
+- traduce las coordenadas a un nombre legible con la geocodificación inversa del sistema; si esta falla, por ejemplo sin conexión, el nombre son las coordenadas.
+
+La posición se lee una sola vez, sin seguimiento continuo, y solo con permiso de primer plano (`ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION`).
+
+<!-- Calendario del dispositivo (expo-calendar): sección de Cristóbal. -->
+
+#### 4.2 Servicios web y APIs
+
+| Servicio                       | Uso en Asisto                                                                     | Código                                           |
+| ------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Supabase Auth                  | Registro, inicio de sesión y sesión persistente                                   | `lib/supabase.ts`, `components/AuthProvider.tsx` |
+| Supabase Database (PostgreSQL) | Crear, leer, editar y eliminar eventos; RLS limita cada fila a su dueño           | `services/events.ts`, `supabase/migrations/`     |
+| Open-Meteo Forecast            | Pronóstico de la hora del evento: condición, temperatura y probabilidad de lluvia | `services/openMeteo.ts`                          |
+| Open-Meteo Geocoding           | Búsqueda de comunas o ciudades, con resultados en español                         | `services/openMeteo.ts`                          |
+
+Las pantallas no llaman a las APIs directamente: usan hooks (`hooks/`), que llaman a la capa de servicios, y las respuestas se convierten a tipos del dominio antes de llegar a la interfaz (`domain/eventMapping.ts` para Supabase, `fetchForecast` para Open-Meteo). `OpenMeteoError` distingue tiempo agotado, falta de red, error HTTP y respuesta inválida. La tarjeta del clima muestra un estado para cada caso: cargando, pronóstico, sin conexión (con el último pronóstico guardado, si existe), error con "Reintentar", fecha fuera del alcance del pronóstico, evento ya iniciado y evento sin ubicación.
+
+#### 4.3 Optimización de la comunicación con las APIs
+
+| Práctica                    | Implementación                                                                                                                                                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Caché en memoria            | TanStack Query con `staleTime` por consulta: 1 min para los eventos, 1 h para el pronóstico y 5 min para las búsquedas. Mientras el dato está vigente, volver a una pantalla no repite la petición.                                              |
+| Caché persistente           | `services/forecastCache.ts` guarda en AsyncStorage cada pronóstico por coordenadas (redondeadas a 2 decimales) y hora. Vale 1 h, sobrevive al cierre de la app y se muestra sin conexión; al abrir la app se borran los de horas que ya pasaron. |
+| Petición solo si hace falta | `useForecast` llama a Open-Meteo solo cuando el estado del clima sería "cargando": nunca sin ubicación, con el evento iniciado, fuera de la ventana del pronóstico, sin conexión o con caché vigente.                                            |
+| Respuesta acotada           | Una sola petición trae 8 días de datos por hora con solo las tres variables que se muestran. En Supabase, la lista pide solo sus columnas y los eventos del mes visible, filtrados sobre el índice `(user_id, starts_at)`.                       |
+| Tiempo máximo y cancelación | 10 s por petición a Open-Meteo; si se sale de la pantalla, la señal de TanStack Query cancela la petición en curso.                                                                                                                              |
+| Reintentos                  | Clima y búsqueda: reintento manual con "Reintentar". Supabase: un reintento automático tras 1 s, salvo que el dispositivo no tenga red.                                                                                                          |
+| Estado de la conexión       | NetInfo informa a TanStack Query (`onlineManager`); sin red no se intenta la petición y, al volver, las consultas con error se repiten solas.                                                                                                    |
+| Debounce                    | La búsqueda de comunas espera 400 ms sin escribir y al menos 2 caracteres antes de consultar.                                                                                                                                                    |
+| Actualización optimista     | El cambio de estado de asistencia se ve al instante y se revierte si Supabase lo rechaza.                                                                                                                                                        |
