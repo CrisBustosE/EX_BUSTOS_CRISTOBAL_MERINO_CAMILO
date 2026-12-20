@@ -242,7 +242,7 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 - [x] Pantalla Importar: rango (hoy a 30 días), lista agrupada por día, filas ya importadas deshabilitadas, "Importar N eventos", día completo a 00:00–00:00, repeticiones con `deviceEventId` compuesto.
 - [x] Eliminar un evento importado solo quita el vínculo.
 - [x] Pruebas Jest con `expo-calendar` simulado: duplicados, recurrentes, día completo, evento borrado fuera de la app, sin calendarios con escritura. **Son la prueba de las reglas de vínculos.**
-- [ ] Setup E2E del calendario según el resultado de la prueba de factibilidad (`3_STACK.md` §6.2).
+- [x] Setup E2E del calendario según el resultado de la prueba de factibilidad (`3_STACK.md` §6.2).
 - [ ] Validación manual, una vez, con la cuenta de Google de prueba: exportar e importar; capturas en `docs/img/`.
 
 **Terminado cuando:** los criterios 9 y 10 se cumplen en el emulador, las pruebas Jest de vínculos pasan y hay evidencia de la validación manual con la cuenta de prueba.
