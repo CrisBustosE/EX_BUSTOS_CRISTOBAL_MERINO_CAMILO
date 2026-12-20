@@ -53,7 +53,12 @@ export function EventCard({ event, onPress }: Props) {
           importantForAccessibility="no-hide-descendants"
           style={{ gap: 4, paddingHorizontal: 16, paddingVertical: 16 }}
         >
-          <Text variant="titleMedium">{event.title}</Text>
+          <Text
+            variant="titleMedium"
+            style={event.status === 'cancelled' && { textDecorationLine: 'line-through' }}
+          >
+            {event.title}
+          </Text>
           {event.place && (
             <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
               {event.place}

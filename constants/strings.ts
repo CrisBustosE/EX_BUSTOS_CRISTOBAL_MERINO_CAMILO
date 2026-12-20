@@ -75,6 +75,8 @@ export const strings = {
     notFound: 'No se encontró el evento.',
     loadError: 'No se pudo cargar el evento.',
     retry: 'Reintentar',
+    statusHeading: 'Estado',
+    attendedQuestion: '¿Asististe?',
   },
 
   // Formulario de evento (components/events/EventForm.tsx, docs/4_DESIGN.md §7.4)
@@ -105,6 +107,7 @@ export const strings = {
   eventErrors: {
     offlineSave: 'Sin conexión. Tu evento no se guardó; inténtalo de nuevo.',
     offlineDelete: 'Sin conexión. El evento no se eliminó; inténtalo de nuevo.',
+    offlineStatus: 'Sin conexión. El estado no se cambió; inténtalo de nuevo.',
     unknown: 'No se pudo completar la acción. Inténtalo de nuevo más tarde.',
   },
 
