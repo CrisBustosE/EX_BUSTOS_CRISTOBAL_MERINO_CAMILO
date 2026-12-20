@@ -134,6 +134,12 @@ export const strings = {
   dateFormat: {
     allDay: 'Todo el día',
   },
+  // Calendario del dispositivo (services/deviceCalendar.ts, docs/2_DOMAIN.md §6.2)
+  deviceCalendar: {
+    // Se escribe en el título del evento exportado cuando pasa a `cancelled`.
+    cancelledPrefix: 'Cancelado: ',
+  },
+
   // Formulario: ubicación para el clima (components/weather/WeatherLocationField.tsx)
   weatherLocationField: {
     title: 'Ubicación para el clima',

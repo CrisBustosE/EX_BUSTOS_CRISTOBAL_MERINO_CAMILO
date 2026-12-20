@@ -18,6 +18,8 @@ const config: ExpoConfig = {
       monochromeImage: './assets/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // expo-calendar no los declara en su manifiesto; se piden en tiempo de ejecución al exportar o importar.
+    permissions: ['android.permission.READ_CALENDAR', 'android.permission.WRITE_CALENDAR'],
   },
   plugins: ['expo-router', 'expo-status-bar', '@react-native-community/datetimepicker'],
   experiments: { typedRoutes: true },
