@@ -73,6 +73,27 @@ export const strings = {
   dateFormat: {
     allDay: 'Todo el día',
   },
+  // Detalle del evento: sección de clima (components/weather/WeatherSection.tsx)
+  weatherSection: {
+    title: 'Clima',
+    loading: 'Cargando pronóstico…',
+    offline: 'Sin conexión.',
+    checkedAt: 'Consultado a las {time}',
+    error: 'No se pudo obtener el pronóstico.',
+    retry: 'Reintentar',
+    retryA11y: 'Reintentar la consulta del pronóstico',
+    tooFar:
+      'El clima es incierto a más de una semana. Vuelve a consultar cuando falten 7 días o menos para el evento.',
+    started: 'Este evento ya comenzó; no hay pronóstico disponible.',
+    noLocation: 'Añade una ubicación para ver el clima.',
+    addLocation: 'Añadir ubicación',
+    addLocationA11y: 'Añadir una ubicación para ver el clima',
+    temperature: '{value} °C',
+    precipitation: 'Lluvia: {value} %',
+    summaryA11y: '{condition}, {temperature} grados, probabilidad de lluvia {precipitation} %',
+    attribution: 'Datos del clima: Open-Meteo (CC BY 4.0)',
+  },
+
   eventValidation: {
     titleRequired: 'Escribe un título.',
     titleTooLong: 'El título puede tener hasta 100 caracteres.',
