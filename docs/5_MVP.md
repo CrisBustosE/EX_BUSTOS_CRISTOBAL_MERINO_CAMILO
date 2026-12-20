@@ -239,9 +239,9 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 - [x] Exportar desde el detalle (elegir calendario si hay varios); chip "Ya está en tu calendario".
 - [x] Sin calendarios con escritura: mensaje "No hay calendarios disponibles para guardar. Añade una cuenta en Ajustes > Cuentas." con botón "Ajustes" (distinto de permiso denegado).
 - [x] Propagación de vínculos `exported`: editar, eliminar y prefijo "Cancelado: "; si el evento del dispositivo ya no existe, quitar vínculo y avisar.
-- [ ] Pantalla Importar: rango (hoy a 30 días), lista agrupada por día, filas ya importadas deshabilitadas, "Importar N eventos", día completo a 00:00–00:00, repeticiones con `deviceEventId` compuesto.
-- [ ] Eliminar un evento importado solo quita el vínculo.
-- [ ] Pruebas Jest con `expo-calendar` simulado: duplicados, recurrentes, día completo, evento borrado fuera de la app, sin calendarios con escritura. **Son la prueba de las reglas de vínculos.**
+- [x] Pantalla Importar: rango (hoy a 30 días), lista agrupada por día, filas ya importadas deshabilitadas, "Importar N eventos", día completo a 00:00–00:00, repeticiones con `deviceEventId` compuesto.
+- [x] Eliminar un evento importado solo quita el vínculo.
+- [x] Pruebas Jest con `expo-calendar` simulado: duplicados, recurrentes, día completo, evento borrado fuera de la app, sin calendarios con escritura. **Son la prueba de las reglas de vínculos.**
 - [ ] Setup E2E del calendario según el resultado de la prueba de factibilidad (`3_STACK.md` §6.2).
 - [ ] Validación manual, una vez, con la cuenta de Google de prueba: exportar e importar; capturas en `docs/img/`.
 

@@ -124,6 +124,7 @@ export type DeviceEvent = {
   /** `"{id del proveedor}:{inicio ISO UTC}"`: distingue las repeticiones (docs/2_DOMAIN.md §6.2). */
   deviceEventId: string;
   calendarId: string;
+  calendarTitle: string;
   title: string;
   description: string | null;
   place: string | null;
@@ -135,7 +136,7 @@ export type DeviceEvent = {
 const utcMidnightToLocal = (d: Date) =>
   new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
 
-function toDeviceEvent(e: Calendar.Event): DeviceEvent {
+function toDeviceEvent(e: Calendar.Event, calendarTitle: string): DeviceEvent {
   const start = new Date(e.startDate);
   const end = new Date(e.endDate);
   let startsAt = start;
@@ -150,6 +151,7 @@ function toDeviceEvent(e: Calendar.Event): DeviceEvent {
   return {
     deviceEventId: `${e.id}:${start.toISOString()}`,
     calendarId: e.calendarId,
+    calendarTitle,
     title: e.title,
     description: e.notes || null,
     place: e.location || null,
@@ -171,5 +173,8 @@ export async function listDeviceEvents(from: Date, to: Date): Promise<DeviceEven
     from,
     to,
   );
-  return events.map(toDeviceEvent).sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  const titles = new Map(calendars.map((c) => [c.id, c.title]));
+  return events
+    .map((e) => toDeviceEvent(e, titles.get(e.calendarId) ?? ''))
+    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
 }

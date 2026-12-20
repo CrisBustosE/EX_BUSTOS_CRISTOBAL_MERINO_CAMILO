@@ -60,6 +60,20 @@ export async function createEvent(input: EventInput): Promise<void> {
   throwIfFailed(error);
 }
 
+/**
+ * Crea varios eventos en una sola sentencia (todos o ninguno) y devuelve sus ids en el mismo
+ * orden que `inputs`. Lo usa la importación, que necesita el id de cada evento para su vínculo.
+ */
+export async function createEvents(inputs: EventInput[]): Promise<string[]> {
+  await ensureOnline();
+  const { data, error } = await supabase
+    .from('events')
+    .insert(inputs.map(eventToWrite))
+    .select('id');
+  throwIfFailed(error);
+  return (data ?? []).map((row) => row.id);
+}
+
 /** Cambia solo el estado de asistencia de un evento (docs/2_DOMAIN.md §5.1). */
 export async function updateEventStatus(id: string, status: EventStatus): Promise<void> {
   await ensureOnline();
