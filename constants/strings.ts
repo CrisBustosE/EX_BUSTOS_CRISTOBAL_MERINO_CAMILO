@@ -131,6 +131,39 @@ export const strings = {
   dateFormat: {
     allDay: 'Todo el día',
   },
+  // Formulario: ubicación para el clima (components/weather/WeatherLocationField.tsx)
+  weatherLocationField: {
+    title: 'Ubicación para el clima',
+    useCurrent: 'Usar mi ubicación actual',
+    search: 'Buscar comuna o ciudad',
+    remove: 'Quitar ubicación',
+    chipA11y: 'Ubicación para el clima: {name}',
+    servicesDisabled: 'Activa la ubicación del dispositivo e inténtalo de nuevo.',
+    unavailable: 'No se pudo obtener tu ubicación. Inténtalo de nuevo.',
+    denied: 'Sin acceso a tu ubicación. Puedes activarlo en Ajustes.',
+    settings: 'Ajustes',
+  },
+  // Permiso de ubicación (docs/4_DESIGN.md §7.7)
+  locationPermission: {
+    title: 'Acceso a tu ubicación',
+    body: 'Para mostrar el clima donde estás. Solo se usa al tocar Usar mi ubicación actual.',
+    continue: 'Continuar',
+    notNow: 'Ahora no',
+  },
+  // Buscar ubicación (components/weather/LocationSearchModal.tsx, docs/4_DESIGN.md §7.5)
+  locationSearch: {
+    title: 'Buscar ubicación',
+    back: 'Volver al formulario',
+    input: 'Comuna o ciudad',
+    tooShort: 'Escribe al menos 2 letras.',
+    loading: 'Buscando…',
+    empty: 'No encontramos «{query}». Prueba con otro nombre.',
+    error: 'No se pudo buscar. Revisa tu conexión.',
+    retry: 'Reintentar',
+    results: '{count} resultados',
+    oneResult: '1 resultado',
+  },
+
   // Detalle del evento: sección de clima (components/weather/WeatherSection.tsx)
   weatherSection: {
     title: 'Clima',
