@@ -138,6 +138,24 @@ export const strings = {
   deviceCalendar: {
     // Se escribe en el título del evento exportado cuando pasa a `cancelled`.
     cancelledPrefix: 'Cancelado: ',
+    add: 'Añadir a mi calendario',
+    linkedExported: 'Ya está en tu calendario',
+    linkedImported: 'Ya importado',
+    pickerTitle: 'Elige un calendario',
+    cancel: 'Cancelar',
+    noCalendars:
+      'No hay calendarios disponibles para guardar. Añade una cuenta en Ajustes > Cuentas.',
+    settings: 'Ajustes',
+    denied: 'Sin acceso a tu calendario. Puedes activarlo en Ajustes.',
+    exported: 'Evento añadido a tu calendario',
+    exportError: 'No se pudo añadir el evento. Inténtalo de nuevo.',
+  },
+  // Permiso de calendario (docs/4_DESIGN.md §7.7)
+  calendarPermission: {
+    title: 'Acceso a tu calendario',
+    body: 'Para añadir este evento a tu calendario o importar los que ya tienes.',
+    continue: 'Continuar',
+    notNow: 'Ahora no',
   },
 
   // Formulario: ubicación para el clima (components/weather/WeatherLocationField.tsx)

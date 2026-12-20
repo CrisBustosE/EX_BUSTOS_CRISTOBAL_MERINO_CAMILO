@@ -5,6 +5,7 @@ import { Appbar, Button, Dialog, Portal, Text } from 'react-native-paper';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import { EventLoadState } from '@/components/events/EventLoadState';
+import { DeviceCalendarSection } from '@/components/events/DeviceCalendarSection';
 import { StatusChip } from '@/components/events/StatusChip';
 import { StatusSection } from '@/components/events/StatusSection';
 import { EventWeather } from '@/components/weather/EventWeather';
@@ -19,7 +20,7 @@ import { touchTarget, useAppTheme } from '@/theme';
 
 const texts = strings.eventDetail;
 
-/** Detalle del evento (docs/4_DESIGN.md §7.3). El calendario del dispositivo llega en la fase 7. */
+/** Detalle del evento (docs/4_DESIGN.md §7.3). */
 export default function EventDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useAppTheme();
@@ -106,6 +107,7 @@ export default function EventDetailScreen() {
 
         <StatusSection event={event} now={now} onSelect={(s) => void changeStatus(s)} />
         <EventWeather event={event} onAddLocation={() => router.push(`/events/${id}/edit`)} />
+        <DeviceCalendarSection event={event} />
       </ScrollView>
 
       <Portal>

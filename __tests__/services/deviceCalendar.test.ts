@@ -57,10 +57,10 @@ describe('permisos', () => {
 describe('listWritableCalendars', () => {
   it('omite los calendarios de solo lectura', async () => {
     cal.getCalendarsAsync.mockResolvedValue([
-      { id: '1', title: 'Personal', color: '#f00', allowsModifications: true },
-      { id: '2', title: 'Feriados', color: '#0f0', allowsModifications: false },
+      { id: '1', title: 'Personal', allowsModifications: true },
+      { id: '2', title: 'Feriados', allowsModifications: false },
     ] as Calendar.Calendar[]);
-    expect(await listWritableCalendars()).toEqual([{ id: '1', title: 'Personal', color: '#f00' }]);
+    expect(await listWritableCalendars()).toEqual([{ id: '1', title: 'Personal' }]);
   });
 
   it('sin calendarios con escritura devuelve una lista vacía', async () => {

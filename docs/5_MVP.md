@@ -236,8 +236,8 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 - [x] **Primera tarea · prueba de factibilidad (máx. 30 min)**: crear un calendario `LOCAL` con `adb shell content insert` como adaptador de sincronización (`caller_is_syncadapter=true`). Registrar el resultado real (comandos y salida) en `docs/evidencia/`. Define la estrategia E2E de `3_STACK.md` §6.2.
 - [x] `services/storage.ts`: `calendarLinks:{userId}` en AsyncStorage.
 - [x] `services/deviceCalendar.ts` con `expo-calendar`: listar calendarios con escritura, crear, actualizar, eliminar y leer eventos por rango (incluidas repeticiones).
-- [ ] Exportar desde el detalle (elegir calendario si hay varios); chip "Ya está en tu calendario".
-- [ ] Sin calendarios con escritura: mensaje "No hay calendarios disponibles para guardar. Añade una cuenta en Ajustes > Cuentas." con botón "Ajustes" (distinto de permiso denegado).
+- [x] Exportar desde el detalle (elegir calendario si hay varios); chip "Ya está en tu calendario".
+- [x] Sin calendarios con escritura: mensaje "No hay calendarios disponibles para guardar. Añade una cuenta en Ajustes > Cuentas." con botón "Ajustes" (distinto de permiso denegado).
 - [ ] Propagación de vínculos `exported`: editar, eliminar y prefijo "Cancelado: "; si el evento del dispositivo ya no existe, quitar vínculo y avisar.
 - [ ] Pantalla Importar: rango (hoy a 30 días), lista agrupada por día, filas ya importadas deshabilitadas, "Importar N eventos", día completo a 00:00–00:00, repeticiones con `deviceEventId` compuesto.
 - [ ] Eliminar un evento importado solo quita el vínculo.

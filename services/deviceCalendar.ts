@@ -35,14 +35,12 @@ export async function requestCalendarPermission(): Promise<CalendarPermission> {
 }
 
 /** Calendario del dispositivo donde se puede guardar. */
-export type WritableCalendar = { id: string; title: string; color: string };
+export type WritableCalendar = { id: string; title: string };
 
 /** Calendarios que admiten escritura; los de solo lectura no se ofrecen al exportar. */
 export async function listWritableCalendars(): Promise<WritableCalendar[]> {
   const calendars = await Calendar.getCalendarsAsync();
-  return calendars
-    .filter((c) => c.allowsModifications)
-    .map((c) => ({ id: c.id, title: c.title, color: c.color }));
+  return calendars.filter((c) => c.allowsModifications).map((c) => ({ id: c.id, title: c.title }));
 }
 
 /** El evento exportado ya no existe en el dispositivo (se borró fuera de la app). */
