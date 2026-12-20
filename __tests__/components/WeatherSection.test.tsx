@@ -66,7 +66,7 @@ describe('WeatherSection', () => {
   it('error con Reintentar', async () => {
     const { onRetry } = await renderSection({ kind: 'error' });
     expect(screen.getByText(texts.error)).toBeTruthy();
-    fireEvent.press(screen.getByTestId('weather-retry'));
+    await fireEvent.press(screen.getByTestId('weather-retry'));
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
@@ -83,7 +83,7 @@ describe('WeatherSection', () => {
   it('no_location con Añadir ubicación', async () => {
     const { onAddLocation } = await renderSection({ kind: 'no_location' }, null);
     expect(screen.getByText(texts.noLocation)).toBeTruthy();
-    fireEvent.press(screen.getByTestId('weather-add-location'));
+    await fireEvent.press(screen.getByTestId('weather-add-location'));
     expect(onAddLocation).toHaveBeenCalledTimes(1);
   });
 });

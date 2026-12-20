@@ -36,7 +36,90 @@ flowchart TB
 
 **Cómo se combinan.** El layout raíz envuelve la app en _providers_, componentes que comparten un valor con todo el árbol mediante el contexto de React. `QueryClientProvider` entrega la caché de TanStack Query, y `PaperProvider`, el tema Material Design 3 de `theme/index.ts`, que las pantallas leen con `useAppTheme()`.
 
-### 2. Comparación con otros frameworks
+### 2. Patrones de diseño
+
+Asisto organiza el código en capas: pantallas (`app/`), componentes (`components/`), hooks (`hooks/`), servicios (`services/`) y dominio (`domain/`). Cada capa usa uno o más patrones propios de React y React Native. Cada uno se muestra con un ejemplo del repositorio.
+
+**Componentes y composición.** La interfaz se arma juntando componentes pequeños que reciben datos por _props_, en lugar de escribir pantallas monolíticas. `DayEventList` dibuja un `EventCard` por evento, y cada tarjeta incluye un `StatusChip`, que también usa el detalle del evento:
+
+```tsx
+// components/events/DayEventList.tsx
+<EventCard event={item} onPress={() => router.push(`/events/${item.id}`)} />
+
+// components/events/EventCard.tsx
+<StatusChip status={event.status} />
+```
+
+**Provider / Context.** Un _provider_ comparte un valor con todo el árbol sin pasarlo pantalla por pantalla. `AuthProvider` publica la sesión de Supabase, y cualquier componente la lee con `useAuth()`. El layout raíz anida los providers de la caché, del tema y de la sesión:
+
+```tsx
+// components/AuthProvider.tsx
+const AuthContext = createContext<AuthState>({ session: null, loading: true });
+export function useAuth(): AuthState {
+  return useContext(AuthContext);
+}
+
+// app/_layout.tsx
+<QueryClientProvider client={queryClient}>
+  <PaperProvider theme={theme}>
+    <AuthProvider>…</AuthProvider>
+```
+
+**Guarda de ruta.** El layout del grupo `(app)` decide si las pantallas privadas se pueden mostrar. Sin sesión, redirige al login, así que ninguna pantalla privada necesita revisar la sesión por su cuenta:
+
+```tsx
+// app/(app)/_layout.tsx
+if (loading) return null;
+if (!session) return <Redirect href="/login" />;
+```
+
+**Hooks personalizados.** Un hook propio encapsula estado, efectos y caché, y la pantalla solo consume el resultado. `useCreateEvent` envuelve la mutación de TanStack Query e invalida la caché para que el calendario se actualice solo. `useForecast` calcula el estado del clima, y `WeatherSection` se limita a mostrarlo:
+
+```ts
+// hooks/useEvents.ts
+export function useCreateEvent() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: EventInput) => createEvent(input),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['events'] }),
+  });
+}
+```
+
+**Repositorio (capa de servicios).** Todo acceso a datos externos pasa por `services/`: Supabase (`events.ts`, `auth.ts`), Open-Meteo (`openMeteo.ts`), la caché local (`forecastCache.ts`) y el GPS (`deviceLocation.ts`). Las pantallas no conocen las URLs ni las tablas, y cambiar la fuente de datos no toca la interfaz:
+
+```ts
+// services/events.ts
+export async function createEvent(input: EventInput): Promise<void> {
+  await ensureOnline();
+  const { error } = await supabase.from('events').insert(eventToWrite(input));
+  throwIfFailed(error);
+}
+```
+
+**Adaptador.** La base de datos usa columnas en _snake_case_ y la app usa objetos en _camelCase_. `eventFromRow` y `eventToWrite` (`domain/eventMapping.ts`) traducen entre los dos formatos, de modo que el resto del código solo trabaja con el tipo `Event`.
+
+**Funciones puras de dominio.** Las reglas del negocio viven en `domain/`, sin React ni red: reciben datos y devuelven un resultado. Por eso se prueban con Jest sin montar pantallas. Por ejemplo, qué estados de asistencia se pueden elegir según la hora:
+
+```ts
+// domain/eventStatus.ts
+export function allowedStatuses(event: Pick<Event, 'startsAt'>, now: Date): readonly EventStatus[] {
+  return hasStarted(event, now) ? FROM_START : BEFORE_START;
+}
+```
+
+**Observer.** Un objeto avisa de sus cambios a quienes están suscritos. La app se suscribe a los cambios de sesión de Supabase (`onAuthStateChange`) y a los de conexión de NetInfo. Con estos últimos, TanStack Query reintenta las consultas cuando vuelve la red, y cada componente que usa una consulta se vuelve a dibujar cuando cambian sus datos:
+
+```ts
+// lib/queryClient.ts
+onlineManager.setEventListener((setOnline) =>
+  NetInfo.addEventListener((state) =>
+    setOnline(state.isConnected !== false && state.isInternetReachable !== false),
+  ),
+);
+```
+
+### 3. Comparación con otros frameworks
 
 Se comparan cuatro opciones para una app Android que usa periféricos y consume APIs. La comparación pone el foco en Ionic, la alternativa más cercana para un equipo que ya trabaja con TypeScript y tecnologías web.
 
