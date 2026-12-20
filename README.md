@@ -1,5 +1,14 @@
 # Asisto
 
+**Asisto: gestión de eventos y asistencia**
+
+|             |                                                 |
+| ----------- | ----------------------------------------------- |
+| Asignatura  | Desarrollo de Aplicaciones Móviles              |
+| Sección     | 51                                              |
+| Profesor    | Boris Belmar Muñoz                              |
+| Integrantes | Cristóbal Bustos Espinace y Camilo Meriño Araya |
+
 App Android para gestionar eventos personales, registrar la asistencia, ver el clima de cada evento y sincronizarlo con el calendario del dispositivo; construida con React Native, Expo y Supabase.
 
 ## Informe
