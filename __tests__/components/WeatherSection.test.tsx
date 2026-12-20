@@ -39,6 +39,13 @@ describe('WeatherSection', () => {
     expect(screen.getByText(texts.loading)).toBeTruthy();
   });
 
+  it('el contenido es una región viva, para que TalkBack anuncie el resultado', async () => {
+    await renderSection({ kind: 'error' });
+    let node = screen.getByText(texts.error).parent;
+    while (node && node.props.accessibilityLiveRegion !== 'polite') node = node.parent;
+    expect(node).not.toBeNull();
+  });
+
   it('success: condición, temperatura, lluvia, ubicación y atribución', async () => {
     await renderSection({ kind: 'success', forecast });
     expect(screen.getByText('Despejado')).toBeTruthy();

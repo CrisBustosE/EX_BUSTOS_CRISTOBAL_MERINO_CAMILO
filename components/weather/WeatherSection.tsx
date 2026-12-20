@@ -151,7 +151,10 @@ export function WeatherSection({
   return (
     <Card mode="outlined" testID={`weather-section-${state.kind}`}>
       <Card.Title title={texts.title} titleVariant="titleMedium" />
-      <Card.Content>{content}</Card.Content>
+      {/* Región viva: TalkBack anuncia cuando el clima termina de cargar o falla (docs/4_DESIGN.md §9). */}
+      <Card.Content>
+        <View accessibilityLiveRegion="polite">{content}</View>
+      </Card.Content>
     </Card>
   );
 }

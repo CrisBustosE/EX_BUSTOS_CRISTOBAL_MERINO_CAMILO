@@ -106,7 +106,7 @@ describe('WeatherLocationField · Usar mi ubicación actual', () => {
     await fireEvent.press(screen.getByTestId('location-permission-continue'));
 
     await waitFor(() => expect(screen.getByText(texts.denied)).toBeTruthy());
-    await fireEvent.press(screen.getByText(texts.settings));
+    await fireEvent.press(screen.getByTestId('location-snackbar-settings'));
     expect(openSettings).toHaveBeenCalled();
     expect(onChange).not.toHaveBeenCalled();
   });
