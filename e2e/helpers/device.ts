@@ -60,3 +60,18 @@ export function deviceUtcOffset(): string {
   const raw = adb('shell', 'date', '+%z').trim(); // p. ej. "-0300"
   return `${raw.slice(0, 3)}:${raw.slice(3, 5)}`;
 }
+
+/** Si el permiso está concedido a la app, según `dumpsys package`. */
+export function isGranted(permission: string): boolean {
+  return new RegExp(`${permission.replace(/\./g, '\\.')}: granted=true`).test(
+    adb('shell', 'dumpsys', 'package', APP_PACKAGE),
+  );
+}
+
+/** Paquete de la actividad en primer plano (para saber si se abrieron los Ajustes del sistema). */
+export function foregroundPackage(): string {
+  const line = adb('shell', 'dumpsys', 'activity', 'activities')
+    .split('\n')
+    .find((l) => l.includes('topResumedActivity='));
+  return /u0 ([\w.]+)\//.exec(line ?? '')?.[1] ?? '';
+}

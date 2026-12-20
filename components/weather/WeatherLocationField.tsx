@@ -157,7 +157,12 @@ export function WeatherLocationField({ value, onChange, error }: Props) {
           duration={5000}
           action={
             notice?.showSettings
-              ? { label: texts.settings, onPress: () => void Linking.openSettings() }
+              ? {
+                  label: texts.settings,
+                  onPress: () => void Linking.openSettings(),
+                  testID: 'location-snackbar-settings',
+                  accessibilityLabel: texts.settings,
+                }
               : undefined
           }
           testID="location-snackbar"

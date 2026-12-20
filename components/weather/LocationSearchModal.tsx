@@ -53,7 +53,9 @@ export function LocationSearchModal({ onSelect, onClose }: Props) {
     content = (
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16 }}>
         <ActivityIndicator accessibilityLabel={texts.loading} />
-        <Text variant="bodyMedium">{texts.loading}</Text>
+        <Text variant="bodyMedium" accessibilityLiveRegion="polite">
+          {texts.loading}
+        </Text>
       </View>
     );
   } else if (query.isError) {
