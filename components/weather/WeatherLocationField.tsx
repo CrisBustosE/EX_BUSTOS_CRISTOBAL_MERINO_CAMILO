@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Linking, View } from 'react-native';
-import { Button, Chip, Dialog, HelperText, Portal, Snackbar, Text } from 'react-native-paper';
+import { Chip, Dialog, HelperText, Portal, Snackbar, Text } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { LocationSearchModal } from '@/components/weather/LocationSearchModal';
 import { strings } from '@/constants/strings';
@@ -76,29 +77,27 @@ export function WeatherLocationField({ value, onChange, error }: Props) {
   return (
     <View style={{ gap: 8, marginTop: 8 }}>
       <Text variant="titleMedium">{texts.title}</Text>
-      <Button
+      <AppButton
         mode="contained-tonal"
         icon="crosshairs-gps"
         onPress={() => void pickCurrentLocation()}
         loading={locating}
         disabled={locating}
-        contentStyle={{ minHeight: 48 }}
         testID="location-use-current"
         accessibilityLabel={texts.useCurrent}
       >
         {texts.useCurrent}
-      </Button>
-      <Button
+      </AppButton>
+      <AppButton
         mode="contained-tonal"
         icon="magnify"
         onPress={() => setSearching(true)}
         disabled={locating}
-        contentStyle={{ minHeight: 48 }}
         testID="location-search-open"
         accessibilityLabel={texts.search}
       >
         {texts.search}
-      </Button>
+      </AppButton>
       {value ? (
         <View style={{ flexDirection: 'row' }}>
           <Chip
@@ -134,20 +133,20 @@ export function WeatherLocationField({ value, onChange, error }: Props) {
             <Text variant="bodyMedium">{permissionTexts.body}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => setExplaining(false)}
               testID="location-permission-not-now"
               accessibilityLabel={permissionTexts.notNow}
             >
               {permissionTexts.notNow}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               onPress={() => void continueToSystemDialog()}
               testID="location-permission-continue"
               accessibilityLabel={permissionTexts.continue}
             >
               {permissionTexts.continue}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
 

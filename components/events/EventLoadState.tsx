@@ -1,9 +1,11 @@
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
-import { ActivityIndicator, Appbar, Button, Text } from 'react-native-paper';
+import { ActivityIndicator, Appbar, Text } from 'react-native-paper';
+import { AppbarTitle } from '@/components/AppbarTitle';
+import { AppButton } from '@/components/AppButton';
 
 import { strings } from '@/constants/strings';
-import { useAppTheme } from '@/theme';
+import { touchTarget, useAppTheme } from '@/theme';
 
 type Props = { query: { isPending: boolean; isError: boolean; refetch: () => unknown } };
 
@@ -19,11 +21,12 @@ export function EventLoadState({ query }: Props) {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Appbar.Header>
         <Appbar.BackAction
+          style={touchTarget}
           onPress={() => router.back()}
           testID="event-back"
           accessibilityLabel={strings.eventDetail.back}
         />
-        <Appbar.Content title={strings.eventDetail.title} />
+        <AppbarTitle title={strings.eventDetail.title} />
       </Appbar.Header>
       <View style={{ padding: 24, alignItems: 'center', gap: 8 }}>
         {query.isPending && <ActivityIndicator testID="event-loading" />}
@@ -32,15 +35,14 @@ export function EventLoadState({ query }: Props) {
             <Text variant="bodyMedium" style={{ color: colors.error }}>
               {strings.eventDetail.loadError}
             </Text>
-            <Button
+            <AppButton
               mode="contained"
               onPress={() => void query.refetch()}
-              contentStyle={{ minHeight: 48 }}
               testID="event-retry"
               accessibilityLabel={strings.eventDetail.retry}
             >
               {strings.eventDetail.retry}
-            </Button>
+            </AppButton>
           </>
         )}
         {!query.isPending && !query.isError && (

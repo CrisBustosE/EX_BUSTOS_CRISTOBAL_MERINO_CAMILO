@@ -2,17 +2,18 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
 import { addDays, endOfDay, startOfDay } from 'date-fns';
 import { useEffect, useMemo, useState } from 'react';
-import { Linking, Pressable, SectionList, View } from 'react-native';
+import { Linking, Pressable, SectionList, useWindowDimensions, View } from 'react-native';
 import {
   ActivityIndicator,
   Appbar,
-  Button,
   Checkbox,
   Chip,
   Dialog,
   Portal,
   Text,
 } from 'react-native-paper';
+import { AppbarTitle } from '@/components/AppbarTitle';
+import { AppButton } from '@/components/AppButton';
 
 import { useNotice } from '@/components/NoticeProvider';
 import { strings } from '@/constants/strings';
@@ -49,6 +50,9 @@ const plural = (count: number, one: string, many: string) =>
  */
 export default function ImportScreen() {
   const { colors } = useAppTheme();
+  // Con la fuente al 200 % los títulos y las fechas se cortan (docs/4_DESIGN.md §9): el título
+  // admite dos líneas y los botones de fecha pasan a una columna.
+  const largeFont = useWindowDimensions().fontScale > 1.3;
   const router = useRouter();
   const showNotice = useNotice();
   const [permission, setPermission] = useState<CalendarPermission | null>(null);
@@ -130,34 +134,40 @@ export default function ImportScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <Appbar.Header>
+      <Appbar.Header style={{ height: 'auto', minHeight: 64 }}>
         <Appbar.BackAction
           style={touchTarget}
           onPress={() => router.back()}
           testID="import-back"
           accessibilityLabel={texts.back}
         />
-        <Appbar.Content title={texts.title} />
+        <AppbarTitle title={texts.title} numberOfLines={2} />
       </Appbar.Header>
 
-      <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingBottom: 8 }}>
+      <View
+        style={{
+          flexDirection: largeFont ? 'column' : 'row',
+          gap: 8,
+          paddingHorizontal: 16,
+          paddingBottom: 8,
+        }}
+      >
         {(['from', 'to'] as const).map((which) => {
           const date = which === 'from' ? from : to;
           const label = which === 'from' ? texts.from : texts.to;
           return (
-            <Button
+            <AppButton
               key={which}
               mode="outlined"
               icon="calendar"
-              style={{ flex: 1 }}
-              contentStyle={{ minHeight: 48 }}
+              style={largeFont ? undefined : { flex: 1 }}
               onPress={() => pick(which)}
               disabled={permission !== 'granted'}
               testID={`import-${which}`}
               accessibilityLabel={`${label}: ${formatLongDate(date)}`}
             >
               {`${label} ${formatShortDate(date)}`}
-            </Button>
+            </AppButton>
           );
         })}
       </View>
@@ -213,17 +223,16 @@ export default function ImportScreen() {
       )}
 
       <View style={{ padding: 16 }}>
-        <Button
+        <AppButton
           mode="contained"
           onPress={() => void runImport()}
           disabled={chosen.length === 0 || importer.isPending}
           loading={importer.isPending}
-          contentStyle={{ minHeight: 48 }}
           testID="import-submit"
           accessibilityLabel={plural(chosen.length, texts.importOne, texts.importN)}
         >
           {plural(chosen.length, texts.importOne, texts.importN)}
-        </Button>
+        </AppButton>
       </View>
 
       <Portal>
@@ -237,20 +246,20 @@ export default function ImportScreen() {
             <Text variant="bodyMedium">{permissionTexts.body}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => router.back()}
               testID="import-permission-not-now"
               accessibilityLabel={permissionTexts.notNow}
             >
               {permissionTexts.notNow}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               onPress={() => void continueToSystemDialog()}
               testID="import-permission-continue"
               accessibilityLabel={permissionTexts.continue}
             >
               {permissionTexts.continue}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
       </Portal>
@@ -275,9 +284,9 @@ function Message({
         {text}
       </Text>
       {action && onAction ? (
-        <Button mode="contained-tonal" onPress={onAction} testID="import-message-action">
+        <AppButton mode="contained-tonal" onPress={onAction} testID="import-message-action">
           {action}
-        </Button>
+        </AppButton>
       ) : null}
     </View>
   );
@@ -319,14 +328,25 @@ function Row({
         opacity: disabled ? 0.6 : 1,
       }}
     >
-      <Checkbox status={checked ? 'checked' : 'unchecked'} disabled={disabled} />
+      {/* El Pressable ya expone el rol checkbox; ocultar el interno evita un segundo foco en TalkBack. */}
+      <View
+        pointerEvents="none"
+        importantForAccessibility="no-hide-descendants"
+        accessibilityElementsHidden
+      >
+        <Checkbox status={checked ? 'checked' : 'unchecked'} disabled={disabled} />
+      </View>
       <View style={{ flex: 1 }}>
         <Text variant="bodyLarge">{event.title}</Text>
         <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>
           {`${time} · ${event.calendarTitle}`}
         </Text>
       </View>
-      {linkText ? <Chip compact>{linkText}</Chip> : null}
+      {linkText ? (
+        <Chip compact accessibilityRole="text">
+          {linkText}
+        </Chip>
+      ) : null}
     </Pressable>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Linking, View } from 'react-native';
-import { Button, Chip, Dialog, List, Portal, Snackbar, Text } from 'react-native-paper';
+import { Chip, Dialog, List, Portal, Snackbar, Text } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { useNotice } from '@/components/NoticeProvider';
 import { strings } from '@/constants/strings';
@@ -77,6 +78,7 @@ export function DeviceCalendarSection({ event }: { event: Event }) {
         <View style={{ flexDirection: 'row' }}>
           <Chip
             icon="calendar-check"
+            accessibilityRole="text"
             style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }}
             testID="calendar-linked-chip"
           >
@@ -84,18 +86,17 @@ export function DeviceCalendarSection({ event }: { event: Event }) {
           </Chip>
         </View>
       ) : (
-        <Button
+        <AppButton
           mode="contained-tonal"
           icon="calendar-plus"
           onPress={() => void start()}
           loading={exporter.isPending}
           disabled={exporter.isPending}
-          contentStyle={{ minHeight: 48 }}
           testID="calendar-add"
           accessibilityLabel={texts.add}
         >
           {texts.add}
-        </Button>
+        </AppButton>
       )}
 
       <Portal>
@@ -109,20 +110,20 @@ export function DeviceCalendarSection({ event }: { event: Event }) {
             <Text variant="bodyMedium">{permissionTexts.body}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => setStep('idle')}
               testID="calendar-permission-not-now"
               accessibilityLabel={permissionTexts.notNow}
             >
               {permissionTexts.notNow}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               onPress={() => void continueToSystemDialog()}
               testID="calendar-permission-continue"
               accessibilityLabel={permissionTexts.continue}
             >
               {permissionTexts.continue}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
 
@@ -147,13 +148,13 @@ export function DeviceCalendarSection({ event }: { event: Event }) {
             ))}
           </Dialog.ScrollArea>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => setStep('idle')}
               testID="calendar-picker-cancel"
               accessibilityLabel={texts.cancel}
             >
               {texts.cancel}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
 
@@ -166,14 +167,14 @@ export function DeviceCalendarSection({ event }: { event: Event }) {
             <Text variant="bodyMedium">{texts.noCalendars}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => setStep('idle')}
               testID="calendar-none-close"
               accessibilityLabel={texts.cancel}
             >
               {texts.cancel}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               onPress={() => {
                 setStep('idle');
                 void Linking.openSettings();
@@ -182,7 +183,7 @@ export function DeviceCalendarSection({ event }: { event: Event }) {
               accessibilityLabel={texts.settings}
             >
               {texts.settings}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
 

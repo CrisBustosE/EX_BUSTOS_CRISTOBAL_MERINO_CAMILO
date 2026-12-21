@@ -5,16 +5,9 @@ import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import {
-  Appbar,
-  Button,
-  Dialog,
-  HelperText,
-  Portal,
-  Snackbar,
-  Text,
-  TextInput,
-} from 'react-native-paper';
+import { Appbar, Dialog, HelperText, Portal, Snackbar, Text, TextInput } from 'react-native-paper';
+import { AppbarTitle } from '@/components/AppbarTitle';
+import { AppButton } from '@/components/AppButton';
 import { addMilliseconds, differenceInMilliseconds, set } from 'date-fns';
 
 import { WeatherLocationField } from '@/components/weather/WeatherLocationField';
@@ -100,7 +93,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
           testID="event-form-close"
           accessibilityLabel={texts.close}
         />
-        <Appbar.Content title={heading} />
+        <AppbarTitle title={heading} />
       </Appbar.Header>
 
       <KeyboardAvoidingView
@@ -219,18 +212,17 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
           />
 
           {/* Al final del scroll y sin pie fijo: el teclado no tapa el botón (§7.4). */}
-          <Button
+          <AppButton
             mode="contained"
             onPress={() => void onValid()}
             loading={isSubmitting}
             disabled={isSubmitting}
             style={{ marginTop: 16 }}
-            contentStyle={{ minHeight: 48 }}
             testID="event-save"
             accessibilityLabel={texts.save}
           >
             {texts.save}
-          </Button>
+          </AppButton>
         </ScrollView>
       </KeyboardAvoidingView>
 
@@ -242,14 +234,14 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
         >
           <Dialog.Title accessibilityRole="header">{texts.discardTitle}</Dialog.Title>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => setPendingLeave(null)}
               testID="discard-keep"
               accessibilityLabel={texts.keepEditing}
             >
               {texts.keepEditing}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               onPress={() => {
                 const repeat = pendingLeave;
                 setPendingLeave(null);
@@ -260,7 +252,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
               accessibilityLabel={texts.discard}
             >
               {texts.discard}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
       </Portal>
@@ -345,25 +337,23 @@ function DateTimeRow({
   const time = formatTime(value);
   return (
     <View style={{ flexDirection: 'row', gap: 8 }}>
-      <Button
+      <AppButton
         mode="outlined"
         onPress={() => pick('date')}
         style={{ flex: 1 }}
-        contentStyle={{ minHeight: 48 }}
         testID={`${testID}-date`}
         accessibilityLabel={`${dateLabel}: ${date}. ${texts.tapToChange}`}
       >
         {formatShortDate(value)}
-      </Button>
-      <Button
+      </AppButton>
+      <AppButton
         mode="outlined"
         onPress={() => pick('time')}
-        contentStyle={{ minHeight: 48 }}
         testID={`${testID}-time`}
         accessibilityLabel={`${timeLabel}: ${time}. ${texts.tapToChange}`}
       >
         {time}
-      </Button>
+      </AppButton>
     </View>
   );
 }

@@ -1,5 +1,6 @@
 import { useWindowDimensions, View } from 'react-native';
-import { Button, SegmentedButtons, Text } from 'react-native-paper';
+import { SegmentedButtons, Text } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { strings } from '@/constants/strings';
 import { allowedStatuses, needsAttendanceAnswer } from '@/domain/eventStatus';
@@ -50,22 +51,22 @@ export function StatusSection({ event, now, onSelect }: Props) {
             {strings.eventDetail.attendedQuestion}
           </Text>
           <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-            <Button
+            <AppButton
               mode="contained"
               onPress={() => onSelect('attended')}
               testID="attendance-attended"
               accessibilityLabel={strings.eventStatus.attended}
             >
               {strings.eventStatus.attended}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               mode="contained-tonal"
               onPress={() => onSelect('missed')}
               testID="attendance-missed"
               accessibilityLabel={strings.eventStatus.missed}
             >
               {strings.eventStatus.missed}
-            </Button>
+            </AppButton>
           </View>
         </View>
       )}
@@ -75,7 +76,7 @@ export function StatusSection({ event, now, onSelect }: Props) {
       {stacked ? (
         <View style={{ gap: 8 }}>
           {allowed.map((s) => (
-            <Button
+            <AppButton
               key={s}
               mode={s === selected ? 'contained-tonal' : 'outlined'}
               icon={ICONS[s]}
@@ -85,7 +86,7 @@ export function StatusSection({ event, now, onSelect }: Props) {
               accessibilityState={{ selected: s === selected }}
             >
               {strings.eventStatus[s]}
-            </Button>
+            </AppButton>
           ))}
         </View>
       ) : (
@@ -97,6 +98,8 @@ export function StatusSection({ event, now, onSelect }: Props) {
             label: strings.eventStatus[s],
             icon: ICONS[s],
             testID: `status-option-${s}`,
+            // Paper no deja pasar de 40 dp con `density`; el relleno del texto lleva el área táctil a 48 dp.
+            labelStyle: { paddingVertical: 6 },
             accessibilityLabel: strings.eventStatus[s],
           }))}
         />

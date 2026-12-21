@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { Appbar, FAB } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppbarTitle } from '@/components/AppbarTitle';
 import { AppMenu } from '@/components/AppMenu';
 import { DayEventList } from '@/components/events/DayEventList';
 import { MonthCalendar } from '@/components/events/MonthCalendar';
@@ -35,7 +36,7 @@ export default function CalendarScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Appbar.Header>
-        <Appbar.Content title={strings.app.name} />
+        <AppbarTitle title={strings.app.name} />
         <AppMenu />
       </Appbar.Header>
 
