@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { Appbar, Dialog, Portal, Text } from 'react-native-paper';
+import { AppbarTitle } from '@/components/AppbarTitle';
 import { AppButton } from '@/components/AppButton';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
@@ -78,7 +79,7 @@ export default function EventDetailScreen() {
           testID="event-back"
           accessibilityLabel={texts.back}
         />
-        <Appbar.Content title={texts.title} />
+        <AppbarTitle title={texts.title} />
         <Appbar.Action
           icon="pencil"
           style={touchTarget}

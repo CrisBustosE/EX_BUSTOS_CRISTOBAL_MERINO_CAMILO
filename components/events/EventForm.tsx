@@ -6,6 +6,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Appbar, Dialog, HelperText, Portal, Snackbar, Text, TextInput } from 'react-native-paper';
+import { AppbarTitle } from '@/components/AppbarTitle';
 import { AppButton } from '@/components/AppButton';
 import { addMilliseconds, differenceInMilliseconds, set } from 'date-fns';
 
@@ -92,7 +93,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
           testID="event-form-close"
           accessibilityLabel={texts.close}
         />
-        <Appbar.Content title={heading} />
+        <AppbarTitle title={heading} />
       </Appbar.Header>
 
       <KeyboardAvoidingView

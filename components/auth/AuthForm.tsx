@@ -10,7 +10,7 @@ import { AppButton } from '@/components/AppButton';
 import { strings } from '@/constants/strings';
 import { authSchema, type AuthValues } from '@/domain/authSchema';
 import { signIn, signUp, type AuthFailure } from '@/services/auth';
-import { useAppTheme } from '@/theme';
+import { touchTarget, useAppTheme } from '@/theme';
 
 type Props = { mode: 'login' | 'register' };
 
@@ -40,6 +40,7 @@ export function AuthForm({ mode }: Props) {
   const passwordIcon = (
     <TextInput.Icon
       icon={showPassword ? 'eye-off' : 'eye'}
+      style={touchTarget}
       onPress={() => setShowPassword((visible) => !visible)}
       testID="auth-toggle-password"
       accessibilityLabel={

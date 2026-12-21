@@ -12,6 +12,7 @@ import {
   Portal,
   Text,
 } from 'react-native-paper';
+import { AppbarTitle } from '@/components/AppbarTitle';
 import { AppButton } from '@/components/AppButton';
 
 import { useNotice } from '@/components/NoticeProvider';
@@ -140,13 +141,7 @@ export default function ImportScreen() {
           testID="import-back"
           accessibilityLabel={texts.back}
         />
-        <Appbar.Content
-          title={
-            <Text variant="titleLarge" accessibilityRole="header" numberOfLines={2}>
-              {texts.title}
-            </Text>
-          }
-        />
+        <AppbarTitle title={texts.title} numberOfLines={2} />
       </Appbar.Header>
 
       <View

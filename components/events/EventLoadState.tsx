@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 import { ActivityIndicator, Appbar, Text } from 'react-native-paper';
+import { AppbarTitle } from '@/components/AppbarTitle';
 import { AppButton } from '@/components/AppButton';
 
 import { strings } from '@/constants/strings';
@@ -25,7 +26,7 @@ export function EventLoadState({ query }: Props) {
           testID="event-back"
           accessibilityLabel={strings.eventDetail.back}
         />
-        <Appbar.Content title={strings.eventDetail.title} />
+        <AppbarTitle title={strings.eventDetail.title} />
       </Appbar.Header>
       <View style={{ padding: 24, alignItems: 'center', gap: 8 }}>
         {query.isPending && <ActivityIndicator testID="event-loading" />}
