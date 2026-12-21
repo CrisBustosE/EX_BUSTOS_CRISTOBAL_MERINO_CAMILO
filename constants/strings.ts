@@ -51,6 +51,41 @@ export const strings = {
     cancel: 'Cancelar',
   },
 
+  // Nombres de meses y días del calendario (components/events/MonthCalendar.tsx)
+  calendarLocale: {
+    monthNames: [
+      'Enero',
+      'Febrero',
+      'Marzo',
+      'Abril',
+      'Mayo',
+      'Junio',
+      'Julio',
+      'Agosto',
+      'Septiembre',
+      'Octubre',
+      'Noviembre',
+      'Diciembre',
+    ],
+    monthNamesShort: [
+      'Ene',
+      'Feb',
+      'Mar',
+      'Abr',
+      'May',
+      'Jun',
+      'Jul',
+      'Ago',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dic',
+    ],
+    dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+    dayNamesShort: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
+    today: 'Hoy',
+  },
+
   // Calendario (app/(app)/index.tsx, docs/4_DESIGN.md §7.2)
   calendar: {
     newEvent: 'Nuevo evento',
@@ -73,7 +108,7 @@ export const strings = {
     deleteConfirm: 'Eliminar',
     cancel: 'Cancelar',
     deleted: 'Evento eliminado',
-    notFound: 'No se encontró el evento.',
+    notFound: 'No se encontró el evento. Vuelve al calendario.',
     loadError: 'No se pudo cargar el evento.',
     retry: 'Reintentar',
     statusHeading: 'Estado',
@@ -153,7 +188,8 @@ export const strings = {
     // Resultado de propagar un cambio al evento exportado (docs/2_DOMAIN.md §6.2).
     syncMissing: 'El evento ya no estaba en tu calendario; se quitó el vínculo.',
     syncFailed: 'No se pudo actualizar tu calendario. Revisa el acceso en Ajustes.',
-    unlinkFailed: 'No se pudo quitar el evento de tu calendario.',
+    unlinkFailed:
+      'No se pudo quitar el evento de tu calendario. Quítalo desde tu app de calendario.',
   },
   // Importar del calendario (app/(app)/import.tsx, docs/4_DESIGN.md §7.6)
   importScreen: {

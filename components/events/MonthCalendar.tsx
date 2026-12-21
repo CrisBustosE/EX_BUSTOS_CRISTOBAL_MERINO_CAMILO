@@ -9,38 +9,14 @@ import { dayKey } from '@/domain/eventGrouping';
 import { strings } from '@/constants/strings';
 import { touchTarget, useAppTheme } from '@/theme';
 
+// `LocaleConfig` exige arreglos mutables; los textos viven en constants/strings.ts.
+const locale = strings.calendarLocale;
 LocaleConfig.locales.es = {
-  monthNames: [
-    'Enero',
-    'Febrero',
-    'Marzo',
-    'Abril',
-    'Mayo',
-    'Junio',
-    'Julio',
-    'Agosto',
-    'Septiembre',
-    'Octubre',
-    'Noviembre',
-    'Diciembre',
-  ],
-  monthNamesShort: [
-    'Ene',
-    'Feb',
-    'Mar',
-    'Abr',
-    'May',
-    'Jun',
-    'Jul',
-    'Ago',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dic',
-  ],
-  dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
-  dayNamesShort: ['D', 'L', 'M', 'M', 'J', 'V', 'S'],
-  today: 'Hoy',
+  monthNames: [...locale.monthNames],
+  monthNamesShort: [...locale.monthNamesShort],
+  dayNames: [...locale.dayNames],
+  dayNamesShort: [...locale.dayNamesShort],
+  today: locale.today,
 };
 LocaleConfig.defaultLocale = 'es';
 

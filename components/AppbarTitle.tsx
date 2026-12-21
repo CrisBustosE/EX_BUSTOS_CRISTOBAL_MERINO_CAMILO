@@ -26,7 +26,7 @@ export function AppbarTitle({ title, numberOfLines = 1 }: Props) {
   return (
     <Appbar.Content
       title={
-        <View ref={ref} accessible accessibilityRole="header">
+        <View ref={ref} accessible tabIndex={-1} accessibilityRole="header">
           <Text variant="titleLarge" numberOfLines={numberOfLines}>
             {title}
           </Text>
