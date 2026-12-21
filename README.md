@@ -199,3 +199,78 @@ Las pantallas no llaman a las APIs directamente: usan hooks (`hooks/`), que llam
 | Estado de la conexión       | NetInfo informa a TanStack Query (`onlineManager`); sin red no se intenta la petición y, al volver, las consultas con error se repiten solas.                                                                                                    |
 | Debounce                    | La búsqueda de comunas espera 400 ms sin escribir y al menos 2 caracteres antes de consultar.                                                                                                                                                    |
 | Actualización optimista     | El cambio de estado de asistencia se ve al instante y se revierte si Supabase lo rechaza.                                                                                                                                                        |
+
+### 5. Diseño de interfaz y componentes
+
+La app es una agenda personal que se abre muchas veces al día durante pocos segundos, así que el diseño prioriza leer de un vistazo qué hay en el día, a qué hora y en qué estado está. Usa Material Design 3 con React Native Paper, un solo color de marca (cobalto `#0047AB`), Roboto y una retícula de 4 dp. La especificación completa está en [`docs/4_DESIGN.md`](docs/4_DESIGN.md).
+
+#### 5.1 Principios de diseño
+
+| Principio        | Cómo se aplica en Asisto                                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jerarquía visual | Un solo título por pantalla y una sola acción principal (FAB o botón relleno); las acciones secundarias son tonales o de texto.                      |
+| Balance          | El calendario ocupa la parte superior y la lista del día la inferior; detalle y formulario apilan la información en una columna de ancho completo.   |
+| Contraste        | Texto con al menos 4,5:1 (WCAG 2.1 AA), verificado por par de colores en `4_DESIGN.md` §2.2; el cobalto destaca lo accionable y el día seleccionado. |
+| Ritmo            | Espaciado constante sobre la retícula de 4 dp; todas las filas de la lista repiten la estructura hora, título, lugar y estado.                       |
+| Proporción       | Escala tipográfica de MD3 (24, 16, 14 y 12 sp), márgenes de 16 dp y áreas táctiles de al menos 48 dp.                                                |
+
+El elemento distintivo es el **riel horario**: la hora de inicio va en una columna fija, en cifras tabulares, junto a una línea cobalto, y la lista del día se lee como una línea de tiempo.
+
+|                                                               Calendario y lista del día                                                                |                                            Tema oscuro                                             |                                                                Fuente del sistema al 200 %                                                                 |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/fase5-lista.png" width="240" alt="Calendario de diciembre con la lista del día, riel horario, chips de estado y botón Nuevo evento"> | <img src="docs/img/fase8-oscuro-lista.png" width="240" alt="La pantalla principal en tema oscuro"> | <img src="docs/img/fase8-fuente200-detalle.png" width="240" alt="Detalle de un evento con la fuente al 200 %: las opciones de estado pasan a una columna"> |
+
+#### 5.2 Componentes comunes
+
+| Componente        | Uso en Asisto                                                                                                                   | Código                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Barra superior    | Título, volver o cerrar, y acciones de editar y eliminar                                                                        | `app/(app)/`, `components/AppbarTitle.tsx`                        |
+| Botones           | Relleno, tonal, con borde y de texto según la importancia; FAB extendido "Nuevo evento"                                         | `components/AppButton.tsx`, `app/(app)/index.tsx`                 |
+| Menú              | "⋮" con "Importar del calendario" y "Cerrar sesión"                                                                             | `components/AppMenu.tsx`                                          |
+| Formularios       | Campos con error junto a cada uno, contadores de caracteres y selectores nativos de fecha y hora                                | `components/auth/AuthForm.tsx`, `components/events/EventForm.tsx` |
+| Listas            | Eventos del día, resultados de ubicación y eventos para importar, con casillas                                                  | `components/events/DayEventList.tsx`, `app/(app)/import.tsx`      |
+| Selección         | Botones segmentados para el estado de asistencia y chips con ícono y texto                                                      | `components/events/StatusSection.tsx`, `StatusChip.tsx`           |
+| Diálogos y avisos | Confirmaciones, explicación previa a cada permiso y `Snackbar` para el resultado                                                | `components/NoticeProvider.tsx`                                   |
+| Navegación        | Una pila de Expo Router, sin pestañas porque hay una sola vista principal; el gesto Atrás de Android vuelve o cierra el diálogo | `app/`                                                            |
+
+`AppButton` envuelve el botón de Paper para que todos midan al menos 48 dp de alto sin repetir el estilo en cada pantalla.
+
+|                                                       Inicio de sesión                                                        |                                                     Validación del formulario                                                     |                                                  Pregunta de asistencia                                                  |
+| :---------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/fase2-login-errores.png" width="240" alt="Inicio de sesión con un mensaje de error bajo cada campo vacío"> | <img src="docs/img/fase4-termino-invalido.png" width="240" alt="Formulario de evento con el error de término anterior al inicio"> | <img src="docs/img/fase5-tras-inicio.png" width="240" alt="Detalle de un evento ya iniciado con la tarjeta ¿Asististe?"> |
+
+#### 5.3 Facilidad de uso y accesibilidad
+
+- **Solo lo que se puede elegir:** antes del inicio se ofrece "Sin respuesta", "Asistiré" y "Cancelado"; desde el inicio, "Asistí", "No asistí" y "Cancelado".
+- **Menos errores y menos pérdida de trabajo:** al mover el inicio de un evento, el término conserva la duración; salir con cambios o eliminar pide confirmación; si no hay conexión, el formulario conserva lo escrito.
+- **Mensajes accionables:** los textos usan tuteo y voz activa, los errores dicen cómo seguir y los estados vacíos indican qué hacer.
+- **Permisos en contexto:** se piden al usar la función, después de explicar el motivo; negarlos no bloquea el resto de la app.
+- **Accesibilidad:** etiquetas en español, estado con ícono y texto además de color, foco en el título al abrir las pantallas principales, tema oscuro, fuente al 200 % y reducción de animaciones.
+
+Lo verificado en el emulador está en [`docs/evidencia/fase8.md`](docs/evidencia/fase8.md). Quedan límites: no se hizo una pasada escuchando la voz de TalkBack ni se ejecutó Accessibility Scanner; con teclado externo, el orden de Tab del calendario recorre las celdas por columnas y no coincide con el orden visual. No se hicieron pruebas de usabilidad con usuarios.
+
+### 6. Alcance y decisiones
+
+El enunciado pide una app en Ionic. Por indicación del profesor el stack es libre y el informe se entrega en este README; el equipo eligió React Native con Expo (ver la sección 3).
+
+| Requisito del enunciado                                    | En Asisto                                                                                                                                                       |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Crear, gestionar y asistir a eventos                       | Eventos personales con calendario mensual, CRUD y estado de asistencia. No hay invitados ni eventos compartidos.                                                |
+| Notificaciones push y en tiempo real                       | Fuera de alcance.                                                                                                                                               |
+| Recordatorios                                              | Recordatorios locales definidos como opcionales y de última prioridad; no están implementados.                                                                  |
+| Google Calendar y Outlook                                  | Exportar e importar a través del calendario nativo de Android, que incluye las cuentas configuradas en el teléfono. No se usan las API de Google ni de Outlook. |
+| Accesibilidad                                              | TalkBack, teclado externo, contraste AA y tamaño de fuente, con los límites de la sección 5.3.                                                                  |
+| Almacenamiento sin conexión y sincronización al reconectar | Fuera de alcance. Sin red se avisa, no se pierde lo escrito y el pronóstico guardado sigue visible.                                                             |
+| Sincronización en tiempo real entre dispositivos           | Fuera de alcance. Los eventos se guardan en Supabase y se consultan desde cualquier dispositivo con la misma cuenta.                                            |
+| Autenticación, perfiles y funciones premium                | Registro e inicio de sesión con email y contraseña. Sin perfil editable, preferencias ni funciones premium.                                                     |
+| APIs externas y recomendaciones                            | Open-Meteo para el clima y la búsqueda de comunas. Sin recomendaciones de eventos similares.                                                                    |
+| Compartir en redes sociales                                | Fuera de alcance.                                                                                                                                               |
+| Pruebas automatizadas y de seguridad                       | Jest, Appium y pruebas de RLS contra Supabase.                                                                                                                  |
+| Plataforma                                                 | Solo Android; no se diseña ni se prueba iOS.                                                                                                                    |
+
+Decisiones principales:
+
+- **Supabase como backend:** autenticación y base de datos PostgreSQL sin un servidor propio. La clave pública va dentro del APK; lo que protege los datos es Row Level Security, que limita cada fila a su dueño.
+- **Vínculo de calendario en el dispositivo:** los identificadores del calendario son propios de cada teléfono, así que se guardan en AsyncStorage y no en Supabase. Importar el mismo evento desde dos dispositivos crea dos eventos.
+- **Sincronización de un solo sentido:** los cambios van de la app al calendario; lo editado directamente en el calendario no se trae de vuelta.
+- **Clima acotado a 7 días:** más allá la precisión disminuye, así que se avisa sin consultar la API.
