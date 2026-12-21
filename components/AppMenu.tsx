@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Appbar, Button, Dialog, Menu, Portal } from 'react-native-paper';
+import { Appbar, Dialog, Menu, Portal } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { strings } from '@/constants/strings';
 import { signOut } from '@/services/auth';
@@ -58,14 +59,14 @@ export function AppMenu() {
         >
           <Dialog.Title accessibilityRole="header">{strings.menu.signOutTitle}</Dialog.Title>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => setConfirmVisible(false)}
               testID="sign-out-cancel"
               accessibilityLabel={strings.menu.cancel}
             >
               {strings.menu.cancel}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               onPress={() => {
                 setConfirmVisible(false);
                 void signOut();
@@ -74,7 +75,7 @@ export function AppMenu() {
               accessibilityLabel={strings.menu.signOut}
             >
               {strings.menu.signOut}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
       </Portal>

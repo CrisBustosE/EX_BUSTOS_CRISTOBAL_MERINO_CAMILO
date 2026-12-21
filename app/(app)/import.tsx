@@ -6,13 +6,13 @@ import { Linking, Pressable, SectionList, View } from 'react-native';
 import {
   ActivityIndicator,
   Appbar,
-  Button,
   Checkbox,
   Chip,
   Dialog,
   Portal,
   Text,
 } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { useNotice } from '@/components/NoticeProvider';
 import { strings } from '@/constants/strings';
@@ -145,19 +145,18 @@ export default function ImportScreen() {
           const date = which === 'from' ? from : to;
           const label = which === 'from' ? texts.from : texts.to;
           return (
-            <Button
+            <AppButton
               key={which}
               mode="outlined"
               icon="calendar"
               style={{ flex: 1 }}
-              contentStyle={{ minHeight: 48 }}
               onPress={() => pick(which)}
               disabled={permission !== 'granted'}
               testID={`import-${which}`}
               accessibilityLabel={`${label}: ${formatLongDate(date)}`}
             >
               {`${label} ${formatShortDate(date)}`}
-            </Button>
+            </AppButton>
           );
         })}
       </View>
@@ -213,17 +212,16 @@ export default function ImportScreen() {
       )}
 
       <View style={{ padding: 16 }}>
-        <Button
+        <AppButton
           mode="contained"
           onPress={() => void runImport()}
           disabled={chosen.length === 0 || importer.isPending}
           loading={importer.isPending}
-          contentStyle={{ minHeight: 48 }}
           testID="import-submit"
           accessibilityLabel={plural(chosen.length, texts.importOne, texts.importN)}
         >
           {plural(chosen.length, texts.importOne, texts.importN)}
-        </Button>
+        </AppButton>
       </View>
 
       <Portal>
@@ -237,20 +235,20 @@ export default function ImportScreen() {
             <Text variant="bodyMedium">{permissionTexts.body}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => router.back()}
               testID="import-permission-not-now"
               accessibilityLabel={permissionTexts.notNow}
             >
               {permissionTexts.notNow}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               onPress={() => void continueToSystemDialog()}
               testID="import-permission-continue"
               accessibilityLabel={permissionTexts.continue}
             >
               {permissionTexts.continue}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
       </Portal>
@@ -275,9 +273,9 @@ function Message({
         {text}
       </Text>
       {action && onAction ? (
-        <Button mode="contained-tonal" onPress={onAction} testID="import-message-action">
+        <AppButton mode="contained-tonal" onPress={onAction} testID="import-message-action">
           {action}
-        </Button>
+        </AppButton>
       ) : null}
     </View>
   );
@@ -319,7 +317,14 @@ function Row({
         opacity: disabled ? 0.6 : 1,
       }}
     >
-      <Checkbox status={checked ? 'checked' : 'unchecked'} disabled={disabled} />
+      {/* El Pressable ya expone el rol checkbox; ocultar el interno evita un segundo foco en TalkBack. */}
+      <View
+        pointerEvents="none"
+        importantForAccessibility="no-hide-descendants"
+        accessibilityElementsHidden
+      >
+        <Checkbox status={checked ? 'checked' : 'unchecked'} disabled={disabled} />
+      </View>
       <View style={{ flex: 1 }}>
         <Text variant="bodyLarge">{event.title}</Text>
         <Text variant="bodyMedium" style={{ color: colors.onSurfaceVariant }}>

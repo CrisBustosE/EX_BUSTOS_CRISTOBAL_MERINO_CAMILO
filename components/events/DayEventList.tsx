@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { FlatList, View } from 'react-native';
-import { ActivityIndicator, Button, Text } from 'react-native-paper';
+import { ActivityIndicator, Text } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { EventCard } from '@/components/events/EventCard';
 import { strings } from '@/constants/strings';
@@ -39,17 +40,16 @@ export function DayEventList({ day, events, loading, failed, onRetry, bottomPadd
         <Text variant="bodyMedium" style={{ color: colors.onErrorContainer }}>
           {strings.calendar.loadError}
         </Text>
-        <Button
+        <AppButton
           mode="contained"
           onPress={onRetry}
           buttonColor={colors.error}
           textColor={colors.onError}
-          contentStyle={{ minHeight: 48 }}
           testID="events-retry"
           accessibilityLabel={strings.calendar.retry}
         >
           {strings.calendar.retry}
-        </Button>
+        </AppButton>
       </View>
     );
   } else if (loading) {

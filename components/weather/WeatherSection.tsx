@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
-import { ActivityIndicator, Button, Card, Icon, Text } from 'react-native-paper';
+import { ActivityIndicator, Card, Icon, Text } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { strings } from '@/constants/strings';
 import { formatTime } from '@/domain/dateFormat';
@@ -114,14 +115,14 @@ export function WeatherSection({
       content = (
         <View style={{ gap: 8, alignItems: 'flex-start' }}>
           {message(texts.error)}
-          <Button
+          <AppButton
             mode="text"
             onPress={onRetry}
             testID="weather-retry"
             accessibilityLabel={texts.retryA11y}
           >
             {texts.retry}
-          </Button>
+          </AppButton>
         </View>
       );
       break;
@@ -135,14 +136,14 @@ export function WeatherSection({
       content = (
         <View style={{ gap: 8, alignItems: 'flex-start' }}>
           {message(texts.noLocation)}
-          <Button
+          <AppButton
             mode="contained-tonal"
             onPress={onAddLocation}
             testID="weather-add-location"
             accessibilityLabel={texts.addLocationA11y}
           >
             {texts.addLocation}
-          </Button>
+          </AppButton>
         </View>
       );
       break;

@@ -4,7 +4,8 @@ import { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button, HelperText, Snackbar, Text, TextInput } from 'react-native-paper';
+import { HelperText, Snackbar, Text, TextInput } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { strings } from '@/constants/strings';
 import { authSchema, type AuthValues } from '@/domain/authSchema';
@@ -146,30 +147,28 @@ export function AuthForm({ mode }: Props) {
             />
           )}
 
-          <Button
+          <AppButton
             mode="contained"
             onPress={() => void onSubmit()}
             loading={isSubmitting}
             disabled={isSubmitting}
             style={{ marginTop: 16 }}
-            contentStyle={{ minHeight: 48 }}
             testID="auth-submit"
             accessibilityLabel={texts.submit}
           >
             {texts.submit}
-          </Button>
+          </AppButton>
 
           <Link href={register ? '/login' : '/register'} replace asChild>
-            <Button
+            <AppButton
               mode="text"
-              contentStyle={{ minHeight: 48 }}
               testID="auth-switch"
               accessibilityLabel={
                 register ? strings.register.goToLogin : strings.login.goToRegister
               }
             >
               {register ? strings.register.goToLogin : strings.login.goToRegister}
-            </Button>
+            </AppButton>
           </Link>
         </ScrollView>
       </KeyboardAvoidingView>

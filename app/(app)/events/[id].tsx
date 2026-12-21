@@ -1,7 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { Appbar, Button, Dialog, Portal, Text } from 'react-native-paper';
+import { Appbar, Dialog, Portal, Text } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import { EventLoadState } from '@/components/events/EventLoadState';
@@ -122,21 +123,21 @@ export default function EventDetailScreen() {
             <Text variant="bodyMedium">{texts.deleteBody}</Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button
+            <AppButton
               onPress={() => setConfirming(false)}
               testID="delete-cancel"
               accessibilityLabel={texts.cancel}
             >
               {texts.cancel}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
               textColor={colors.error}
               onPress={() => void confirmDelete()}
               testID="delete-confirm"
               accessibilityLabel={texts.deleteConfirm}
             >
               {texts.deleteConfirm}
-            </Button>
+            </AppButton>
           </Dialog.Actions>
         </Dialog>
       </Portal>

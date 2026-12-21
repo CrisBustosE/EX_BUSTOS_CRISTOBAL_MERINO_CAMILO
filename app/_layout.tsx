@@ -7,12 +7,16 @@ import { PaperProvider } from 'react-native-paper';
 import { AuthProvider } from '@/components/AuthProvider';
 import { EnvError } from '@/components/EnvError';
 import { useForecastCacheCleanup } from '@/hooks/useForecastCacheCleanup';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { missingEnv } from '@/lib/env';
 import { queryClient } from '@/lib/queryClient';
 import { darkTheme, lightTheme } from '@/theme';
 
 export default function RootLayout() {
-  const theme = useColorScheme() === 'dark' ? darkTheme : lightTheme;
+  const base = useColorScheme() === 'dark' ? darkTheme : lightTheme;
+  const reduceMotion = useReduceMotion();
+  // Con "reducir animaciones" activo, Paper (diálogos, ripples, menús) anima con escala 0.
+  const theme = reduceMotion ? { ...base, animation: { ...base.animation, scale: 0 } } : base;
   useForecastCacheCleanup();
 
   return (
@@ -26,6 +30,7 @@ export default function RootLayout() {
             <Stack
               screenOptions={{
                 headerShown: false,
+                animation: reduceMotion ? 'none' : 'default',
                 contentStyle: { backgroundColor: theme.colors.background },
               }}
             />

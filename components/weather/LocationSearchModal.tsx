@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 import { FlatList, Modal, View } from 'react-native';
-import { ActivityIndicator, Appbar, Button, List, Text, TextInput } from 'react-native-paper';
+import { ActivityIndicator, Appbar, List, Text, TextInput } from 'react-native-paper';
+import { AppButton } from '@/components/AppButton';
 
 import { strings } from '@/constants/strings';
 import { geocodingResultToLocation } from '@/domain/geocoding';
 import type { GeocodingResult, WeatherLocation } from '@/domain/types';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useReduceMotion } from '@/hooks/useReduceMotion';
 import { searchPlaces } from '@/services/openMeteo';
 import { touchTarget, useAppTheme } from '@/theme';
 
@@ -33,6 +35,7 @@ type Props = {
  */
 export function LocationSearchModal({ onSelect, onClose }: Props) {
   const { colors } = useAppTheme();
+  const reduceMotion = useReduceMotion();
   const [text, setText] = useState('');
   const term = useDebouncedValue(text.trim(), SEARCH_DEBOUNCE_MS);
   const typed = text.trim();
@@ -64,14 +67,14 @@ export function LocationSearchModal({ onSelect, onClose }: Props) {
         <Text variant="bodyMedium" accessibilityLiveRegion="polite">
           {texts.error}
         </Text>
-        <Button
+        <AppButton
           mode="text"
           onPress={() => void query.refetch()}
           testID="location-search-retry"
           accessibilityLabel={texts.retry}
         >
           {texts.retry}
-        </Button>
+        </AppButton>
       </View>
     );
   } else if (query.data && query.data.length === 0) {
@@ -116,9 +119,14 @@ export function LocationSearchModal({ onSelect, onClose }: Props) {
   }
 
   return (
-    <Modal visible animationType="slide" onRequestClose={onClose} testID="location-search">
+    <Modal
+      visible
+      animationType={reduceMotion ? 'none' : 'slide'}
+      onRequestClose={onClose}
+      testID="location-search"
+    >
       <View style={{ flex: 1, backgroundColor: colors.background }}>
-        <Appbar.Header statusBarHeight={0}>
+        <Appbar.Header>
           <Appbar.BackAction
             style={touchTarget}
             onPress={onClose}
