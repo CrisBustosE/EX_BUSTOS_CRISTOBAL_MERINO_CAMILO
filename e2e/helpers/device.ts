@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { driver } from '@wdio/globals';
+import { $, driver } from '@wdio/globals';
 
 import { APP_PACKAGE, UDID } from '../config';
 
@@ -43,6 +43,18 @@ export function installedApkSha256(): string {
   } finally {
     fs.rmSync(local, { force: true });
   }
+}
+
+/**
+ * Pulsa "Permitir" en el diálogo real del sistema (docs/3_STACK.md §6.2: los permisos se
+ * prueban con el diálogo verdadero, no con `pm grant` con la app abierta).
+ */
+export async function allowSystemPermission(): Promise<void> {
+  const allow = $(
+    'android=new UiSelector().resourceId("com.android.permissioncontroller:id/permission_allow_button")',
+  );
+  await allow.waitForDisplayed({ timeout: 10000 });
+  await allow.click();
 }
 
 /** Cierra el teclado si está abierto, para que no tape el botón que se va a pulsar. */

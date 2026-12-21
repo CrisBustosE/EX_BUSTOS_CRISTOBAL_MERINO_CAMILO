@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Appbar, Button, Dialog, Menu, Portal } from 'react-native-paper';
 
@@ -7,9 +8,10 @@ import { touchTarget } from '@/theme';
 
 /**
  * Menú "⋮" de la barra superior del calendario (docs/4_DESIGN.md §7.2). Cerrar sesión pide
- * confirmación; "Importar del calendario" se suma en la fase 7.
+ * confirmación; "Importar del calendario" abre la pantalla de importación.
  */
 export function AppMenu() {
+  const router = useRouter();
   const [menuVisible, setMenuVisible] = useState(false);
   const [confirmVisible, setConfirmVisible] = useState(false);
 
@@ -28,6 +30,15 @@ export function AppMenu() {
           />
         }
       >
+        <Menu.Item
+          title={strings.menu.importCalendar}
+          onPress={() => {
+            setMenuVisible(false);
+            router.push('/import');
+          }}
+          testID="menu-import"
+          accessibilityLabel={strings.menu.importCalendar}
+        />
         <Menu.Item
           title={strings.menu.signOut}
           onPress={() => {

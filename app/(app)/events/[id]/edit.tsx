@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { EventForm } from '@/components/events/EventForm';
 import { EventLoadState } from '@/components/events/EventLoadState';
+import { withSyncNotice } from '@/components/events/syncNotice';
 import { useNotice } from '@/components/NoticeProvider';
 import { strings } from '@/constants/strings';
 import { useEvent, useUpdateEvent } from '@/hooks/useEvents';
@@ -28,8 +29,8 @@ export default function EditEventScreen() {
         weatherLocation: event.weatherLocation,
       }}
       onSubmit={async (input) => {
-        await update.mutateAsync(input);
-        showNotice(strings.eventForm.saved);
+        const sync = await update.mutateAsync(input);
+        showNotice(withSyncNotice(strings.eventForm.saved, sync));
       }}
     />
   );

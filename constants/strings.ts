@@ -45,6 +45,7 @@ export const strings = {
   // Menú de opciones del calendario (components/AppMenu.tsx, docs/4_DESIGN.md §7.2)
   menu: {
     more: 'Más opciones',
+    importCalendar: 'Importar del calendario',
     signOut: 'Cerrar sesión',
     signOutTitle: '¿Cerrar sesión?',
     cancel: 'Cancelar',
@@ -134,6 +135,53 @@ export const strings = {
   dateFormat: {
     allDay: 'Todo el día',
   },
+  // Calendario del dispositivo (services/deviceCalendar.ts, docs/2_DOMAIN.md §6.2)
+  deviceCalendar: {
+    // Se escribe en el título del evento exportado cuando pasa a `cancelled`.
+    cancelledPrefix: 'Cancelado: ',
+    add: 'Añadir a mi calendario',
+    linkedExported: 'Ya está en tu calendario',
+    linkedImported: 'Ya importado',
+    pickerTitle: 'Elige un calendario',
+    cancel: 'Cancelar',
+    noCalendars:
+      'No hay calendarios disponibles para guardar. Añade una cuenta en Ajustes > Cuentas.',
+    settings: 'Ajustes',
+    denied: 'Sin acceso a tu calendario. Puedes activarlo en Ajustes.',
+    exported: 'Evento añadido a tu calendario',
+    exportError: 'No se pudo añadir el evento. Inténtalo de nuevo.',
+    // Resultado de propagar un cambio al evento exportado (docs/2_DOMAIN.md §6.2).
+    syncMissing: 'El evento ya no estaba en tu calendario; se quitó el vínculo.',
+    syncFailed: 'No se pudo actualizar tu calendario. Revisa el acceso en Ajustes.',
+    unlinkFailed: 'No se pudo quitar el evento de tu calendario.',
+  },
+  // Importar del calendario (app/(app)/import.tsx, docs/4_DESIGN.md §7.6)
+  importScreen: {
+    title: 'Importar del calendario',
+    back: 'Volver',
+    from: 'Desde',
+    to: 'Hasta',
+    empty: 'No hay eventos en tu calendario en estas fechas.',
+    loadError: 'No se pudieron leer los eventos de tu calendario.',
+    retry: 'Reintentar',
+    noAccess: 'Sin acceso a tu calendario. Puedes activarlo en Ajustes.',
+    settings: 'Ajustes',
+    untitled: 'Sin título',
+    importN: 'Importar {count} eventos',
+    importOne: 'Importar 1 evento',
+    importedN: '{count} eventos importados',
+    importedOne: '1 evento importado',
+    importError: 'No se pudieron importar los eventos. Inténtalo de nuevo.',
+    rowA11y: '{title}, {time}, calendario {calendar}',
+  },
+  // Permiso de calendario (docs/4_DESIGN.md §7.7)
+  calendarPermission: {
+    title: 'Acceso a tu calendario',
+    body: 'Para añadir este evento a tu calendario o importar los que ya tienes.',
+    continue: 'Continuar',
+    notNow: 'Ahora no',
+  },
+
   // Formulario: ubicación para el clima (components/weather/WeatherLocationField.tsx)
   weatherLocationField: {
     title: 'Ubicación para el clima',

@@ -1,7 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
 
+import { useAuth } from '@/components/AuthProvider';
 import type { Event, EventInput, EventStatus, EventSummary } from '@/domain/types';
+import { syncExportedEvent, unlinkDeletedEvent, type SyncResult } from '@/services/calendarSync';
 import {
   createEvent,
   deleteEvent,
@@ -43,11 +45,21 @@ export function useCreateEvent() {
   });
 }
 
+/** Los vínculos pudieron cambiar (se quitaron o borraron): el detalle debe volver a leerlos. */
+const refreshLinks = (client: QueryClient) =>
+  client.invalidateQueries({ queryKey: ['calendarLinks'] });
+
+/** Guarda la edición y la propaga al evento exportado; el resultado dice si hay que avisar. */
 export function useUpdateEvent(id: string) {
   const client = useQueryClient();
+  const userId = useAuth().session?.user.id;
   return useMutation({
-    mutationFn: (input: EventInput) => updateEvent(id, input),
-    onSuccess: () => client.invalidateQueries({ queryKey: ['events'] }),
+    mutationFn: async (input: EventInput): Promise<SyncResult> => {
+      await updateEvent(id, input);
+      return userId ? syncExportedEvent(userId, id) : 'none';
+    },
+    onSuccess: () =>
+      Promise.all([client.invalidateQueries({ queryKey: ['events'] }), refreshLinks(client)]),
   });
 }
 
@@ -57,8 +69,13 @@ export function useUpdateEvent(id: string) {
  */
 export function useSetEventStatus(id: string) {
   const client = useQueryClient();
+  const userId = useAuth().session?.user.id;
   return useMutation({
-    mutationFn: (status: EventStatus) => updateEventStatus(id, status),
+    mutationFn: async (status: EventStatus): Promise<SyncResult> => {
+      await updateEventStatus(id, status);
+      // `cancelled` agrega el prefijo al evento exportado; salir de `cancelled` lo quita.
+      return userId ? syncExportedEvent(userId, id) : 'none';
+    },
     onMutate: async (status) => {
       await client.cancelQueries({ queryKey: ['events'] });
       const detail = client.getQueryData<Event | null>(eventKeys.detail(id));
@@ -76,18 +93,26 @@ export function useSetEventStatus(id: string) {
       client.setQueryData(eventKeys.detail(id), context.detail);
       for (const [key, data] of context.months) client.setQueryData(key, data);
     },
-    onSettled: () => client.invalidateQueries({ queryKey: ['events'] }),
+    onSettled: () =>
+      Promise.all([client.invalidateQueries({ queryKey: ['events'] }), refreshLinks(client)]),
   });
 }
 
 export function useDeleteEvent(id: string) {
   const client = useQueryClient();
+  const userId = useAuth().session?.user.id;
   return useMutation({
-    mutationFn: () => deleteEvent(id),
+    mutationFn: async (): Promise<SyncResult> => {
+      await deleteEvent(id);
+      return userId ? unlinkDeletedEvent(userId, id) : 'none';
+    },
     onSuccess: () => {
       // El detalle se descarta sin volver a pedirlo: ya no existe y daría "no encontrado".
       client.removeQueries({ queryKey: eventKeys.detail(id) });
-      return client.invalidateQueries({ queryKey: eventKeys.months });
+      return Promise.all([
+        client.invalidateQueries({ queryKey: eventKeys.months }),
+        refreshLinks(client),
+      ]);
     },
   });
 }
