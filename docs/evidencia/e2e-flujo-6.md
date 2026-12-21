@@ -1,4 +1,4 @@
-# Evidencia E2E · flujo 6 (permiso de ubicación denegado)
+# Evidencia E2E · flujo 6 (permisos de ubicación y calendario denegados)
 
 Fecha: 2026-12-20
 
@@ -75,5 +75,64 @@ El diálogo del sistema apareció dos veces; en el tercer toque no apareció nin
 |---|---|---|
 | Primero (19:37:09) | `com.android.permissioncontroller:id/permission_deny_button` | `dumpsys activity top` (visible `V`, el otro `G`) y logcat `QueryController` (`viewIdResName`, texto "Don’t allow") |
 | Segundo (19:37:19) | `com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button` | ídem |
+
+## Calendario
+Corrida del flujo 6 completo (ubicación y calendario) sobre la rama local `tmp/integracion`: `origin/test/e2e-permissions` con `origin/feat/phase-7-device-calendar` fusionada (fase 7, con `expo-calendar`) y este spec aplicado.
+
+- APK: `npx expo prebuild --platform android --clean` y `gradlew assembleRelease -PreactNativeArchitectures=x86_64` sobre `tmp/integracion`, el mismo de la corrida de integración de las 21:13 (7 specs, 29/29). No se recompiló; se desinstaló la app y se instaló de nuevo antes de la corrida.
+- Emulador: `Medium_Phone_API_37.0`, Android 17 / API 37, con las tres escalas de animación en 0.
+- Log: `e2e/logs/run-20261220-213241-emulator-5554-8.log`; logcat: `e2e/logs/logcat-20261220-213241-emulator-5554-8.log`; diálogos: `e2e/logs/dialogs-20261220-213241-emulator-5554-8.log`.
+
+| Momento | sha256 |
+|---|---|
+| Antes | `ed56d97d7625a61ef1f0c4e654f88e7dd557d8b17a040cf8dae44cdd51ae936b` |
+| Después | `ed56d97d7625a61ef1f0c4e654f88e7dd557d8b17a040cf8dae44cdd51ae936b` |
+
+Salida completa (21:32), 10/10:
+
+```
+> asisto-e2e@1.0.0 test
+> wdio run wdio.conf.ts --spec specs/permissions.e2e.ts
+
+
+Execution of 1 workers started at 2026-12-21T00:32:49.666Z
+
+[0-0] RUNNING in Android on Android - file:///C:/dev/asisto/e2e/specs/permissions.e2e.ts
+[0-0] PASSED in Android on Android - file:///C:/dev/asisto/e2e/specs/permissions.e2e.ts
+
+ "spec" Reporter:
+------------------------------------------------------------------
+[app-release.apk Android #0-0] Running: app-release.apk on Android
+[app-release.apk Android #0-0] Session ID: ee3dd29d-0b96-4e29-b559-d49abf7a3c90
+[app-release.apk Android #0-0]
+[app-release.apk Android #0-0] » specs\permissions.e2e.ts
+[app-release.apk Android #0-0] Flujo 6 · Permiso de ubicación denegado
+[app-release.apk Android #0-0]    ✓ no pide el permiso al abrir la app ni el formulario
+[app-release.apk Android #0-0]    ✓ "Ahora no" cierra la explicación sin abrir el diálogo del sistema
+[app-release.apk Android #0-0]    ✓ al negarlo en el diálogo del sistema avisa con la acción "Ajustes"
+[app-release.apk Android #0-0]    ✓ tras el segundo rechazo queda bloqueado: avisa al instante, sin diálogos
+[app-release.apk Android #0-0]    ✓ "Ajustes" abre los ajustes del sistema y al volver sigue el formulario
+[app-release.apk Android #0-0]    ✓ sin permiso, la búsqueda asigna la ubicación y el evento se guarda
+[app-release.apk Android #0-0]
+[app-release.apk Android #0-0] Flujo 6 · Permiso de calendario denegado
+[app-release.apk Android #0-0]    ✓ "Ahora no" cierra la explicación sin abrir el diálogo del sistema
+[app-release.apk Android #0-0]    ✓ al negarlo en el diálogo del sistema avisa con "Ajustes" y el evento no se exporta
+[app-release.apk Android #0-0]    ✓ tras el segundo rechazo queda bloqueado: avisa al instante, sin diálogos
+[app-release.apk Android #0-0]    ✓ sin permiso, la pantalla Importar avisa sin diálogos y se puede volver
+[app-release.apk Android #0-0]
+[app-release.apk Android #0-0] 10 passing (2m 36.4s)
+
+
+Spec Files:	 1 passed, 1 total (100% completed) in 00:02:49
+```
+
+Botones "No permitir" del calendario (logcat `QueryController`, `viewIdResName`; coincide con `dumpsys activity top`). En el tercer toque no apareció ningún diálogo.
+
+| Rechazo | Botón visible |
+|---|---|
+| Primero (21:35:04) | `com.android.permissioncontroller:id/permission_deny_button` |
+| Segundo (21:35:14) | `com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button` |
+
+En la misma corrida, la parte de ubicación repitió los ids de la tabla anterior (21:33:41 y 21:33:56).
 
 Cada corrida crea una cuenta nueva por spec que se registra; se eliminan a mano desde el panel de Supabase (Authentication > Users).
