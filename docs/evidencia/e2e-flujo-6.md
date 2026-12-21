@@ -1,4 +1,4 @@
-# Evidencia E2E · flujo 6 (permiso de ubicación denegado)
+# Evidencia E2E · flujo 6 (permisos de ubicación y calendario denegados)
 
 Fecha: 2026-12-20
 
