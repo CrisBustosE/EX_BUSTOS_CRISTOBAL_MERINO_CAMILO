@@ -78,6 +78,7 @@ export function DeviceCalendarSection({ event }: { event: Event }) {
         <View style={{ flexDirection: 'row' }}>
           <Chip
             icon="calendar-check"
+            accessibilityRole="text"
             style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }}
             testID="calendar-linked-chip"
           >

@@ -2,7 +2,7 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useRouter } from 'expo-router';
 import { addDays, endOfDay, startOfDay } from 'date-fns';
 import { useEffect, useMemo, useState } from 'react';
-import { Linking, Pressable, SectionList, View } from 'react-native';
+import { Linking, Pressable, SectionList, useWindowDimensions, View } from 'react-native';
 import {
   ActivityIndicator,
   Appbar,
@@ -49,6 +49,9 @@ const plural = (count: number, one: string, many: string) =>
  */
 export default function ImportScreen() {
   const { colors } = useAppTheme();
+  // Con la fuente al 200 % los títulos y las fechas se cortan (docs/4_DESIGN.md §9): el título
+  // admite dos líneas y los botones de fecha pasan a una columna.
+  const largeFont = useWindowDimensions().fontScale > 1.3;
   const router = useRouter();
   const showNotice = useNotice();
   const [permission, setPermission] = useState<CalendarPermission | null>(null);
@@ -130,17 +133,30 @@ export default function ImportScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <Appbar.Header>
+      <Appbar.Header style={{ height: 'auto', minHeight: 64 }}>
         <Appbar.BackAction
           style={touchTarget}
           onPress={() => router.back()}
           testID="import-back"
           accessibilityLabel={texts.back}
         />
-        <Appbar.Content title={texts.title} />
+        <Appbar.Content
+          title={
+            <Text variant="titleLarge" accessibilityRole="header" numberOfLines={2}>
+              {texts.title}
+            </Text>
+          }
+        />
       </Appbar.Header>
 
-      <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingBottom: 8 }}>
+      <View
+        style={{
+          flexDirection: largeFont ? 'column' : 'row',
+          gap: 8,
+          paddingHorizontal: 16,
+          paddingBottom: 8,
+        }}
+      >
         {(['from', 'to'] as const).map((which) => {
           const date = which === 'from' ? from : to;
           const label = which === 'from' ? texts.from : texts.to;
@@ -149,7 +165,7 @@ export default function ImportScreen() {
               key={which}
               mode="outlined"
               icon="calendar"
-              style={{ flex: 1 }}
+              style={largeFont ? undefined : { flex: 1 }}
               onPress={() => pick(which)}
               disabled={permission !== 'granted'}
               testID={`import-${which}`}
@@ -331,7 +347,11 @@ function Row({
           {`${time} · ${event.calendarTitle}`}
         </Text>
       </View>
-      {linkText ? <Chip compact>{linkText}</Chip> : null}
+      {linkText ? (
+        <Chip compact accessibilityRole="text">
+          {linkText}
+        </Chip>
+      ) : null}
     </Pressable>
   );
 }

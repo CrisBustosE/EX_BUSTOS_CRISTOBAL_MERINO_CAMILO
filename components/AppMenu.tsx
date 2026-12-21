@@ -37,6 +37,7 @@ export function AppMenu() {
             setMenuVisible(false);
             router.push('/import');
           }}
+          style={{ maxWidth: 360 }}
           testID="menu-import"
           accessibilityLabel={strings.menu.importCalendar}
         />
@@ -46,6 +47,7 @@ export function AppMenu() {
             setMenuVisible(false);
             setConfirmVisible(true);
           }}
+          style={{ maxWidth: 360 }}
           testID="menu-sign-out"
           accessibilityLabel={strings.menu.signOut}
         />
