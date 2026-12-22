@@ -265,7 +265,7 @@ export const strings = {
     started: 'Este evento ya comenzó; no hay pronóstico disponible.',
     noLocation: 'Añade una ubicación para ver el clima.',
     addLocation: 'Añadir ubicación',
-    addLocationA11y: 'Añadir una ubicación para ver el clima',
+    addLocationA11y: 'Añadir ubicación para ver el clima',
     temperature: '{value} °C',
     precipitation: 'Lluvia: {value} %',
     summaryA11y: '{condition}, {temperature} grados, probabilidad de lluvia {precipitation} %',
