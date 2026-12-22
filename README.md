@@ -247,7 +247,7 @@ El elemento distintivo es el **riel horario**: la hora de inicio va en una colum
 - **Permisos en contexto:** se piden al usar la función, después de explicar el motivo; negarlos no bloquea el resto de la app.
 - **Accesibilidad:** etiquetas en español, estado con ícono y texto además de color, foco en el título al abrir las pantallas principales, tema oscuro, fuente al 200 % y reducción de animaciones.
 
-Lo verificado en el emulador está en [`docs/evidencia/fase8.md`](docs/evidencia/fase8.md). La voz de TalkBack se revisó en el calendario, el detalle, el formulario, Importar, el menú y el inicio de sesión. Quedan límites: no se ejecutó Accessibility Scanner; la búsqueda de ubicación y la sección de clima no se revisaron con voz; con teclado externo, el orden de Tab del calendario recorre las celdas por columnas y el foco no entra solo en los diálogos. No se hicieron pruebas de usabilidad con usuarios.
+Lo verificado en el emulador está en [`docs/evidencia/fase8.md`](docs/evidencia/fase8.md). La voz de TalkBack se revisó en el calendario, el detalle, el formulario, Importar, el menú y el inicio de sesión. Accessibility Scanner se ejecutó en las pantallas principales; con sus resultados se corrigieron el nombre que anuncian los campos de texto y la etiqueta de "Añadir ubicación", y las sugerencias restantes están evaluadas en la evidencia. Quedan límites: el Scanner no queda sin advertencias; la búsqueda de ubicación y la sección de clima no se revisaron con voz; con teclado externo, el orden de Tab del calendario recorre las celdas por columnas y el foco no entra solo en los diálogos. No se hicieron pruebas de usabilidad con usuarios.
 
 ### 6. Alcance y decisiones
 
