@@ -237,6 +237,23 @@ Después de la corrida válida se forzó `plist` 5.0.1 con `overrides` en `packa
 
 No se recompiló el APK: al comparar con y sin el cambio, el proyecto Android generado por prebuild y el bundle JavaScript salieron idénticos. El APK y la corrida E2E de arriba siguen siendo los válidos.
 
+La comparación se hizo el 2026-12-22 en un entorno Linux aparte, no en el equipo de la corrida. Salida guardada:
+
+```text
+Comparacion con y sin overrides plist=5.0.1
+Base: 396d769 (main). Node v22.23.5, Linux x86_64. .env con valores ficticios en ambos casos.
+
+== expo prebuild --platform android --clean --no-install: sha256 de cada archivo de android/
+sin override: 54 archivos, sha256 de la lista 6c1f0be4847c36da71167440fc16427052025ec6be7be4698c447a45de664a25
+con override: 54 archivos, sha256 de la lista 6c1f0be4847c36da71167440fc16427052025ec6be7be4698c447a45de664a25
+diff: sin diferencias
+
+== expo export:embed --platform android --dev false --minify false: bundle JavaScript
+sin override: 11270650 bytes, sha256 87522616751d3bdcac74220f2c433e0240176e4794d9d0e4230edbace792b374
+con override: 11270650 bytes, sha256 87522616751d3bdcac74220f2c433e0240176e4794d9d0e4230edbace792b374
+cmp: sin diferencias
+```
+
 Revisiones repetidas con el cambio el 2026-12-22, después de `npm ci`. `npx tsc --noEmit` terminó sin errores y sin salida (`e2e/logs/check-20261222-195739-tsc.log`, 0 bytes).
 
 `e2e/logs/check-20261222-195739-npm-ci.log`:
