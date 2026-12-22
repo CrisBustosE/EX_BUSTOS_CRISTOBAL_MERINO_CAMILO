@@ -157,7 +157,7 @@ Escaneado el 2026-12-21 en el development build. `docs/img/scanner-*.png` es la 
 | Text contrast | Botón "Importar 0 eventos" | Botón deshabilitado, exento en WCAG. |
 | Text contrast | "Cancelado" bajo el diálogo eliminar | Está detrás del velo del diálogo. |
 
-Falta oír con TalkBack los campos de texto con el arreglo.
+Pasada manual con TalkBack sobre los campos de texto: "Título" vacío se anuncia como "Título, obligatorio", con texto se lee lo escrito, y los demás campos se comportan igual.
 
 ## Sin verificar
 - Voz de TalkBack en la búsqueda de ubicación y la sección de clima (pantallas de la fase 6).
