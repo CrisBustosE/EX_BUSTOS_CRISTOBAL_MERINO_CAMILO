@@ -59,5 +59,8 @@
     "prettier": "^3.10.3",
     "supabase": "^3.7.0",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "plist": "5.0.1"
   }
 }

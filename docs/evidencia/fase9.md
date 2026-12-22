@@ -8,14 +8,14 @@ Fecha: 2026-12-21
 |---|---|
 | Commit | `main` en `396d769` (`Merge pull request #24 from CrisBustosE/fix/phase-8-a11y-followup`), fusionado en `test/phase-9-final` (`b3d472d`). |
 | Revisiones estáticas y pruebas | lint, tipos, Jest, RLS y tipos de `e2e/` en verde. |
-| `npm audit --omit=dev` | 30 vulnerabilidades: 0 críticas, 11 altas, 19 moderadas, 0 bajas. |
+| `npm audit --omit=dev` | 30 vulnerabilidades: 0 críticas, 11 altas, 19 moderadas, 0 bajas. Las altas se corrigieron después: ver [Corrección posterior: plist](#corrección-posterior-plist). |
 | APK release | 99.281.391 bytes, 4 ABI, sha256 `45d46fd728bcd320f29ceac9808e6e545cfa6d4d26383dc2e5f14e30d2eeb277`. |
 | E2E | `Spec Files: 7 passed, 7 total`, 33/33 tests, arranque en frío, mismo sha256 antes y después. |
 
 Esta es la corrida válida. La del 21 sobre `cab27c7`, sin el #24, queda al final en "Corrida anterior".
 
 ## Commit
-`git fetch origin` y, en `test/phase-9-final`, `git merge origin/main --no-edit`, sin conflictos (`b3d472d`). `origin/main` está en `396d769`, que incluye el PR #24 (correcciones de accesibilidad de la fase 8). `git diff origin/main -- app components hooks services domain lib constants` sale vacío: el código de la app es el de `main`. La rama solo se diferencia de `main` en `docs/5_MVP.md` y en este archivo.
+`git fetch origin` y, en `test/phase-9-final`, `git merge origin/main --no-edit`, sin conflictos (`b3d472d`). `origin/main` está en `396d769`, que incluye el PR #24 (correcciones de accesibilidad de la fase 8). `git diff origin/main -- app components hooks services domain lib constants` sale vacío: el código de la app es el de `main`. En la corrida, la rama solo se diferenciaba de `main` en `docs/5_MVP.md` y en este archivo; el cambio de `package.json` es posterior (ver [Corrección posterior: plist](#corrección-posterior-plist)).
 
 ## Revisiones estáticas y pruebas
 Después de `npm ci` (1393 paquetes). Logs: `e2e/logs/check-20261221-222616-<nombre>.log`.
@@ -38,7 +38,7 @@ Después de `npm ci` (1393 paquetes). Logs: `e2e/logs/check-20261221-222616-<nom
 | Baja | 0 |
 | **Total** | **30** |
 
-Las 11 altas vienen de un solo aviso, GHSA-rwwr-mcmf-whxp (`plist` < 5.0.1, recursión en el parser de plist binario), por la cadena expo → @expo/config-plugins → xcode → simple-plist → plist. Es código de configuración de iOS que corre en el PC durante el prebuild; no se incluye en el APK. npm solo propone bajar a expo@52 (cambio mayor), así que se acepta y se documenta. Las moderadas vienen de glob y minimatch, usados por Expo CLI y Jest, también solo en desarrollo.
+Las 11 altas vienen de un solo aviso, GHSA-rwwr-mcmf-whxp (`plist` < 5.0.1, recursión en el parser de plist binario), por la cadena expo → @expo/config-plugins → xcode → simple-plist → plist. Es código de configuración de iOS que corre en el PC durante el prebuild; no se incluye en el APK. npm solo propone bajar a expo@52 (cambio mayor), así que en esta corrida se documentó. Después se corrigió con `overrides`: ver [Corrección posterior: plist](#corrección-posterior-plist). Las moderadas vienen de glob y minimatch, usados por Expo CLI y Jest, también solo en desarrollo.
 
 Log: `e2e/logs/check-20261221-222616-audit.log` (y `-audit-json.log`).
 
@@ -93,6 +93,133 @@ No hubo fallos, así que `afterTest` no guardó capturas ni page source.
 
 La app queda instalada en el emulador con este APK.
 
+## Salidas clave
+Líneas copiadas tal cual de los logs de la corrida válida (`e2e/logs/`, no se versionan).
+
+### Jest
+`e2e/logs/check-20261221-222616-jest.log`:
+
+```text
+Test Suites: 29 passed, 29 total
+Tests:       249 passed, 249 total
+Snapshots:   0 total
+Time:        42.42 s
+Ran all test suites.
+```
+
+### RLS
+`e2e/logs/check-20261221-222616-rls.log`:
+
+```text
+Test Suites: 1 passed, 1 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        6.315 s
+Ran all test suites.
+```
+
+### `npm audit --omit=dev`
+`e2e/logs/check-20261221-222616-audit.log`:
+
+```text
+30 vulnerabilities (19 moderate, 11 high)
+```
+
+### Build
+`e2e/logs/gradle-20261221-223335-1.log`:
+
+```text
+BUILD SUCCESSFUL in 1h 7m 47s
+684 actionable tasks: 684 executed
+```
+
+### APK
+Tamaño, sha256 y la primera biblioteca de cada ABI. `e2e/logs/apk-20261221-234128.log`:
+
+```text
+-rwxrwxrwx 1 somebody somegroup 99281391 Dec 21 23:41 android/app/build/outputs/apk/release/app-release.apk
+99281391
+Algorithm : SHA256
+Hash      : 45D46FD728BCD320F29CEAC9808E6E545CFA6D4D26383DC2E5F14E30D2EEB277
+Path      : C:\dev\asisto\android\app\build\outputs\apk\release\app-release.apk
+lib/arm64-v8a/libappmodules.so
+lib/armeabi-v7a/libappmodules.so
+lib/x86/libappmodules.so
+lib/x86_64/libappmodules.so
+```
+
+### sha256 del APK instalado, antes y después
+`e2e/logs/install-20261221-234730-emulator-5554-10.log`:
+
+```text
+== npm --prefix e2e run apk:hash (antes)
+2026-12-22T02:47:43.884Z emulator-5554 com.asisto.app sha256=45d46fd728bcd320f29ceac9808e6e545cfa6d4d26383dc2e5f14e30d2eeb277
+== 2026-12-21T23:56:49-03:00 npm --prefix e2e run apk:hash (después)
+2026-12-22T02:56:50.755Z emulator-5554 com.asisto.app sha256=45d46fd728bcd320f29ceac9808e6e545cfa6d4d26383dc2e5f14e30d2eeb277
+```
+
+### Pruebas E2E
+`e2e/logs/run-20261221-234753-emulator-5554-10.log`:
+
+```text
+[app-release.apk Android #0-0] » specs\attendance.e2e.ts
+[app-release.apk Android #0-0] Flujo 3 · Estado de asistencia
+[app-release.apk Android #0-0]    ✓ antes del inicio ofrece Sin respuesta, Asistiré y Cancelado
+[app-release.apk Android #0-0]    ✓ elegir Asistiré se ve en la lista y se conserva al reabrir la app
+[app-release.apk Android #0-0]    ✓ después del inicio pregunta ¿Asististe? y solo ofrece Asistí, No asistí y Cancelado
+[app-release.apk Android #0-0]    ✓ responder Asistí cierra la pregunta y queda en la lista
+[app-release.apk Android #0-0]    ✓ Cancelado se puede elegir siempre y queda en la lista
+[app-release.apk Android #0-0] 5 passing (1m 1.7s)
+[app-release.apk Android #0-1] » specs\auth.e2e.ts
+[app-release.apk Android #0-1] Flujo 1 · Cuenta y sesión
+[app-release.apk Android #0-1]    ✓ registra una cuenta nueva y entra al calendario
+[app-release.apk Android #0-1]    ✓ la sesión sigue activa al cerrar y volver a abrir la app
+[app-release.apk Android #0-1]    ✓ cerrar sesión vuelve al inicio de sesión
+[app-release.apk Android #0-1]    ✓ con una contraseña incorrecta muestra el error y no entra
+[app-release.apk Android #0-1]    ✓ inicia sesión con la cuenta creada
+[app-release.apk Android #0-1] 5 passing (43.1s)
+[app-release.apk Android #0-2] » specs\calendar.e2e.ts
+[app-release.apk Android #0-2] Flujo 4 · Calendario del dispositivo
+[app-release.apk Android #0-2]    ✓ exporta el evento con el diálogo real de permiso y lo deja en el calendario
+[app-release.apk Android #0-2]    ✓ cancelar el evento agrega el prefijo "Cancelado: " en el calendario
+[app-release.apk Android #0-2]    ✓ importa eventos del calendario y no los ofrece otra vez
+[app-release.apk Android #0-2] 3 passing (55.8s)
+[app-release.apk Android #0-3] » specs\events.e2e.ts
+[app-release.apk Android #0-3] Flujo 2 · Crear, editar y eliminar un evento
+[app-release.apk Android #0-3]    ✓ sin título no guarda y muestra el error del campo
+[app-release.apk Android #0-3]    ✓ crea un evento y aparece en la lista del día
+[app-release.apk Android #0-3]    ✓ abre el detalle con los datos guardados
+[app-release.apk Android #0-3]    ✓ edita el título y el detalle muestra el cambio
+[app-release.apk Android #0-3]    ✓ cancelar en el diálogo no elimina el evento
+[app-release.apk Android #0-3]    ✓ confirmar elimina el evento y vuelve a la lista sin él
+[app-release.apk Android #0-3] 6 passing (47.5s)
+[app-release.apk Android #0-4] » specs\permissions.e2e.ts
+[app-release.apk Android #0-4] Flujo 6 · Permiso de ubicación denegado
+[app-release.apk Android #0-4]    ✓ no pide el permiso al abrir la app ni el formulario
+[app-release.apk Android #0-4]    ✓ "Ahora no" cierra la explicación sin abrir el diálogo del sistema
+[app-release.apk Android #0-4]    ✓ al negarlo en el diálogo del sistema avisa con la acción "Ajustes"
+[app-release.apk Android #0-4]    ✓ tras el segundo rechazo queda bloqueado: avisa al instante, sin diálogos
+[app-release.apk Android #0-4]    ✓ "Ajustes" abre los ajustes del sistema y al volver sigue el formulario
+[app-release.apk Android #0-4]    ✓ sin permiso, la búsqueda asigna la ubicación y el evento se guarda
+[app-release.apk Android #0-4] Flujo 6 · Permiso de calendario denegado
+[app-release.apk Android #0-4]    ✓ "Ahora no" cierra la explicación sin abrir el diálogo del sistema
+[app-release.apk Android #0-4]    ✓ al negarlo en el diálogo del sistema avisa con "Ajustes" y el evento no se exporta
+[app-release.apk Android #0-4]    ✓ tras el segundo rechazo queda bloqueado: avisa al instante, sin diálogos
+[app-release.apk Android #0-4]    ✓ sin permiso, la pantalla Importar avisa sin diálogos y se puede volver
+[app-release.apk Android #0-4] 10 passing (2m 28.2s)
+[app-release.apk Android #0-5] » specs\smoke.e2e.ts
+[app-release.apk Android #0-5] Smoke
+[app-release.apk Android #0-5]    ✓ abre la app y, sin sesión, muestra el inicio de sesión
+[app-release.apk Android #0-5] 1 passing (10.6s)
+[app-release.apk Android #0-6] » specs\weather.e2e.ts
+[app-release.apk Android #0-6] Flujo 5 · Ubicación por búsqueda y clima
+[app-release.apk Android #0-6]    ✓ busca una comuna, la asigna y guarda el evento
+[app-release.apk Android #0-6]    ✓ el detalle muestra el pronóstico con la atribución
+[app-release.apk Android #0-6]    ✓ al quitar la ubicación, el detalle pide añadir una
+[app-release.apk Android #0-6] 3 passing (38.9s)
+Spec Files:	 7 passed, 7 total (100% completed) in 00:08:26
+```
+
 ## Logs
 Todos están en `e2e/logs/` y no se versionan.
 
@@ -104,6 +231,52 @@ Todos están en `e2e/logs/` y no se versionan.
 - `install-20261221-234730-emulator-5554-10.log`
 - `run-20261221-234753-emulator-5554-10.log`
 - `logcat-20261221-234753-emulator-5554-10.log`
+
+## Corrección posterior: plist
+Después de la corrida válida se forzó `plist` 5.0.1 con `overrides` en `package.json`, y `npm audit --omit=dev` pasó de 11 altas a 0. Quedan 20 moderadas, de glob y minimatch.
+
+No se recompiló el APK: al comparar con y sin el cambio, el proyecto Android generado por prebuild y el bundle JavaScript salieron idénticos. El APK y la corrida E2E de arriba siguen siendo los válidos.
+
+Revisiones repetidas con el cambio el 2026-12-22, después de `npm ci`. `npx tsc --noEmit` terminó sin errores y sin salida (`e2e/logs/check-20261222-195739-tsc.log`, 0 bytes).
+
+`e2e/logs/check-20261222-195739-npm-ci.log`:
+
+```text
+added 1393 packages in 4m
+```
+
+`e2e/logs/check-20261222-195739-lint.log`:
+
+```text
+> asisto@1.0.0 lint
+> eslint .
+```
+
+`e2e/logs/check-20261222-195739-jest.log`:
+
+```text
+Test Suites: 29 passed, 29 total
+Tests:       249 passed, 249 total
+Snapshots:   0 total
+Time:        74.618 s
+Ran all test suites.
+```
+
+`e2e/logs/check-20261222-195739-rls.log`:
+
+```text
+Test Suites: 1 passed, 1 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        6.288 s
+Ran all test suites.
+```
+
+`e2e/logs/check-20261222-195739-audit.log`:
+
+```text
+20 moderate severity vulnerabilities
+```
 
 ## Corrida anterior (sobre cab27c7, sin el #24)
 Hecha el 2026-12-21 sobre `main` en `cab27c7` (`Merge pull request #23`, que después de `42470b6` solo cambió `README.md`). Fue reemplazada porque el PR #24 cambió código de la app.
