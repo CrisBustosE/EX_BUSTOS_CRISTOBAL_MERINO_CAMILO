@@ -145,6 +145,7 @@ export default function ImportScreen() {
       </Appbar.Header>
 
       <View
+        collapsable={false}
         style={{
           flexDirection: largeFont ? 'column' : 'row',
           gap: 8,

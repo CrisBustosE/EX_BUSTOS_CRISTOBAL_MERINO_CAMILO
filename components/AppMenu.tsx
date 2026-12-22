@@ -1,5 +1,6 @@
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { BackHandler } from 'react-native';
 import { Appbar, Dialog, Menu, Portal } from 'react-native-paper';
 import { AppButton } from '@/components/AppButton';
 
@@ -7,14 +8,30 @@ import { strings } from '@/constants/strings';
 import { signOut } from '@/services/auth';
 import { touchTarget } from '@/theme';
 
+type Props = { visible: boolean; onVisibleChange: (visible: boolean) => void };
+
 /**
  * Menú "⋮" de la barra superior del calendario (docs/4_DESIGN.md §7.2). Cerrar sesión pide
- * confirmación; "Importar del calendario" abre la pantalla de importación.
+ * confirmación; "Importar del calendario" abre la pantalla de importación. La visibilidad la
+ * controla la pantalla, que oculta su contenido al lector mientras el menú está abierto.
  */
-export function AppMenu() {
+export function AppMenu({ visible: menuVisible, onVisibleChange: setMenuVisible }: Props) {
   const router = useRouter();
-  const [menuVisible, setMenuVisible] = useState(false);
   const [confirmVisible, setConfirmVisible] = useState(false);
+
+  // El `Menu` de Paper se cierra con Atrás pero no consume el evento, y Android salía de la app.
+  useEffect(() => {
+    if (!menuVisible) return;
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      setMenuVisible(false);
+      return true;
+    });
+    return () => back.remove();
+  }, [menuVisible, setMenuVisible]);
+
+  // Con teclado se puede activar algo detrás del menú abierto; sin esto el menú quedaba
+  // flotando sobre la pantalla siguiente.
+  useFocusEffect(useCallback(() => () => setMenuVisible(false), [setMenuVisible]));
 
   return (
     <>

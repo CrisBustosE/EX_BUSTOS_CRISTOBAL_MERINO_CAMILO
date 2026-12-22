@@ -25,6 +25,7 @@ export default function CalendarScreen() {
 
   const [selected, setSelected] = useState(() => dayKey(new Date()));
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
+  const [menuOpen, setMenuOpen] = useState(false);
   const { data, isPending, isError, refetch } = useEvents(month);
 
   const byDay = useMemo(() => groupEventsByDay(data ?? []), [data]);
@@ -34,10 +35,15 @@ export default function CalendarScreen() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    // Con el menú abierto el lector solo ve sus opciones (van en un `Portal`, fuera de esta
+    // vista); si no, recorre el calendario de atrás antes de llegar a ellas (4_DESIGN.md §9).
+    <View
+      style={{ flex: 1, backgroundColor: colors.background }}
+      importantForAccessibility={menuOpen ? 'no-hide-descendants' : 'auto'}
+    >
       <Appbar.Header>
         <AppbarTitle title={strings.app.name} />
-        <AppMenu />
+        <AppMenu visible={menuOpen} onVisibleChange={setMenuOpen} />
       </Appbar.Header>
 
       <MonthCalendar

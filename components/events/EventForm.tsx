@@ -3,7 +3,7 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { usePreventRemove, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Appbar, Dialog, HelperText, Portal, Snackbar, Text, TextInput } from 'react-native-paper';
 import { AppbarTitle } from '@/components/AppbarTitle';
@@ -96,10 +96,9 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
         <AppbarTitle title={heading} />
       </Appbar.Header>
 
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* Con edge-to-edge, `adjustResize` no encoge la vista: sin el relleno, el teclado tapa
+          campos y botones sin poder desplazarse hasta ellos (docs/4_DESIGN.md §9). */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: 16, gap: 4 }}

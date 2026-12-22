@@ -11,7 +11,8 @@ Fecha: 2026-12-21
 | `npm test` | 29 suites, 249 pruebas en verde (la fase agrega `useReduceMotion`). |
 | Emulador | Pixel_8 (Android 17), development build, tema claro y oscuro, fuente 1.0 y 2.0. |
 | Hecho | Áreas táctiles de 48 dp, reducción de animaciones, foco de TalkBack en el título, fuente al 200 % sin cortes, tema oscuro, permisos denegados, revisión de textos contra `4_DESIGN.md` §8. |
-| Sin verificar | Pasada con voz de TalkBack, Accessibility Scanner de Google y el orden de Tab en el calendario (ver "Limitaciones conocidas"). |
+| Voz de TalkBack | Pasada de Cristóbal Bustos en sus pantallas (ver "Pasada con voz de TalkBack"). |
+| Sin verificar | Accessibility Scanner de Google. Con teclado externo quedan las limitaciones de calendario y diálogos (ver "Limitaciones conocidas"). |
 
 ## Cambios de código
 
@@ -78,6 +79,9 @@ Con TalkBack activo, el recuadro verde de foco mostró que al abrir el detalle o
 | Detalle | Foco en "Evento". | `docs/img/fase8-talkback-foco-detalle.png` |
 | Formulario | Foco en "Nuevo evento". | `docs/img/fase8-talkback-foco-formulario.png` |
 
+## Pasada con voz de TalkBack
+Cristóbal Bustos escuchó en el emulador el calendario, la tarjeta de evento, el formulario, el detalle, Importar, el menú y el inicio de sesión, y confirmó que todo se lee. "Eliminar" y "Cerrar sesión" se pueden enfocar en sus diálogos. "Nuevo evento" y "Menú → Importar del calendario" se activan moviendo el foco con gestos y con doble toque; con el ratón del emulador no se logró al primer intento.
+
 ## Revisión de textos (`4_DESIGN.md` §8)
 Se compararon las 167 cadenas de `constants/strings.ts` con el documento.
 
@@ -94,11 +98,14 @@ Se usaron las teclas Tab y Enter del emulador (teclado físico `qwerty2`) y se l
 | Login | Orden correcto: email, contraseña, mostrar contraseña, entrar, crear cuenta; vuelve al email. Con Enter en el botón se inicia sesión. |
 | Formulario | Orden correcto y cíclico: cerrar, título, descripción, fechas y horas, lugar, ubicación actual, buscar, guardar. |
 | Inicio | Todo es alcanzable, pero el orden de Tab no es el visual (ver abajo). |
-| Detalle, Importar y diálogos | No verificados. |
+| Detalle | Orden correcto: volver, título, editar, eliminar, chip, asistencia, estado, ubicación, calendario. |
+| Importar | Antes: las filas iban antes de los botones de fecha. Ahora: volver, título, desde, hasta, filas. Enter marca y desmarca una fila. |
+| Diálogos | Sus botones se alcanzan con Tab, pero el foco no entra al abrirlos (ver abajo). Atrás los cierra. |
 
 ## Limitaciones conocidas
 - **Orden de Tab en el calendario.** En el inicio, Android recorre las celdas del calendario por columnas (1, 8, 15, 22, 29, luego 2, 9…), y el botón de nuevo evento queda a mitad del recorrido. §9 pide el orden visual, así que esa casilla no se marca. No afecta a TalkBack. Arreglarlo exigiría encadenar `nextFocusForward` entre unos 35 elementos mediante refs, que es frágil con Fabric y con el rerender al cambiar de mes. Las flechas del teclado se mueven espacialmente.
 - **Chips de estado.** Cada chip de estado de las tarjetas es una parada de Tab sin acción. `focusable={false}` y `tabIndex={-1}` no la quitaron del chip.
+- **Foco en diálogos.** Al abrir un `Dialog`, el foco de teclado se queda en la pantalla de atrás y Tab la recorre antes de llegar a los botones (comprobado en eliminar, descartar y permiso de calendario; en cerrar sesión no se llegó a los botones en 12 pulsaciones). El `Portal` de Paper no es una ventana nativa. §9 pide mover el foco al diálogo, así que esa casilla no se marca.
 - **FAB.** Al 200 % tapa parte de la última tarjeta visible; la lista se desplaza.
 - **Diálogo "Nearby devices" y servidor de desarrollo.** Salen al reiniciar los datos del development build; no pertenecen a la app de producción.
 
@@ -111,11 +118,17 @@ Se usaron las teclas Tab y Enter del emulador (teclado físico `qwerty2`) y se l
 | Títulos y fechas cortados al 200 % en Importar y en el menú. | Título de dos líneas, fechas en columna, menú más ancho. |
 | El encabezado del modal de búsqueda quedaba bajo la barra de estado. | Se quitó `statusBarHeight={0}`. |
 | El ícono de mostrar contraseña medía 40 dp. | 48 dp. |
+| Con el teclado abierto, el formulario no se desplazaba y "Guardar evento" quedaba tapado. | `KeyboardAvoidingView` con `behavior="padding"` en el formulario y en login/registro. Verificado con fuente 1.0 y 2.0 (`docs/img/fase8-teclado-formulario.png`). |
+| Atrás con el menú "⋮" abierto salía de la app. | `AppMenu` consume el evento y cierra el menú. |
+| En Importar, Tab llegaba a las fechas después de las filas. | `collapsable={false}` en la fila de fechas. |
+| Con el menú "⋮" abierto, TalkBack recorría el calendario de atrás antes de llegar a las opciones. | El calendario se oculta al lector mientras el menú está abierto (`importantForAccessibility`); el primer gesto llega a "Importar del calendario". |
+| Activar algo detrás del menú abierto dejaba el menú flotando en la pantalla siguiente. | `AppMenu` cierra el menú cuando la pantalla pierde el foco. |
+| La captura del menú al 200 % mostraba Importar. | Se repitió (`docs/img/fase8-fuente200-menu.png`); el menú se ve completo. |
 | Los chips informativos se anunciaban como botones. | `accessibilityRole="text"`. |
 | Una prueba inicial pareció mostrar que el `Snackbar` de ubicación bloqueada no salía. | Error de la prueba (capturas y `adb` en paralelo); en una corrida limpia sale siempre. |
 
 ## Sin verificar
-- Pasada con voz de TalkBack (orden de lectura y lectura de la tarjeta, el calendario, el formulario y el detalle): solo se vio el recuadro de foco, no se escuchó la salida.
+- Voz de TalkBack en la búsqueda de ubicación y la sección de clima (pantallas de la fase 6).
 - Accessibility Scanner de Google: no está en el emulador.
-- Foco al abrir diálogos y la pantalla Importar con TalkBack, y el orden de Tab en el detalle, Importar y los diálogos.
+- El teclado abierto en la búsqueda de ubicación.
 - Que el `Checkbox` de Importar quede oculto a TalkBack: `uiautomator` lo sigue listando; se comprobó que tocar el checkbox o la fila alterna la selección una sola vez.
