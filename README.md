@@ -247,7 +247,7 @@ El elemento distintivo es el **riel horario**: la hora de inicio va en una colum
 - **Permisos en contexto:** se piden al usar la función, después de explicar el motivo; negarlos no bloquea el resto de la app.
 - **Accesibilidad:** etiquetas en español, estado con ícono y texto además de color, foco en el título al abrir las pantallas principales, tema oscuro, fuente al 200 % y reducción de animaciones.
 
-Lo verificado en el emulador está en [`docs/evidencia/fase8.md`](docs/evidencia/fase8.md). La voz de TalkBack se revisó en el calendario, el detalle, el formulario, Importar, el menú y el inicio de sesión. Accessibility Scanner se ejecutó en las pantallas principales; con sus resultados se corrigieron el nombre que anuncian los campos de texto y la etiqueta de "Añadir ubicación", y las sugerencias restantes están evaluadas en la evidencia. Quedan límites: el Scanner no queda sin advertencias; la búsqueda de ubicación y la sección de clima no se revisaron con voz; con teclado externo, el orden de Tab del calendario recorre las celdas por columnas y el foco no entra solo en los diálogos. No se hicieron pruebas de usabilidad con usuarios.
+Lo verificado en el emulador está en [`docs/evidencia/fase8.md`](docs/evidencia/fase8.md). La voz de TalkBack se revisó en el calendario, el detalle con el clima, el formulario, la búsqueda de ubicación, Importar, el menú y el inicio de sesión. Accessibility Scanner se ejecutó en las pantallas principales; con sus resultados se corrigieron el nombre que anuncian los campos de texto y la etiqueta de "Añadir ubicación", y las sugerencias restantes están evaluadas en la evidencia. Quedan límites: el Scanner no queda sin advertencias; con teclado externo, el orden de Tab del calendario recorre las celdas por columnas y el foco no entra solo en los diálogos. No se hicieron pruebas de usabilidad con usuarios.
 
 ### 6. Alcance y decisiones
 
@@ -293,7 +293,7 @@ Las pruebas de extremo a extremo se ejecutaron en un emulador con Android 17 (AP
 #### 7.2 Limitaciones
 
 - **Dispositivos:** la corrida final se hizo en un solo emulador; no se repitió en teléfonos físicos ni en otras versiones de Android.
-- **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades críticas, pero sí 11 altas que vienen de un solo aviso, en `plist`. Es una herramienta de configuración de iOS que Expo usa al compilar y no va dentro del APK; el arreglo que propone npm obliga a bajar la versión de Expo.
+- **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades altas ni críticas. Quedan 20 moderadas, en herramientas de compilación y prueba que no van dentro del APK.
 - **Conexión:** crear, editar y eliminar eventos requiere internet.
 - **Accesibilidad:** los límites están en la sección 5.3.
 
