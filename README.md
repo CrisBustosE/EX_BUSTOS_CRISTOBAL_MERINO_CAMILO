@@ -274,3 +274,27 @@ Decisiones principales:
 - **Vínculo de calendario en el dispositivo:** los identificadores del calendario son propios de cada teléfono, así que se guardan en AsyncStorage y no en Supabase. Importar el mismo evento desde dos dispositivos crea dos eventos.
 - **Sincronización de un solo sentido:** los cambios van de la app al calendario; lo editado directamente en el calendario no se trae de vuelta.
 - **Clima acotado a 7 días:** más allá la precisión disminuye, así que se avisa sin consultar la API.
+
+### 7. Pruebas, resultados y limitaciones
+
+#### 7.1 Pruebas y resultados
+
+Resultados de la corrida final, sobre el código que se entrega. El detalle está en [`docs/evidencia/fase9.md`](docs/evidencia/fase9.md).
+
+| Prueba                                   | Qué comprueba                                                                                                                                                | Resultado   |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| Análisis estático (ESLint y TypeScript)  | Estilo del código y tipos                                                                                                                                    | Sin errores |
+| Jest y React Native Testing Library      | Reglas de dominio, servicios, hooks y componentes, con la red y los módulos nativos simulados                                                                | 249 de 249  |
+| Seguridad (Jest contra el Supabase real) | Un usuario no puede leer, editar, borrar ni crear eventos a nombre de otro, y la base rechaza datos inválidos                                                | 11 de 11    |
+| Extremo a extremo (Appium y WebdriverIO) | Seis flujos sobre el APK release: cuenta y sesión, eventos, asistencia, calendario del dispositivo, ubicación y clima, y permisos denegados, más un arranque | 33 de 33    |
+
+Las pruebas de extremo a extremo se ejecutaron en un emulador con Android 17 (API 37), arrancado en frío. El sha256 del APK instalado se comparó antes y después de la corrida para asegurar que se probó el mismo archivo. Los permisos se rechazan en el diálogo real de Android.
+
+#### 7.2 Limitaciones
+
+- **Dispositivos:** la corrida final se hizo en un solo emulador; no se repitió en teléfonos físicos ni en otras versiones de Android.
+- **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades críticas, pero sí 11 altas que vienen de un solo aviso, en `plist`. Es una herramienta de configuración de iOS que Expo usa al compilar y no va dentro del APK; el arreglo que propone npm obliga a bajar la versión de Expo.
+- **Conexión:** crear, editar y eliminar eventos requiere internet.
+- **Accesibilidad:** los límites están en la sección 5.3.
+
+Como trabajo futuro quedan los recordatorios locales y el uso sin conexión.
