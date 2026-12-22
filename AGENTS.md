@@ -53,7 +53,7 @@ Requerimientos originales del curso: `docs/requerimientos/Examen.pdf` y `docs/re
 - TypeScript `strict`, sin `any`. Tipos de dominio en `domain/`; reglas como funciones puras sin React.
 - La UI nunca llama a Supabase, Open-Meteo ni APIs nativas directamente: siempre vía `services/` y `hooks/`.
 - UI con componentes de **React Native Paper** (tema MD3 de `theme/`); colores siempre por rol del tema, nunca hex sueltos en componentes.
-- Todo elemento interactivo con `testID` y `accessibilityLabel` en español.
+- Todo elemento interactivo con `testID` y `accessibilityLabel` en español (en campos editables, `hint` con `AppTextInput`; ver `docs/4_DESIGN.md` §9).
 - Horas en formato 24 h (`HH:mm`). Instantes en UTC en datos; hora local en pantalla.
 - Columnas `snake_case` ↔ campos `camelCase`, mapeados en `services/`.
 - Nombres de estado: `pending`, `going`, `attended`, `missed`, `cancelled`.

@@ -2,10 +2,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { KeyboardAvoidingView, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HelperText, Snackbar, Text, TextInput } from 'react-native-paper';
 import { AppButton } from '@/components/AppButton';
+import { AppTextInput } from '@/components/AppTextInput';
 
 import { strings } from '@/constants/strings';
 import { authSchema, type AuthValues } from '@/domain/authSchema';
@@ -51,10 +52,9 @@ export function AuthForm({ mode }: Props) {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* Con edge-to-edge, `adjustResize` no encoge la vista: sin el relleno, el teclado tapa
+          campos y botones sin poder desplazarse hasta ellos (docs/4_DESIGN.md §9). */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 16, gap: 8 }}
@@ -75,7 +75,7 @@ export function AuthForm({ mode }: Props) {
             name="email"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={strings.authFields.email}
                   value={field.value}
@@ -87,7 +87,7 @@ export function AuthForm({ mode }: Props) {
                   textContentType="emailAddress"
                   error={!!errors.email}
                   testID="auth-email"
-                  accessibilityLabel={strings.authFields.email}
+                  hint={strings.authFields.email}
                 />
                 <FieldError message={errors.email?.message} testID="auth-email-error" />
               </>
@@ -99,7 +99,7 @@ export function AuthForm({ mode }: Props) {
             name="password"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={strings.authFields.password}
                   value={field.value}
@@ -112,7 +112,7 @@ export function AuthForm({ mode }: Props) {
                   right={passwordIcon}
                   error={!!errors.password}
                   testID="auth-password"
-                  accessibilityLabel={strings.authFields.password}
+                  hint={strings.authFields.password}
                 />
                 <FieldError message={errors.password?.message} testID="auth-password-error" />
               </>
@@ -125,7 +125,7 @@ export function AuthForm({ mode }: Props) {
               name="confirmPassword"
               render={({ field }) => (
                 <>
-                  <TextInput
+                  <AppTextInput
                     mode="outlined"
                     label={strings.authFields.confirmPassword}
                     value={field.value}
@@ -137,7 +137,7 @@ export function AuthForm({ mode }: Props) {
                     textContentType="newPassword"
                     error={!!errors.confirmPassword}
                     testID="auth-confirm-password"
-                    accessibilityLabel={strings.authFields.confirmPassword}
+                    hint={strings.authFields.confirmPassword}
                   />
                   <FieldError
                     message={errors.confirmPassword?.message}

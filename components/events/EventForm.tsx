@@ -3,11 +3,12 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { usePreventRemove, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Appbar, Dialog, HelperText, Portal, Snackbar, Text, TextInput } from 'react-native-paper';
+import { Appbar, Dialog, HelperText, Portal, Snackbar, Text } from 'react-native-paper';
 import { AppbarTitle } from '@/components/AppbarTitle';
 import { AppButton } from '@/components/AppButton';
+import { AppTextInput } from '@/components/AppTextInput';
 import { addMilliseconds, differenceInMilliseconds, set } from 'date-fns';
 
 import { WeatherLocationField } from '@/components/weather/WeatherLocationField';
@@ -96,10 +97,9 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
         <AppbarTitle title={heading} />
       </Appbar.Header>
 
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* Con edge-to-edge, `adjustResize` no encoge la vista: sin el relleno, el teclado tapa
+          campos y botones sin poder desplazarse hasta ellos (docs/4_DESIGN.md §9). */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: 16, gap: 4 }}
@@ -109,7 +109,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
             name="title"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={`${texts.titleField} *`}
                   value={field.value}
@@ -117,7 +117,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
                   onBlur={field.onBlur}
                   error={!!errors.title}
                   testID="event-title"
-                  accessibilityLabel={`${texts.titleField}, ${texts.required}`}
+                  hint={`${texts.titleField}, ${texts.required}`}
                 />
                 <FieldHelper
                   error={errors.title?.message}
@@ -134,7 +134,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
             name="description"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={texts.descriptionField}
                   value={field.value}
@@ -144,7 +144,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
                   numberOfLines={3}
                   error={!!errors.description}
                   testID="event-description"
-                  accessibilityLabel={texts.descriptionField}
+                  hint={texts.descriptionField}
                 />
                 <FieldHelper
                   error={errors.description?.message}
@@ -184,7 +184,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
             name="place"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={texts.placeField}
                   value={field.value}
@@ -192,7 +192,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
                   onBlur={field.onBlur}
                   error={!!errors.place}
                   testID="event-place"
-                  accessibilityLabel={texts.placeField}
+                  hint={texts.placeField}
                 />
                 <FieldHelper error={errors.place?.message} testID="event-place" />
               </>

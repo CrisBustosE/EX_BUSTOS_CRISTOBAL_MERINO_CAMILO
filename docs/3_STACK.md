@@ -80,7 +80,7 @@ Se elige React Native + Expo por UI nativa, TypeScript, módulos de periféricos
 
 ### 3.2 Accesibilidad (WCAG 2.1 AA)
 
-- Paper aporta roles y estados accesibles en sus componentes; igualmente todo elemento interactivo lleva **`accessibilityLabel`** y **`testID`** explícitos.
+- Paper aporta roles y estados accesibles en sus componentes; igualmente todo elemento interactivo lleva **`accessibilityLabel`** y **`testID`** explícitos. Excepción: los campos editables llevan el nombre en `hint` (`AppTextInput`), sin `accessibilityLabel` (`4_DESIGN.md` §9).
 - Áreas táctiles ≥ 48×48 dp (tamaños de Paper o `hitSlop` donde no alcancen).
 - Sin tamaños de fuente fijos que impidan el escalado del sistema.
 - Contraste verificado sobre los roles de color del tema en modo claro y oscuro.
@@ -168,7 +168,7 @@ android/                  # Generado por expo prebuild; en .gitignore
 - Sin `any`; tipos del dominio en `domain/`.
 - La UI nunca llama a Supabase, Open-Meteo ni APIs nativas directamente: siempre vía `services/` y `hooks/`.
 - Textos de la UI centralizados en `constants/strings.ts`.
-- Todo elemento interactivo tiene `testID` y `accessibilityLabel`.
+- Todo elemento interactivo tiene `testID` y `accessibilityLabel` (en campos editables, `hint`; ver `4_DESIGN.md` §9).
 - Secretos solo en `.env` / `.env.test`; nunca la `service_role` key en la app.
 - Comentarios en español que explican el porqué (no el qué), JSDoc en todo lo exportado y referencia a `2_DOMAIN.md` en las reglas de negocio; detalle en `AGENTS.md` §5.
 

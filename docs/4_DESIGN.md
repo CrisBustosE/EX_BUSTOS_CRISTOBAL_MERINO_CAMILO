@@ -348,7 +348,7 @@ Botones: "Continuar" (abre el diálogo del sistema) y "Ahora no". Si se deniega:
 
 Se revisa en cada pantalla antes de dar una funcionalidad por terminada (`3_STACK.md` §8):
 
-- [ ] Cada elemento interactivo tiene `accessibilityLabel` en español y `testID`.
+- [ ] Cada elemento interactivo tiene `accessibilityLabel` en español y `testID`. Excepción: en los campos editables el nombre va en `hint` (`AppTextInput`), no en `accessibilityLabel`, porque TalkBack podría leerlo en lugar de lo escrito.
 - [ ] Rol y estado correctos (`button`, `checkbox`, `selected`, `disabled`); Paper los aporta, se verifican con TalkBack.
 - [ ] Orden de lectura y de foco igual al orden visual; el foco se mueve al título al abrir una pantalla o diálogo.
 - [ ] Áreas táctiles ≥ 48 × 48 dp.

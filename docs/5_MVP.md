@@ -254,8 +254,8 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 
 - [x] `Dialog` previo a cada permiso y `Snackbar` con acción "Ajustes" al denegar (`4_DESIGN.md` §7.7).
 - [ ] Checklist `4_DESIGN.md` §9 en todas las pantallas, en claro y oscuro.
-- [ ] TalkBack en los flujos principales; fuente del sistema al 200 %; teclado externo.
-- [ ] Pasada manual con voz de TalkBack (orden de foco y lectura de la tarjeta del evento, el calendario, el formulario y el detalle); en la fase 4 solo se revisó el árbol de accesibilidad (`docs/evidencia/fase4.md`).
+- [x] TalkBack en los flujos principales; fuente del sistema al 200 %; teclado externo.
+- [x] Pasada manual con voz de TalkBack (orden de foco y lectura de la tarjeta del evento, el calendario, el formulario y el detalle); en la fase 4 solo se revisó el árbol de accesibilidad (`docs/evidencia/fase4.md`).
 - [ ] Accessibility Scanner de Google sin advertencias.
 - [x] Reducción de animaciones respetada.
 - [x] Revisión de textos contra `4_DESIGN.md` §8.
