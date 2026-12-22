@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { FlatList, Modal, View } from 'react-native';
 import { ActivityIndicator, Appbar, List, Text, TextInput } from 'react-native-paper';
 import { AppButton } from '@/components/AppButton';
+import { AppTextInput } from '@/components/AppTextInput';
 
 import { strings } from '@/constants/strings';
 import { geocodingResultToLocation } from '@/domain/geocoding';
@@ -136,7 +137,7 @@ export function LocationSearchModal({ onSelect, onClose }: Props) {
           <Appbar.Content title={texts.title} />
         </Appbar.Header>
         <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
-          <TextInput
+          <AppTextInput
             mode="outlined"
             label={texts.input}
             value={text}
@@ -146,7 +147,7 @@ export function LocationSearchModal({ onSelect, onClose }: Props) {
             returnKeyType="search"
             left={<TextInput.Icon icon="magnify" />}
             testID="location-search-input"
-            accessibilityLabel={texts.input}
+            hint={texts.input}
           />
         </View>
         {content}

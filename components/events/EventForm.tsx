@@ -5,9 +5,10 @@ import { useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Appbar, Dialog, HelperText, Portal, Snackbar, Text, TextInput } from 'react-native-paper';
+import { Appbar, Dialog, HelperText, Portal, Snackbar, Text } from 'react-native-paper';
 import { AppbarTitle } from '@/components/AppbarTitle';
 import { AppButton } from '@/components/AppButton';
+import { AppTextInput } from '@/components/AppTextInput';
 import { addMilliseconds, differenceInMilliseconds, set } from 'date-fns';
 
 import { WeatherLocationField } from '@/components/weather/WeatherLocationField';
@@ -108,7 +109,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
             name="title"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={`${texts.titleField} *`}
                   value={field.value}
@@ -116,7 +117,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
                   onBlur={field.onBlur}
                   error={!!errors.title}
                   testID="event-title"
-                  accessibilityLabel={`${texts.titleField}, ${texts.required}`}
+                  hint={`${texts.titleField}, ${texts.required}`}
                 />
                 <FieldHelper
                   error={errors.title?.message}
@@ -133,7 +134,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
             name="description"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={texts.descriptionField}
                   value={field.value}
@@ -143,7 +144,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
                   numberOfLines={3}
                   error={!!errors.description}
                   testID="event-description"
-                  accessibilityLabel={texts.descriptionField}
+                  hint={texts.descriptionField}
                 />
                 <FieldHelper
                   error={errors.description?.message}
@@ -183,7 +184,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
             name="place"
             render={({ field }) => (
               <>
-                <TextInput
+                <AppTextInput
                   mode="outlined"
                   label={texts.placeField}
                   value={field.value}
@@ -191,7 +192,7 @@ export function EventForm({ heading, initialValues, onSubmit }: Props) {
                   onBlur={field.onBlur}
                   error={!!errors.place}
                   testID="event-place"
-                  accessibilityLabel={texts.placeField}
+                  hint={texts.placeField}
                 />
                 <FieldHelper error={errors.place?.message} testID="event-place" />
               </>

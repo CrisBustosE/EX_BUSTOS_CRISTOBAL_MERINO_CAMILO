@@ -12,7 +12,8 @@ Fecha: 2026-12-21
 | Emulador | Pixel_8 (Android 17), development build, tema claro y oscuro, fuente 1.0 y 2.0. |
 | Hecho | Áreas táctiles de 48 dp, reducción de animaciones, foco de TalkBack en el título, fuente al 200 % sin cortes, tema oscuro, permisos denegados, revisión de textos contra `4_DESIGN.md` §8. |
 | Voz de TalkBack | Pasada de Cristóbal Bustos en sus pantallas (ver "Pasada con voz de TalkBack"). |
-| Sin verificar | Accessibility Scanner de Google. Con teclado externo quedan las limitaciones de calendario y diálogos (ver "Limitaciones conocidas"). |
+| Accessibility Scanner | Ejecutado: 49 sugerencias en la primera pasada; campos de texto y "Añadir ubicación" corregidos (ver "Accessibility Scanner"). |
+| Teclado externo | Con teclado externo quedan las limitaciones de calendario y diálogos (ver "Limitaciones conocidas"). |
 
 ## Cambios de código
 
@@ -128,8 +129,37 @@ Se usaron las teclas Tab y Enter del emulador (teclado físico `qwerty2`) y se l
 | El título "Asisto" quedaba pegado al borde desde que existe `AppbarTitle`: Paper no reconocía el envoltorio y omitía su margen. | `AppbarTitle` se identifica como `Appbar.Content` y aplica el estilo que recibe. Se repitieron las dos capturas afectadas (`fase8-fuente200-menu.png` y `fase8-talkback-foco-inicio.png`). |
 | Una prueba inicial pareció mostrar que el `Snackbar` de ubicación bloqueada no salía. | Error de la prueba (capturas y `adb` en paralelo); en una corrida limpia sale siempre. |
 
+## Accessibility Scanner
+
+Escaneado el 2026-12-21 en el development build. `docs/img/scanner-*.png` es la primera pasada; `scanner-*-corregido.png`, la repetición tras los arreglos.
+
+| Pantalla | Claro | Tras los arreglos | Oscuro (antes de los arreglos) |
+|---|---|---|---|
+| Login | 5 | 2 | sin escanear |
+| Crear cuenta | 6 | 2 | sin escanear |
+| Calendario | 2 | | 2 |
+| Menú | 3 | | sin escanear |
+| Detalle | 2 | 1 | 2 |
+| Diálogo eliminar | 3 | | sin escanear |
+| Formulario | 7 | 4 | 7 |
+| Importar | 10 | | sin escanear |
+
+| Sugerencia | Dónde | Evaluación |
+|---|---|---|
+| Editable item label e Item descriptions | Campos de texto | **Corregido** con `AppTextInput`: el nombre va en `hint` y `contentDescription` queda vacío. |
+| Unexposed Text | "Añadir ubicación" | **Corregido:** la etiqueta pasa a "Añadir ubicación para ver el clima". |
+| Text contrast | Campos de texto vacíos (nuevo tras el arreglo) | Falso positivo: el `hint` es transparente y el Scanner mide #757780, el color `outline` del borde (4,24:1). |
+| Text contrast | Ícono de mostrar contraseña | Probable falso positivo por lo visto en la captura; sin medir. |
+| Touch target (32 dp) | Chips de estado | El chip no tiene acción propia; tocarlo en una tarjeta abre el detalle. |
+| Touch target (36 dp) | Checkbox de Importar | La fila completa alterna la selección. |
+| Unexposed Text | Fechas del formulario e Importar, fila de todo el día | La etiqueta usa la fecha larga u otro formato que el texto visible. |
+| Unexposed Text | "Asisto" con el menú abierto | Intencional: el fondo se oculta al lector. |
+| Text contrast | Botón "Importar 0 eventos" | Botón deshabilitado, exento en WCAG. |
+| Text contrast | "Cancelado" bajo el diálogo eliminar | Está detrás del velo del diálogo. |
+
+Falta oír con TalkBack los campos de texto con el arreglo.
+
 ## Sin verificar
 - Voz de TalkBack en la búsqueda de ubicación y la sección de clima (pantallas de la fase 6).
-- Accessibility Scanner de Google: no está en el emulador.
 - El teclado abierto en la búsqueda de ubicación.
 - Que el `Checkbox` de Importar quede oculto a TalkBack: `uiautomator` lo sigue listando; se comprobó que tocar el checkbox o la fila alterna la selección una sola vez.
