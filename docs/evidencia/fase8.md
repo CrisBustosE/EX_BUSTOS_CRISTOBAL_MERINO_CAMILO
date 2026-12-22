@@ -125,6 +125,7 @@ Se usaron las teclas Tab y Enter del emulador (teclado físico `qwerty2`) y se l
 | Activar algo detrás del menú abierto dejaba el menú flotando en la pantalla siguiente. | `AppMenu` cierra el menú cuando la pantalla pierde el foco. |
 | La captura del menú al 200 % mostraba Importar. | Se repitió (`docs/img/fase8-fuente200-menu.png`); el menú se ve completo. |
 | Los chips informativos se anunciaban como botones. | `accessibilityRole="text"`. |
+| El título "Asisto" quedaba pegado al borde desde que existe `AppbarTitle`: Paper no reconocía el envoltorio y omitía su margen. | `AppbarTitle` se identifica como `Appbar.Content` y aplica el estilo que recibe. Se repitieron las dos capturas afectadas (`fase8-fuente200-menu.png` y `fase8-talkback-foco-inicio.png`). |
 | Una prueba inicial pareció mostrar que el `Snackbar` de ubicación bloqueada no salía. | Error de la prueba (capturas y `adb` en paralelo); en una corrida limpia sale siempre. |
 
 ## Sin verificar
