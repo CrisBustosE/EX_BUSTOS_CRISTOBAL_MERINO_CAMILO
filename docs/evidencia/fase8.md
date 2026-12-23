@@ -83,7 +83,7 @@ Con TalkBack activo, el recuadro verde de foco mostró que al abrir el detalle o
 ## Pasada con voz de TalkBack
 Cristóbal Bustos escuchó en el emulador el calendario, la tarjeta de evento, el formulario, el detalle, Importar, el menú y el inicio de sesión, y confirmó que todo se lee. "Eliminar" y "Cerrar sesión" se pueden enfocar en sus diálogos. "Nuevo evento" y "Menú → Importar del calendario" se activan moviendo el foco con gestos y con doble toque; con el ratón del emulador no se logró al primer intento.
 
-Camilo Meriño escuchó el 2026-12-22 las pantallas de ubicación y clima, en el mismo emulador y con el APK release de `fase9.md`. El sistema estaba en inglés, así que la voz pronuncia los textos en español con acento inglés; el contenido es el esperado.
+Camilo Meriño escuchó el 2026-12-22 las pantallas de ubicación y clima, en el emulador `Medium_Phone_API_37.0` (Android 17), con el APK release de `fase9.md`. El sistema estaba en inglés, así que la voz pronuncia los textos en español con acento inglés; el contenido es el esperado.
 
 | Elemento | Resultado |
 |---|---|

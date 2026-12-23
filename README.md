@@ -293,6 +293,7 @@ Las pruebas de extremo a extremo se ejecutaron en un emulador con Android 17 (AP
 #### 7.2 Limitaciones
 
 - **Dispositivos:** la corrida final se hizo en un solo emulador; no se repitió en teléfonos físicos ni en otras versiones de Android.
+- **Ubicación por GPS:** en el emulador, "Usar mi ubicación actual" no obtuvo la posición simulada y mostró el aviso de error. La causa probable es que la precisión `Balanced` depende de la ubicación por red. La búsqueda de comunas cubre el mismo uso y pasó las pruebas.
 - **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades altas ni críticas. Quedan 20 moderadas, en herramientas de compilación y prueba que no van dentro del APK.
 - **Conexión:** crear, editar y eliminar eventos requiere internet.
 - **Accesibilidad:** los límites están en la sección 5.3.
