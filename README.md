@@ -11,6 +11,20 @@
 
 App Android para gestionar eventos personales, registrar la asistencia, ver el clima de cada evento y sincronizarlo con el calendario del dispositivo; construida con React Native, Expo y Supabase.
 
+## Ejecutar el proyecto
+
+Requisitos: Node 22.13 o superior (rama 22), 24.3 o superior (rama 24) o 26 en adelante; JDK 21; Android SDK con un emulador; y un proyecto de Supabase. En Windows, el repositorio debe estar en una ruta corta (por ejemplo `C:\dev\asisto`), con `LongPathsEnabled=1` en el registro y ninja 1.12 o superior en `Sdk\cmake\3.22.1\bin`; los detalles están en [`docs/3_STACK.md`](docs/3_STACK.md) §3.7.
+
+1. Instalar las dependencias: `npm ci`.
+2. Copiar `.env.example` a `.env` y completar la URL y la clave pública (anon o publishable) de Supabase. Nunca la `service_role`.
+3. Si el proyecto de Supabase es nuevo, aplicar las migraciones: `npx supabase link --project-ref <ref>` y `npx supabase db push`.
+4. Generar la carpeta `android/`: `npx expo prebuild`.
+5. Con el emulador abierto, compilar e instalar el development build: `npm run android`. Las siguientes veces basta con `npm start`.
+
+Para generar el APK release, después del paso 4: `cd android` y `.\gradlew assembleRelease` (PowerShell). Queda en `android/app/build/outputs/apk/release/`. El `.env` debe existir al compilar, porque sus valores quedan dentro del APK.
+
+Comprobaciones: `npm run typecheck`, `npm run lint` y `npm test`. Las pruebas de seguridad (`npm run test:rls`) requieren copiar `.env.test.example` a `.env.test` y completar dos usuarios de prueba. Las pruebas de extremo a extremo están en `e2e/`, con sus propias dependencias y scripts.
+
 ## Informe
 
 ### 1. Conceptos fundamentales del framework
@@ -216,9 +230,9 @@ La app es una agenda personal que se abre muchas veces al día durante pocos seg
 
 El elemento distintivo es el **riel horario**: la hora de inicio va en una columna fija, en cifras tabulares, junto a una línea cobalto, y la lista del día se lee como una línea de tiempo.
 
-|                                                               Calendario y lista del día                                                                |                                            Tema oscuro                                             |                                                                Fuente del sistema al 200 %                                                                 |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <img src="docs/img/fase5-lista.png" width="240" alt="Calendario de diciembre con la lista del día, riel horario, chips de estado y botón Nuevo evento"> | <img src="docs/img/fase8-oscuro-lista.png" width="240" alt="La pantalla principal en tema oscuro"> | <img src="docs/img/fase8-fuente200-detalle.png" width="240" alt="Detalle de un evento con la fuente al 200 %: las opciones de estado pasan a una columna"> |
+|                                                                Calendario y lista del día                                                                |                                            Tema oscuro                                             |                                                                Fuente del sistema al 200 %                                                                 |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/readme-lista.png" width="240" alt="Calendario de diciembre con la lista del día: riel horario, chips de estado y botón Nuevo evento"> | <img src="docs/img/fase8-oscuro-lista.png" width="240" alt="La pantalla principal en tema oscuro"> | <img src="docs/img/fase8-fuente200-detalle.png" width="240" alt="Detalle de un evento con la fuente al 200 %: las opciones de estado pasan a una columna"> |
 
 #### 5.2 Componentes comunes
 
@@ -235,9 +249,13 @@ El elemento distintivo es el **riel horario**: la hora de inicio va en una colum
 
 `AppButton` envuelve el botón de Paper para que todos midan al menos 48 dp de alto sin repetir el estilo en cada pantalla.
 
-|                                                       Inicio de sesión                                                        |                                                     Validación del formulario                                                     |                                                  Pregunta de asistencia                                                  |
-| :---------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------: |
-| <img src="docs/img/fase2-login-errores.png" width="240" alt="Inicio de sesión con un mensaje de error bajo cada campo vacío"> | <img src="docs/img/fase4-termino-invalido.png" width="240" alt="Formulario de evento con el error de término anterior al inicio"> | <img src="docs/img/fase5-tras-inicio.png" width="240" alt="Detalle de un evento ya iniciado con la tarjeta ¿Asististe?"> |
+|                                                       Inicio de sesión                                                        |                                                     Validación del formulario                                                     |                                                      Pregunta de asistencia                                                      |
+| :---------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/fase2-login-errores.png" width="240" alt="Inicio de sesión con un mensaje de error bajo cada campo vacío"> | <img src="docs/img/fase4-termino-invalido.png" width="240" alt="Formulario de evento con el error de término anterior al inicio"> | <img src="docs/img/readme-detalle-asistencia.png" width="240" alt="Detalle de un evento ya iniciado con la tarjeta ¿Asististe?"> |
+
+|                                                                   Detalle con clima                                                                    |                                                  Menú                                                   |                                                  Importar del calendario                                                   |                                                   Confirmación                                                   |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/readme-detalle-clima.png" width="200" alt="Detalle de un evento con selector de estado, pronóstico y botón Añadir a mi calendario"> | <img src="docs/img/readme-menu.png" width="200" alt="Menú con Importar del calendario y Cerrar sesión"> | <img src="docs/img/readme-importar.png" width="200" alt="Lista de eventos del calendario agrupados por día, con casillas"> | <img src="docs/img/readme-dialogo.png" width="200" alt="Diálogo que pide confirmar la eliminación de un evento"> |
 
 #### 5.3 Facilidad de uso y accesibilidad
 
