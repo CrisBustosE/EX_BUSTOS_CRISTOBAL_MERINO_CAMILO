@@ -11,6 +11,20 @@
 
 App Android para gestionar eventos personales, registrar la asistencia, ver el clima de cada evento y sincronizarlo con el calendario del dispositivo; construida con React Native, Expo y Supabase.
 
+## Ejecutar el proyecto
+
+Requisitos: Node 22.13 o superior (rama 22), 24.3 o superior (rama 24) o 26 en adelante; JDK 21; Android SDK con un emulador; y un proyecto de Supabase. En Windows, el repositorio debe estar en una ruta corta (por ejemplo `C:\dev\asisto`), con `LongPathsEnabled=1` en el registro y ninja 1.12 o superior en `Sdk\cmake\3.22.1\bin`; los detalles están en [`docs/3_STACK.md`](docs/3_STACK.md) §3.7.
+
+1. Instalar las dependencias: `npm ci`.
+2. Copiar `.env.example` a `.env` y completar la URL y la clave pública (anon o publishable) de Supabase. Nunca la `service_role`.
+3. Si el proyecto de Supabase es nuevo, aplicar las migraciones: `npx supabase link --project-ref <ref>` y `npx supabase db push`.
+4. Generar la carpeta `android/`: `npx expo prebuild`.
+5. Con el emulador abierto, compilar e instalar el development build: `npm run android`. Las siguientes veces basta con `npm start`.
+
+Para generar el APK release, después del paso 4: `cd android` y `.\gradlew assembleRelease` (PowerShell). Queda en `android/app/build/outputs/apk/release/`. El `.env` debe existir al compilar, porque sus valores quedan dentro del APK.
+
+Comprobaciones: `npm run typecheck`, `npm run lint` y `npm test`. Las pruebas de seguridad (`npm run test:rls`) requieren copiar `.env.test.example` a `.env.test` y completar dos usuarios de prueba. Las pruebas de extremo a extremo están en `e2e/`, con sus propias dependencias y scripts.
+
 ## Informe
 
 ### 1. Conceptos fundamentales del framework
@@ -202,6 +216,8 @@ Las pantallas no llaman a las APIs directamente: usan hooks (`hooks/`), que llam
 
 ### 5. Diseño de interfaz y componentes
 
+**Usuario y necesidades.** Asisto está pensada para una persona con un teléfono Android que organiza sus propias actividades (estudios, trabajo, deporte, trámites y reuniones), a menudo repartidas entre notas, chats y el calendario del teléfono, sin registro de cuáles cumplió. De ahí salen sus necesidades: ver qué tiene en el día, registrar si asistió, no escribir dos veces lo que ya está en su calendario y saber qué clima habrá a la hora del evento.
+
 La app es una agenda personal que se abre muchas veces al día durante pocos segundos, así que el diseño prioriza leer de un vistazo qué hay en el día, a qué hora y en qué estado está. Usa Material Design 3 con React Native Paper, un solo color de marca (cobalto `#0047AB`), Roboto y una retícula de 4 dp. La especificación completa está en [`docs/4_DESIGN.md`](docs/4_DESIGN.md).
 
 #### 5.1 Principios de diseño
@@ -216,9 +232,9 @@ La app es una agenda personal que se abre muchas veces al día durante pocos seg
 
 El elemento distintivo es el **riel horario**: la hora de inicio va en una columna fija, en cifras tabulares, junto a una línea cobalto, y la lista del día se lee como una línea de tiempo.
 
-|                                                               Calendario y lista del día                                                                |                                            Tema oscuro                                             |                                                                Fuente del sistema al 200 %                                                                 |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <img src="docs/img/fase5-lista.png" width="240" alt="Calendario de diciembre con la lista del día, riel horario, chips de estado y botón Nuevo evento"> | <img src="docs/img/fase8-oscuro-lista.png" width="240" alt="La pantalla principal en tema oscuro"> | <img src="docs/img/fase8-fuente200-detalle.png" width="240" alt="Detalle de un evento con la fuente al 200 %: las opciones de estado pasan a una columna"> |
+|                                                                Calendario y lista del día                                                                |                                            Tema oscuro                                             |                                                                Fuente del sistema al 200 %                                                                 |
+| :------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/readme-lista.png" width="240" alt="Calendario de diciembre con la lista del día: riel horario, chips de estado y botón Nuevo evento"> | <img src="docs/img/fase8-oscuro-lista.png" width="240" alt="La pantalla principal en tema oscuro"> | <img src="docs/img/fase8-fuente200-detalle.png" width="240" alt="Detalle de un evento con la fuente al 200 %: las opciones de estado pasan a una columna"> |
 
 #### 5.2 Componentes comunes
 
@@ -235,9 +251,13 @@ El elemento distintivo es el **riel horario**: la hora de inicio va en una colum
 
 `AppButton` envuelve el botón de Paper para que todos midan al menos 48 dp de alto sin repetir el estilo en cada pantalla.
 
-|                                                       Inicio de sesión                                                        |                                                     Validación del formulario                                                     |                                                  Pregunta de asistencia                                                  |
-| :---------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------: |
-| <img src="docs/img/fase2-login-errores.png" width="240" alt="Inicio de sesión con un mensaje de error bajo cada campo vacío"> | <img src="docs/img/fase4-termino-invalido.png" width="240" alt="Formulario de evento con el error de término anterior al inicio"> | <img src="docs/img/fase5-tras-inicio.png" width="240" alt="Detalle de un evento ya iniciado con la tarjeta ¿Asististe?"> |
+|                                                       Inicio de sesión                                                        |                                                     Validación del formulario                                                     |                                                      Pregunta de asistencia                                                      |
+| :---------------------------------------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/fase2-login-errores.png" width="240" alt="Inicio de sesión con un mensaje de error bajo cada campo vacío"> | <img src="docs/img/fase4-termino-invalido.png" width="240" alt="Formulario de evento con el error de término anterior al inicio"> | <img src="docs/img/readme-detalle-asistencia.png" width="240" alt="Detalle de un evento ya iniciado con la tarjeta ¿Asististe?"> |
+
+|                                                                   Detalle con clima                                                                    |                                                  Menú                                                   |                                                  Importar del calendario                                                   |                                                   Confirmación                                                   |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/img/readme-detalle-clima.png" width="200" alt="Detalle de un evento con selector de estado, pronóstico y botón Añadir a mi calendario"> | <img src="docs/img/readme-menu.png" width="200" alt="Menú con Importar del calendario y Cerrar sesión"> | <img src="docs/img/readme-importar.png" width="200" alt="Lista de eventos del calendario agrupados por día, con casillas"> | <img src="docs/img/readme-dialogo.png" width="200" alt="Diálogo que pide confirmar la eliminación de un evento"> |
 
 #### 5.3 Facilidad de uso y accesibilidad
 
@@ -268,6 +288,18 @@ El enunciado pide una app en Ionic. Por indicación del profesor el stack es lib
 | Pruebas automatizadas y de seguridad                       | Jest, Appium y pruebas de RLS contra Supabase.                                                                                                                  |
 | Plataforma                                                 | Solo Android; no se diseña ni se prueba iOS.                                                                                                                    |
 
+Elección del stack:
+
+| Elegido             | Alternativa                          | Motivo                                                                                                                         |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| React Native + Expo | Flutter                              | Aprovecha TypeScript y React, que el equipo ya conoce; Flutter exigía aprender Dart.                                           |
+| React Native + Expo | Kotlin nativo                        | La curva de Kotlin y del modelo de Android era la más alta para el plazo del proyecto.                                         |
+| Supabase            | Firebase                             | Los eventos tienen campos fijos y un dueño: PostgreSQL permite validarlos con `check` y aislarlos con RLS, versionados en SQL. |
+| React Native Paper  | Componentes propios                  | Entrega componentes MD3 con tema claro y oscuro, sin construirlos ni mantenerlos.                                              |
+| TanStack Query      | `fetch` con `useState` y `useEffect` | Trae caché, reintentos, cancelación y estados de carga y error, que de otro modo habría que escribir en cada pantalla.         |
+| Open-Meteo          | APIs de clima con clave              | Ofrece pronóstico por hora y búsqueda de lugares sin clave, así que no hay un secreto que proteger dentro del APK.             |
+| Jest y Appium       | Solo pruebas manuales                | El enunciado los pide; Jest cubre reglas y componentes, y Appium recorre la app instalada.                                     |
+
 Decisiones principales:
 
 - **Supabase como backend:** autenticación y base de datos PostgreSQL sin un servidor propio. La clave pública va dentro del APK; lo que protege los datos es Row Level Security, que limita cada fila a su dueño.
@@ -293,7 +325,7 @@ Las pruebas de extremo a extremo se ejecutaron en un emulador con Android 17 (AP
 #### 7.2 Limitaciones
 
 - **Dispositivos:** la corrida final se hizo en un solo emulador; no se repitió en teléfonos físicos ni en otras versiones de Android.
-- **Ubicación aproximada:** si se concede solo la ubicación aproximada y el equipo no tiene ubicación por red, como en el emulador, "Usar mi ubicación actual" avisa que no pudo obtenerla. Con la ubicación precisa funciona, y la búsqueda de comunas queda como alternativa.
+- **Ubicación aproximada:** si se concede solo la ubicación aproximada y el equipo no tiene ubicación por red, como en el emulador, "Usar mi ubicación actual" no obtiene una posición nueva: usa la última conocida, de hasta 10 minutos, y si no la hay avisa que no pudo obtenerla. Con la ubicación precisa funciona, y la búsqueda de comunas queda como alternativa.
 - **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades altas ni críticas. Quedan 20 moderadas, en herramientas de compilación y prueba que no van dentro del APK.
 - **Conexión:** crear, editar y eliminar eventos requiere internet.
 - **Accesibilidad:** los límites están en la sección 5.3.
