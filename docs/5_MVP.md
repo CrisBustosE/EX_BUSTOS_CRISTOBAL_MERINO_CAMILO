@@ -293,9 +293,9 @@ Si no se implementa, el criterio 18 pasa a "Fuera de alcance" en `1_BRIEF.md`.
 **Referencia:** `docs/requerimientos/Examen.pdf` (PDF solo local). Por indicación del profesor, el informe va en el `README.md` y no en Word/PDF.
 
 - [x] `npm audit --omit=dev` sin vulnerabilidades altas ni críticas; las de desarrollo, documentadas.
-- [ ] Verificación final: `typecheck`, `lint`, `test`, `test:rls` y E2E en verde.
-- [ ] APK release final y su sha256.
-- [ ] Informe en `README.md`, con los temas de la sección 6 y el reparto de 2.3.
+- [x] Verificación final: `typecheck`, `lint`, `test`, `test:rls` y E2E en verde.
+- [x] APK release final y su sha256.
+- [x] Informe en `README.md`, con los temas de la sección 6 y el reparto de 2.3.
 - [ ] Entrega: proyecto completo (ruta de Git o `.rar`), con el informe en el README.
 
 ## 5. Trazabilidad: criterios de aceptación
