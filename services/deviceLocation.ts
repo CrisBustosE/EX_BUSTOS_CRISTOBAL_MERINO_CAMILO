@@ -9,6 +9,9 @@ import type { WeatherLocation } from '@/domain/types';
 /** Tiempo máximo para obtener la posición. */
 export const POSITION_TIMEOUT_MS = 15_000;
 
+/** Antigüedad máxima de la última posición conocida, que se usa si no llega una nueva. */
+export const LAST_KNOWN_MAX_AGE_MS = 10 * 60_000;
+
 /**
  * Estado del permiso de ubicación en primer plano:
  * - `undetermined`: nunca se pidió; se puede mostrar el diálogo del sistema.
@@ -63,6 +66,15 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
+/** Última posición reciente del sistema, o `null` si no hay. Nunca falla. */
+async function getRecentPosition(): Promise<Location.LocationObject | null> {
+  try {
+    return await Location.getLastKnownPositionAsync({ maxAge: LAST_KNOWN_MAX_AGE_MS });
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Posición actual con su nombre legible. Requiere el permiso ya concedido. Si el
  * geocodificador falla (por ejemplo, sin conexión), el nombre son las coordenadas.
@@ -75,12 +87,16 @@ export async function getCurrentLocation(): Promise<WeatherLocation> {
   let position: Location.LocationObject;
   try {
     position = await withTimeout(
-      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+      // `Balanced` no enciende el GPS si el sistema no tiene ubicación por red.
+      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High }),
       POSITION_TIMEOUT_MS,
     );
   } catch (error) {
-    if (error instanceof DeviceLocationError) throw error;
-    throw new DeviceLocationError('unavailable');
+    const recent = await getRecentPosition();
+    if (!recent) {
+      throw error instanceof DeviceLocationError ? error : new DeviceLocationError('unavailable');
+    }
+    position = recent;
   }
 
   const coords = { latitude: position.coords.latitude, longitude: position.coords.longitude };
