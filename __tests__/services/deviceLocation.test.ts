@@ -2,6 +2,7 @@ import * as Location from 'expo-location';
 
 import {
   DeviceLocationError,
+  LAST_KNOWN_MAX_AGE_MS,
   POSITION_TIMEOUT_MS,
   getCurrentLocation,
   getLocationPermission,
@@ -10,11 +11,12 @@ import {
 
 jest.mock('expo-location', () => ({
   PermissionStatus: { GRANTED: 'granted', UNDETERMINED: 'undetermined', DENIED: 'denied' },
-  Accuracy: { Balanced: 3 },
+  Accuracy: { Balanced: 3, High: 4 },
   getForegroundPermissionsAsync: jest.fn(),
   requestForegroundPermissionsAsync: jest.fn(),
   hasServicesEnabledAsync: jest.fn(),
   getCurrentPositionAsync: jest.fn(),
+  getLastKnownPositionAsync: jest.fn(),
   reverseGeocodeAsync: jest.fn(),
 }));
 
@@ -31,6 +33,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mocked.hasServicesEnabledAsync.mockResolvedValue(true);
   mocked.getCurrentPositionAsync.mockResolvedValue(position);
+  mocked.getLastKnownPositionAsync.mockResolvedValue(null);
   mocked.reverseGeocodeAsync.mockResolvedValue([
     { city: 'Coquimbo', region: 'Coquimbo', country: 'Chile' } as Location.LocationGeocodedAddress,
   ]);
@@ -57,7 +60,8 @@ describe('getCurrentLocation', () => {
       latitude: -29.9533,
       longitude: -71.3436,
     });
-    expect(mocked.getCurrentPositionAsync).toHaveBeenCalledWith({ accuracy: 3 });
+    expect(mocked.getCurrentPositionAsync).toHaveBeenCalledWith({ accuracy: 4 });
+    expect(mocked.getLastKnownPositionAsync).not.toHaveBeenCalled();
   });
 
   it('si el geocodificador falla, usa las coordenadas como nombre', async () => {
@@ -69,6 +73,21 @@ describe('getCurrentLocation', () => {
     mocked.hasServicesEnabledAsync.mockResolvedValue(false);
     await expect(getCurrentLocation()).rejects.toMatchObject({ kind: 'services_disabled' });
     expect(mocked.getCurrentPositionAsync).not.toHaveBeenCalled();
+  });
+
+  it('si el GPS falla, usa la última posición reciente', async () => {
+    mocked.getCurrentPositionAsync.mockRejectedValue(new Error('gps'));
+    mocked.getLastKnownPositionAsync.mockResolvedValue(position);
+    await expect(getCurrentLocation()).resolves.toMatchObject({ name: 'Coquimbo, Chile' });
+    expect(mocked.getLastKnownPositionAsync).toHaveBeenCalledWith({
+      maxAge: LAST_KNOWN_MAX_AGE_MS,
+    });
+  });
+
+  it('si la última posición también falla, conserva el error original', async () => {
+    mocked.getCurrentPositionAsync.mockRejectedValue(new Error('gps'));
+    mocked.getLastKnownPositionAsync.mockRejectedValue(new Error('sin datos'));
+    await expect(getCurrentLocation()).rejects.toMatchObject({ kind: 'unavailable' });
   });
 
   it('falla con unavailable si el GPS da error', async () => {

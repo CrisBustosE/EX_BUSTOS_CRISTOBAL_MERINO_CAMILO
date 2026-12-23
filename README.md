@@ -176,7 +176,7 @@ Frente a Ionic, el equipo eligió React Native con Expo porque Asisto se basa en
 **GPS (`expo-location`).** En el formulario del evento, "Usar mi ubicación actual" toma la posición del dispositivo para mostrar el clima del evento (`components/weather/WeatherLocationField.tsx`). El permiso se pide solo al tocar el botón y después de un `Dialog` que explica para qué se usa. Si se niega, un `Snackbar` ofrece abrir Ajustes, y la ubicación se puede elegir igual con la búsqueda de comunas. `services/deviceLocation.ts` se encarga de lo siguiente:
 
 - comprueba que la ubicación del sistema esté activa antes de pedir la posición;
-- pide precisión `Balanced`, suficiente para el clima de una comuna y con menor consumo de batería que la máxima;
+- pide precisión `High`, que combina el GPS con la ubicación por red; si no llega una posición nueva, usa la última conocida, de hasta 10 minutos;
 - deja de esperar a los 15 s;
 - traduce las coordenadas a un nombre legible con la geocodificación inversa del sistema; si esta falla, por ejemplo sin conexión, el nombre son las coordenadas.
 
@@ -316,7 +316,7 @@ Resultados de la corrida final, sobre el código que se entrega. El detalle est�
 | Prueba                                   | Qué comprueba                                                                                                                                                | Resultado   |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
 | Análisis estático (ESLint y TypeScript)  | Estilo del código y tipos                                                                                                                                    | Sin errores |
-| Jest y React Native Testing Library      | Reglas de dominio, servicios, hooks y componentes, con la red y los módulos nativos simulados                                                                | 249 de 249  |
+| Jest y React Native Testing Library      | Reglas de dominio, servicios, hooks y componentes, con la red y los módulos nativos simulados                                                                | 251 de 251  |
 | Seguridad (Jest contra el Supabase real) | Un usuario no puede leer, editar, borrar ni crear eventos a nombre de otro, y la base rechaza datos inválidos                                                | 11 de 11    |
 | Extremo a extremo (Appium y WebdriverIO) | Seis flujos sobre el APK release: cuenta y sesión, eventos, asistencia, calendario del dispositivo, ubicación y clima, y permisos denegados, más un arranque | 33 de 33    |
 
@@ -325,7 +325,7 @@ Las pruebas de extremo a extremo se ejecutaron en un emulador con Android 17 (AP
 #### 7.2 Limitaciones
 
 - **Dispositivos:** la corrida final se hizo en un solo emulador; no se repitió en teléfonos físicos ni en otras versiones de Android.
-- **Ubicación por GPS:** en el emulador, "Usar mi ubicación actual" no obtuvo la posición simulada y mostró el aviso de error. La causa probable es que la precisión `Balanced` depende de la ubicación por red. La búsqueda de comunas cubre el mismo uso y pasó las pruebas.
+- **Ubicación aproximada:** si se concede solo la ubicación aproximada y el equipo no tiene ubicación por red, como en el emulador, "Usar mi ubicación actual" avisa que no pudo obtenerla. Con la ubicación precisa funciona, y la búsqueda de comunas queda como alternativa.
 - **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades altas ni críticas. Quedan 20 moderadas, en herramientas de compilación y prueba que no van dentro del APK.
 - **Conexión:** crear, editar y eliminar eventos requiere internet.
 - **Accesibilidad:** los límites están en la sección 5.3.
