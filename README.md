@@ -325,7 +325,7 @@ Las pruebas de extremo a extremo se ejecutaron en un emulador con Android 17 (AP
 #### 7.2 Limitaciones
 
 - **Dispositivos:** la corrida final se hizo en un solo emulador; no se repitió en teléfonos físicos ni en otras versiones de Android.
-- **Ubicación aproximada:** si se concede solo la ubicación aproximada y el equipo no tiene ubicación por red, como en el emulador, "Usar mi ubicación actual" avisa que no pudo obtenerla. Con la ubicación precisa funciona, y la búsqueda de comunas queda como alternativa.
+- **Ubicación aproximada:** si se concede solo la ubicación aproximada y el equipo no tiene ubicación por red, como en el emulador, "Usar mi ubicación actual" no obtiene una posición nueva: usa la última conocida, de hasta 10 minutos, y si no la hay avisa que no pudo obtenerla. Con la ubicación precisa funciona, y la búsqueda de comunas queda como alternativa.
 - **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades altas ni críticas. Quedan 20 moderadas, en herramientas de compilación y prueba que no van dentro del APK.
 - **Conexión:** crear, editar y eliminar eventos requiere internet.
 - **Accesibilidad:** los límites están en la sección 5.3.
