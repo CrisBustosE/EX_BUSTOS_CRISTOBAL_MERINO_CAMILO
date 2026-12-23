@@ -11,13 +11,23 @@
 
 App Android para gestionar eventos personales, registrar la asistencia, ver el clima de cada evento y sincronizarlo con el calendario del dispositivo; construida con React Native, Expo y Supabase.
 
+## Descargar e instalar
+
+APK para Android 7.0 o superior, con conexión a internet: [Asisto v1.0.0](https://github.com/CrisBustosE/EX_BUSTOS_CRISTOBAL_MERINO_CAMILO/releases/tag/v1.0.0).
+
+1. Descarga `asisto-v1.0.0.apk` desde la página del Release.
+2. Si Android lo pide, permite instalar apps de origen desconocido.
+3. Abre el archivo, instala la app y crea una cuenta.
+
+sha256: `05ff94531f77deb4aa7ed96246b35aff285a81c79dd1f0196fdfef99675ab642`
+
 ## Ejecutar el proyecto
 
 Requisitos: Node 22.13 o superior (rama 22), 24.3 o superior (rama 24) o 26 en adelante; JDK 21; Android SDK con un emulador; y un proyecto de Supabase. En Windows, el repositorio debe estar en una ruta corta (por ejemplo `C:\dev\asisto`), con `LongPathsEnabled=1` en el registro y ninja 1.12 o superior en `Sdk\cmake\3.22.1\bin`; los detalles están en [`docs/3_STACK.md`](docs/3_STACK.md) §3.7.
 
 1. Instalar las dependencias: `npm ci`.
 2. Copiar `.env.example` a `.env` y completar la URL y la clave pública (anon o publishable) de Supabase. Nunca la `service_role`.
-3. Si el proyecto de Supabase es nuevo, aplicar las migraciones: `npx supabase link --project-ref <ref>` y `npx supabase db push`.
+3. Si el proyecto de Supabase es nuevo, iniciar sesión en la CLI y aplicar las migraciones: `npx supabase login`, `npx supabase link --project-ref <ref>` y `npx supabase db push`. Además, en el panel, desactivar "Confirm email" en Authentication > Sign In / Providers > Email: la app inicia sesión apenas se crea la cuenta.
 4. Generar la carpeta `android/`: `npx expo prebuild`.
 5. Con el emulador abierto, compilar e instalar el development build: `npm run android`. Las siguientes veces basta con `npm start`.
 
