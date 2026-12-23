@@ -27,7 +27,7 @@ Requisitos: Node 22.13 o superior (rama 22), 24.3 o superior (rama 24) o 26 en a
 
 1. Instalar las dependencias: `npm ci`.
 2. Copiar `.env.example` a `.env` y completar la URL y la clave pública (anon o publishable) de Supabase. Nunca la `service_role`.
-3. Si el proyecto de Supabase es nuevo, aplicar las migraciones: `npx supabase link --project-ref <ref>` y `npx supabase db push`.
+3. Si el proyecto de Supabase es nuevo, iniciar sesión en la CLI y aplicar las migraciones: `npx supabase login`, `npx supabase link --project-ref <ref>` y `npx supabase db push`. Además, en el panel, desactivar "Confirm email" en Authentication > Sign In / Providers > Email: la app inicia sesión apenas se crea la cuenta.
 4. Generar la carpeta `android/`: `npx expo prebuild`.
 5. Con el emulador abierto, compilar e instalar el development build: `npm run android`. Las siguientes veces basta con `npm start`.
 
