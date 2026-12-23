@@ -11,7 +11,7 @@ Fecha: 2026-12-21
 | `npm test` | 29 suites, 249 pruebas en verde (la fase agrega `useReduceMotion`). |
 | Emulador | Pixel_8 (Android 17), development build, tema claro y oscuro, fuente 1.0 y 2.0. |
 | Hecho | Áreas táctiles de 48 dp, reducción de animaciones, foco de TalkBack en el título, fuente al 200 % sin cortes, tema oscuro, permisos denegados, revisión de textos contra `4_DESIGN.md` §8. |
-| Voz de TalkBack | Pasada de Cristóbal Bustos en sus pantallas (ver "Pasada con voz de TalkBack"). |
+| Voz de TalkBack | Pasada de Cristóbal Bustos y Camilo Meriño, cada uno en sus pantallas (ver "Pasada con voz de TalkBack"). |
 | Accessibility Scanner | Ejecutado: 49 sugerencias en la primera pasada; campos de texto y "Añadir ubicación" corregidos (ver "Accessibility Scanner"). |
 | Teclado externo | Con teclado externo quedan las limitaciones de calendario y diálogos (ver "Limitaciones conocidas"). |
 
@@ -82,6 +82,17 @@ Con TalkBack activo, el recuadro verde de foco mostró que al abrir el detalle o
 
 ## Pasada con voz de TalkBack
 Cristóbal Bustos escuchó en el emulador el calendario, la tarjeta de evento, el formulario, el detalle, Importar, el menú y el inicio de sesión, y confirmó que todo se lee. "Eliminar" y "Cerrar sesión" se pueden enfocar en sus diálogos. "Nuevo evento" y "Menú → Importar del calendario" se activan moviendo el foco con gestos y con doble toque; con el ratón del emulador no se logró al primer intento.
+
+Camilo Meriño escuchó el 2026-12-22 las pantallas de ubicación y clima, en el emulador `Medium_Phone_API_37.0` (Android 17), con el APK release de `fase9.md`. El sistema estaba en inglés, así que la voz pronuncia los textos en español con acento inglés; el contenido es el esperado.
+
+| Elemento | Resultado |
+|---|---|
+| "Usar mi ubicación actual" y "Buscar comuna o ciudad" | Se leen con su nombre. |
+| Campo de búsqueda | Lee "Comuna o ciudad". |
+| Búsqueda de "Coquimbo" | Anuncia el resultado sin tocar la pantalla. |
+| Resultados | Cada uno lee el nombre del lugar. |
+| Ubicación elegida | Lee "Ubicación para el clima" con el nombre; la ✕ dice "Quitar ubicación". |
+| Clima en el detalle | Se anuncia al cargar y se lee en una sola frase: condición, temperatura y probabilidad de lluvia. |
 
 ## Revisión de textos (`4_DESIGN.md` §8)
 Se compararon las 167 cadenas de `constants/strings.ts` con el documento.
@@ -160,6 +171,5 @@ Escaneado el 2026-12-21 en el development build. `docs/img/scanner-*.png` es la 
 Pasada manual con TalkBack sobre los campos de texto: "Título" vacío se anuncia como "Título, obligatorio", con texto se lee lo escrito, y los demás campos se comportan igual.
 
 ## Sin verificar
-- Voz de TalkBack en la búsqueda de ubicación y la sección de clima (pantallas de la fase 6).
 - El teclado abierto en la búsqueda de ubicación.
 - Que el `Checkbox` de Importar quede oculto a TalkBack: `uiautomator` lo sigue listando; se comprobó que tocar el checkbox o la fila alterna la selección una sola vez.

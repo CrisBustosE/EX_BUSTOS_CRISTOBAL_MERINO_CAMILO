@@ -247,7 +247,7 @@ El elemento distintivo es el **riel horario**: la hora de inicio va en una colum
 - **Permisos en contexto:** se piden al usar la función, después de explicar el motivo; negarlos no bloquea el resto de la app.
 - **Accesibilidad:** etiquetas en español, estado con ícono y texto además de color, foco en el título al abrir las pantallas principales, tema oscuro, fuente al 200 % y reducción de animaciones.
 
-Lo verificado en el emulador está en [`docs/evidencia/fase8.md`](docs/evidencia/fase8.md). La voz de TalkBack se revisó en el calendario, el detalle, el formulario, Importar, el menú y el inicio de sesión. Accessibility Scanner se ejecutó en las pantallas principales; con sus resultados se corrigieron el nombre que anuncian los campos de texto y la etiqueta de "Añadir ubicación", y las sugerencias restantes están evaluadas en la evidencia. Quedan límites: el Scanner no queda sin advertencias; la búsqueda de ubicación y la sección de clima no se revisaron con voz; con teclado externo, el orden de Tab del calendario recorre las celdas por columnas y el foco no entra solo en los diálogos. No se hicieron pruebas de usabilidad con usuarios.
+Lo verificado en el emulador está en [`docs/evidencia/fase8.md`](docs/evidencia/fase8.md). La voz de TalkBack se revisó en el calendario, el detalle con el clima, el formulario, la búsqueda de ubicación, Importar, el menú y el inicio de sesión. Accessibility Scanner se ejecutó en las pantallas principales; con sus resultados se corrigieron el nombre que anuncian los campos de texto y la etiqueta de "Añadir ubicación", y las sugerencias restantes están evaluadas en la evidencia. Quedan límites: el Scanner no queda sin advertencias; con teclado externo, el orden de Tab del calendario recorre las celdas por columnas y el foco no entra solo en los diálogos. No se hicieron pruebas de usabilidad con usuarios.
 
 ### 6. Alcance y decisiones
 
@@ -274,3 +274,28 @@ Decisiones principales:
 - **Vínculo de calendario en el dispositivo:** los identificadores del calendario son propios de cada teléfono, así que se guardan en AsyncStorage y no en Supabase. Importar el mismo evento desde dos dispositivos crea dos eventos.
 - **Sincronización de un solo sentido:** los cambios van de la app al calendario; lo editado directamente en el calendario no se trae de vuelta.
 - **Clima acotado a 7 días:** más allá la precisión disminuye, así que se avisa sin consultar la API.
+
+### 7. Pruebas, resultados y limitaciones
+
+#### 7.1 Pruebas y resultados
+
+Resultados de la corrida final, sobre el código que se entrega. El detalle está en [`docs/evidencia/fase9.md`](docs/evidencia/fase9.md).
+
+| Prueba                                   | Qué comprueba                                                                                                                                                | Resultado   |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| Análisis estático (ESLint y TypeScript)  | Estilo del código y tipos                                                                                                                                    | Sin errores |
+| Jest y React Native Testing Library      | Reglas de dominio, servicios, hooks y componentes, con la red y los módulos nativos simulados                                                                | 249 de 249  |
+| Seguridad (Jest contra el Supabase real) | Un usuario no puede leer, editar, borrar ni crear eventos a nombre de otro, y la base rechaza datos inválidos                                                | 11 de 11    |
+| Extremo a extremo (Appium y WebdriverIO) | Seis flujos sobre el APK release: cuenta y sesión, eventos, asistencia, calendario del dispositivo, ubicación y clima, y permisos denegados, más un arranque | 33 de 33    |
+
+Las pruebas de extremo a extremo se ejecutaron en un emulador con Android 17 (API 37), arrancado en frío. El sha256 del APK instalado se comparó antes y después de la corrida para asegurar que se probó el mismo archivo. Los permisos se rechazan en el diálogo real de Android.
+
+#### 7.2 Limitaciones
+
+- **Dispositivos:** la corrida final se hizo en un solo emulador; no se repitió en teléfonos físicos ni en otras versiones de Android.
+- **Ubicación por GPS:** en el emulador, "Usar mi ubicación actual" no obtuvo la posición simulada y mostró el aviso de error. La causa probable es que la precisión `Balanced` depende de la ubicación por red. La búsqueda de comunas cubre el mismo uso y pasó las pruebas.
+- **Dependencias:** `npm audit --omit=dev` no informa vulnerabilidades altas ni críticas. Quedan 20 moderadas, en herramientas de compilación y prueba que no van dentro del APK.
+- **Conexión:** crear, editar y eliminar eventos requiere internet.
+- **Accesibilidad:** los límites están en la sección 5.3.
+
+Como trabajo futuro quedan los recordatorios locales y el uso sin conexión.
