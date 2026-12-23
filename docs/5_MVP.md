@@ -267,12 +267,12 @@ Nunca se recorta: RLS y su prueba, el CRUD, el clima con sus estados, ni el info
 **Objetivo:** flujos completos probados con Appium sobre el APK release.
 **Referencia:** `3_STACK.md` §6.2.
 
-- [ ] `cd android && gradlew assembleRelease` → APK en `android/app/build/outputs/apk/release/`.
+- [x] `cd android && gradlew assembleRelease` → APK en `android/app/build/outputs/apk/release/`.
 - [x] Paquete `e2e/` con su `package.json`, `APPIUM_HOME` local, Appium 3.x + UiAutomator2 + WebdriverIO 9.
 - [x] Helpers `resetApp`, permisos y `adb`; hook `afterTest` con captura y page source.
-- [ ] Specs `*.e2e.ts` de los 6 flujos de `3_STACK.md` §6.2.
-- [ ] Reglas de método: sha256 del APK instalado antes y después, arranque en frío antes de las corridas finales, logs con nombre único, `pm revoke` solo en el setup.
-- [ ] Corrida final completa en verde con logs guardados.
+- [x] Specs `*.e2e.ts` de los 6 flujos de `3_STACK.md` §6.2.
+- [x] Reglas de método: sha256 del APK instalado antes y después, arranque en frío antes de las corridas finales, logs con nombre único, `pm revoke` solo en el setup.
+- [x] Corrida final completa en verde con logs guardados.
 
 **Terminado cuando:** los 6 flujos pasan en una corrida final en frío sobre el APK verificado.
 
@@ -292,7 +292,7 @@ Si no se implementa, el criterio 18 pasa a "Fuera de alcance" en `1_BRIEF.md`.
 
 **Referencia:** `docs/requerimientos/Examen.pdf` (PDF solo local). Por indicación del profesor, el informe va en el `README.md` y no en Word/PDF.
 
-- [ ] `npm audit --omit=dev` sin vulnerabilidades altas ni críticas; las de desarrollo, documentadas.
+- [x] `npm audit --omit=dev` sin vulnerabilidades altas ni críticas; las de desarrollo, documentadas.
 - [ ] Verificación final: `typecheck`, `lint`, `test`, `test:rls` y E2E en verde.
 - [ ] APK release final y su sha256.
 - [ ] Informe en `README.md`, con los temas de la sección 6 y el reparto de 2.3.
