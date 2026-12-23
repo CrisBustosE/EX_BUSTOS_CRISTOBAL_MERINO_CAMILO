@@ -216,6 +216,8 @@ Las pantallas no llaman a las APIs directamente: usan hooks (`hooks/`), que llam
 
 ### 5. Diseño de interfaz y componentes
 
+**Usuario y necesidades.** Asisto está pensada para una persona con un teléfono Android que organiza sus propias actividades (estudios, trabajo, deporte, trámites y reuniones), a menudo repartidas entre notas, chats y el calendario del teléfono, sin registro de cuáles cumplió. De ahí salen sus necesidades: ver qué tiene en el día, registrar si asistió, no escribir dos veces lo que ya está en su calendario y saber qué clima habrá a la hora del evento.
+
 La app es una agenda personal que se abre muchas veces al día durante pocos segundos, así que el diseño prioriza leer de un vistazo qué hay en el día, a qué hora y en qué estado está. Usa Material Design 3 con React Native Paper, un solo color de marca (cobalto `#0047AB`), Roboto y una retícula de 4 dp. La especificación completa está en [`docs/4_DESIGN.md`](docs/4_DESIGN.md).
 
 #### 5.1 Principios de diseño
@@ -285,6 +287,18 @@ El enunciado pide una app en Ionic. Por indicación del profesor el stack es lib
 | Compartir en redes sociales                                | Fuera de alcance.                                                                                                                                               |
 | Pruebas automatizadas y de seguridad                       | Jest, Appium y pruebas de RLS contra Supabase.                                                                                                                  |
 | Plataforma                                                 | Solo Android; no se diseña ni se prueba iOS.                                                                                                                    |
+
+Elección del stack:
+
+| Elegido             | Alternativa                          | Motivo                                                                                                                         |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| React Native + Expo | Flutter                              | Aprovecha TypeScript y React, que el equipo ya conoce; Flutter exigía aprender Dart.                                           |
+| React Native + Expo | Kotlin nativo                        | La curva de Kotlin y del modelo de Android era la más alta para el plazo del proyecto.                                         |
+| Supabase            | Firebase                             | Los eventos tienen campos fijos y un dueño: PostgreSQL permite validarlos con `check` y aislarlos con RLS, versionados en SQL. |
+| React Native Paper  | Componentes propios                  | Entrega componentes MD3 con tema claro y oscuro, sin construirlos ni mantenerlos.                                              |
+| TanStack Query      | `fetch` con `useState` y `useEffect` | Trae caché, reintentos, cancelación y estados de carga y error, que de otro modo habría que escribir en cada pantalla.         |
+| Open-Meteo          | APIs de clima con clave              | Ofrece pronóstico por hora y búsqueda de lugares sin clave, así que no hay un secreto que proteger dentro del APK.             |
+| Jest y Appium       | Solo pruebas manuales                | El enunciado los pide; Jest cubre reglas y componentes, y Appium recorre la app instalada.                                     |
 
 Decisiones principales:
 
