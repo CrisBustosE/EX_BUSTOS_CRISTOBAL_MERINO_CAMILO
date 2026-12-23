@@ -93,6 +93,26 @@ No hubo fallos, así que `afterTest` no guardó capturas ni page source.
 
 La app queda instalada en el emulador con este APK.
 
+## Prueba manual del GPS
+Hecha el 2026-12-22 con el APK de esta corrida (mismo sha256), en el emulador `Medium_Phone_API_37.0` (`emulator-5554`), Android 17 / API 37, con TalkBack apagado y `location_mode` en 3. En un evento nuevo se tocó "Usar mi ubicación actual".
+
+Posición simulada: Coquimbo, latitud -29.95 y longitud -71.34, con `adb emu geo fix -71.34 -29.95` cada 2 segundos.
+
+| Intento | Permiso de ubicación | Resultado |
+|---|---|---|
+| 1 | Solo aproximada (`ACCESS_COARSE_LOCATION`), aceptada en el diálogo del sistema | A los 17,6 s, "No se pudo obtener tu ubicación. Inténtalo de nuevo." |
+| 2 | Precisa y aproximada (`ACCESS_FINE_LOCATION` concedido con `pm grant`, solo para este diagnóstico) | A los 17,4 s, el mismo aviso |
+
+- En `dumpsys location`, los proveedores GPS y fused estaban en `ProviderRequest[OFF]`: justo después del primer intento y en las tres muestras tomadas durante la espera del segundo.
+- En el mismo emulador y con la misma posición simulada, Google Maps sí obtuvo la posición y mostró el punto azul en Coquimbo.
+- Causa probable, no comprobada: la app pide la posición con precisión `Balanced`, que depende de la ubicación por red, y en este emulador el proveedor de red no tenía ninguna posición.
+
+Logs, en `e2e/logs/`:
+
+- Intento 1: `screen-20261222-205149-emulator-5554-gps.png`, `logcat-20261222-205149-emulator-5554-gps.log`, `dumpsys-location-20261222-205149-emulator-5554-gps.log`
+- Intento 2: `screen-20261222-205434-emulator-5554-gps-A.png`, `logcat-20261222-205434-emulator-5554-gps-A.log`, `dumpsys-location-20261222-205434-emulator-5554-gps-A.log`
+- Google Maps: `screen-20261222-205602-emulator-5554-gps-maps.png`
+
 ## Salidas clave
 Líneas copiadas tal cual de los logs de la corrida válida (`e2e/logs/`, no se versionan).
 
@@ -294,6 +314,15 @@ Ran all test suites.
 ```text
 20 moderate severity vulnerabilities
 ```
+
+### `npm audit` con dependencias de desarrollo
+`e2e/logs/check-20261222-205759-audit-dev.log`:
+
+```text
+25 vulnerabilities (20 moderate, 5 high)
+```
+
+Las 5 altas vienen de un solo aviso en `parse5` (GHSA-wp8c-jm64-5g84), por jest-expo → jest-environment-jsdom → jsdom. Solo se usa al ejecutar las pruebas y no va dentro del APK. npm solo propone bajar jest-expo a la versión 47 (cambio mayor), así que se documenta sin bloquear.
 
 ## Corrida anterior (sobre cab27c7, sin el #24)
 Hecha el 2026-12-21 sobre `main` en `cab27c7` (`Merge pull request #23`, que después de `42470b6` solo cambió `README.md`). Fue reemplazada porque el PR #24 cambió código de la app.
