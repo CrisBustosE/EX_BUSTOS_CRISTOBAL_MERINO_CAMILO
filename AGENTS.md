@@ -18,8 +18,9 @@ Requerimientos originales del curso: `docs/requerimientos/Examen.pdf` y `docs/re
 
 ## 2. Estado y siguiente paso
 
-- Documentación completa; la **fase 0** (base del proyecto) está terminada.
-- Siguiente paso: **fases 1 y 3** de `docs/5_MVP.md` (pueden avanzar en paralelo).
+- Desarrollo terminado: las fases 0–7, 9 y 11 están completas, salvo la entrega en la plataforma del curso. El APK final está publicado en el Release `v1.0.0`.
+- Quedan sin marcar dos puntos de la fase 8 (checklist de accesibilidad y Accessibility Scanner sin advertencias; los límites están en el `README.md` §5.3). La fase 10 (recordatorios, opcional) no se implementó.
+- Si cambia el código de la app, hay que repetir la verificación final y generar otro APK (`docs/evidencia/fase9.md`).
 - El repositorio vive en `C:\dev\asisto` (ruta corta por el límite de 260 caracteres de Windows, `3_STACK.md` §3.7), con `docs/` y este `AGENTS.md` en la raíz. Git ya está inicializado con la rama `main`.
 - Para saber dónde va el proyecto, revisar las casillas de `docs/5_MVP.md`; al terminar una tarea, marcarla.
 - La división del trabajo, las fechas y los responsables están en `docs/5_MVP.md` §2; antes de empezar una tarea, comprobar que corresponde a tu responsable.
